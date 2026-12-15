@@ -51,10 +51,10 @@ def test_scale_and_gif_frames():
 
 def test_hero_headline_and_six_steps():
     hero = (PAGES / "hero.html").read_text()
-    assert "Tell your Mac what to do. See every click first." in hero
+    assert "It points.<br>" in hero and "You say yes." in hero
     how = (PAGES / "how-it-works.html").read_text()
-    for n, name in enumerate(["Listen", "See", "Plan", "Mark", "Confirm", "Act"], 1):
-        assert f"<b>{n}</b> {name}" in how, name
+    for n, name in enumerate(["Listen", "Look", "Plan", "Point", "Ask", "Act"], 1):
+        assert re.search(rf'class="badge"[^>]*>{n}</span><h2>{name}</h2>', how), name
 
 
 def test_no_literal_white_in_pages():

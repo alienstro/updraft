@@ -45,7 +45,7 @@ make doctor    # checks permissions, keys and the model, and says how to fix eac
 
 ## How it works
 
-<img src="assets/updraft-feature-how-it-works.png" alt="Listen, see, plan, mark, confirm, act, then repeat. Esc twice or a mouse move stops it at any time.">
+<img src="assets/updraft-feature-how-it-works.png" alt="Listen, look, plan, point, ask, act, then look again. Esc twice or a mouse move stops it at any time.">
 
 ```mermaid
 flowchart LR
@@ -69,7 +69,7 @@ flowchart LR
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/updraft-readme-hero-dark.png">
-  <img src="assets/updraft-readme-hero-light.png" alt="Updraft marks the Notes icon, the New Note button and the Send button on a sample desktop.">
+  <img src="assets/updraft-readme-hero-light.png" alt="It points. You say yes. The Updraft cursor buddy rings the New Note button, the note field and the Send button on a sample desktop.">
 </picture>
 
 - **Shows before it acts.** Every step gets a numbered ring on the screen with a short label, in blue (safe), amber (needs review) or red (blocked).
