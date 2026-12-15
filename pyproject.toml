@@ -11,13 +11,16 @@ license = { text = "MIT" }
 authors = [{ name = "Updraft contributors" }]
 requires-python = ">=3.11"
 dependencies = [
-  "pillow>=10",
+  # Exact pin: image handling must not change between releases.
+  "pillow==13.0.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-  "pytest>=8",
+  # Exact pin: the test runner behaves the same in CI and on every machine.
+  "pytest==9.2.0",
 ]
+# The mac pins are set after the first Mac check.
 # MAC-LIVE: only needed for live runs on macOS. Tests never import these.
 mac = [
   "pyobjc-framework-Quartz; sys_platform == 'darwin'",
