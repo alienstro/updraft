@@ -5,20 +5,31 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      @font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
-      @font-face { font-family: "Inter"; font-weight: 600; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
-      @font-face { font-family: "Inter"; font-weight: 700; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); }
-      :root { --ground: #0d0f1a; --ink: #f3f4fa; --muted: #9aa1b9; --accent: #5b5bf0; --safe: #1f9d6b; --review: #e08a00; --font-display: "Inter", sans-serif; }
+      /* Cursor-buddy look: the same tokens as design/tokens.css (dark theme). */
+      @font-face { font-family: "Baloo 2"; font-weight: 400 800; src: url("fonts/baloo-2-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Nunito"; font-weight: 200 1000; src: url("fonts/nunito-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Gaegu"; font-weight: 700; src: url("fonts/gaegu-700-latin.woff2") format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+      :root { --bg: #1d1a33; --surface: #2a2647; --fg: #fff8ec; --muted: #c9c2e6; --ink: #15122a;
+              --safe: #1fbf6b; --review: #ff9f1c; --sun: #ffd23f; --accent: #3d7bff; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
-      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-display); color: var(--ink); }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Nunito", sans-serif; color: var(--fg); }
       .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
-      h1 { font-size: 96px; font-weight: 700; letter-spacing: -0.03em; text-align: center; line-height: 1.05; }
-      h2 { font-size: 56px; font-weight: 700; letter-spacing: -0.02em; text-align: center; }
+      h1 { font-family: "Baloo 2", sans-serif; font-size: 132px; font-weight: 800; text-align: center; line-height: .95; }
+      h1 .yes { color: var(--safe); }
+      h2 { font-family: "Baloo 2", sans-serif; font-size: 72px; font-weight: 800; text-align: center; line-height: 1; }
       p.sub { font-size: 40px; color: var(--muted); text-align: center; }
-      .shot { border-radius: 16px; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+      .shot { border-radius: 18px; border: 5px solid var(--fg); box-shadow: 10px 10px 0 #000; }
       .cap { font-size: 28px; color: var(--muted); }
       .logo { height: 190px; }
+      .buddy { position: absolute; filter: drop-shadow(8px 8px 0 rgba(0,0,0,.35)); }
+      .bubble { position: absolute; padding: 20px 30px; background: var(--surface); border: 5px solid var(--fg); border-radius: 30px;
+                box-shadow: 8px 8px 0 #000; font-family: "Gaegu", cursive; font-weight: 700; font-size: 48px; line-height: 1.05; white-space: nowrap; }
+      .sticker { padding: 22px 40px 26px; background: var(--sun); color: var(--ink); border: 5px solid var(--ink); border-radius: 22px;
+                 box-shadow: 10px 10px 0 #000; transform: rotate(-2.5deg); text-align: center; }
+      .sticker small { display: block; font-weight: 800; font-size: 28px; }
+      .sticker code { font-family: "JetBrains Mono", monospace; font-size: 64px; }
     </style>
   </head>
   <body>
@@ -26,13 +37,15 @@
 
       <div id="s1" class="scene clip" data-start="0" data-duration="4" data-track-index="0">
         <img class="logo" src="assets/updraft-logo-dark.png" alt="Updraft" />
-        <h1>Tell your Mac what to do.<br />See every click first.</h1>
+        <h1>It points.<br /><span class="yes">You say yes.</span></h1>
       </div>
 
       <div id="s2" class="scene clip" data-start="4" data-duration="8" data-track-index="0">
-        <h2>It plans. It marks. You decide.</h2>
-        <img id="step" class="shot" src="assets/step-01.png" alt="Step 1" style="height:700px" />
+        <h2>It plans. It points. You decide.</h2>
+        <img id="step" class="shot" src="assets/step-01.png" alt="Step 1" style="height:680px" />
         <p class="cap">Sample desktop with fake data. Dry run: nothing is clicked.</p>
+        <img id="b2" class="buddy" src="assets/buddy.svg" alt="" style="left: 1620px; top: 520px; width: 150px" />
+        <div id="q2" class="bubble" style="left: 1420px; top: 330px">This one?</div>
       </div>
 
       <div id="s3" class="scene clip" data-start="12" data-duration="5" data-track-index="0">
@@ -45,22 +58,28 @@
 
       <div id="s5" class="scene clip" data-start="22" data-duration="4" data-track-index="0">
         <img class="logo" src="assets/updraft-logo-dark.png" alt="Updraft" />
-        <h1>Dry run by default.</h1>
+        <h2>Dry run by default.</h2>
+        <div id="stk" class="sticker"><small>Try it: no key, no Mac</small><code>make demo</code></div>
         <p class="sub">Open source. Any model. Esc twice to stop.</p>
       </div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      const fadeIn = (id, t) => tl.fromTo(id, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t);
+      const popIn = (id, t) => tl.fromTo(id, { opacity: 0, scale: 0.92, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.8)" }, t);
       const fadeOut = (id, t) => tl.to(id, { opacity: 0, duration: 0.4, ease: "power2.in" }, t);
       [["#s1", 0, 4], ["#s2", 4, 12], ["#s3", 12, 17], ["#s4", 17, 22], ["#s5", 22, 26]].forEach(([id, a, b]) => {
-        fadeIn(id, a); if (b < 26) fadeOut(id, b - 0.4);
+        popIn(id, a); if (b < 26) fadeOut(id, b - 0.4);
       });
-      // Scene 2: step through the five real frames from `updraft demo`.
+      // Scene 2: the buddy hops in and asks, while the five real frames from `updraft demo` play.
+      tl.fromTo("#b2", { x: 300, rotation: 20 }, { x: 0, rotation: -8, duration: 0.7, ease: "back.out(2)" }, 4.4);
+      tl.fromTo("#q2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 5.0);
+      [0, 1, 2, 3].forEach((i) => tl.to("#b2", { y: -24, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.6 + i * 1.6));
       [2, 3, 4, 5].forEach((n, i) => {
         tl.call(() => { document.getElementById("step").src = "assets/step-0" + n + ".png"; }, null, 5.6 + i * 1.6);
       });
       tl.call(() => { document.getElementById("step").src = "assets/step-01.png"; }, null, 4.0);
+      // Scene 5: the sticker lands.
+      tl.fromTo("#stk", { scale: 1.4, rotation: 8, opacity: 0 }, { scale: 1, rotation: -2.5, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 22.6);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
