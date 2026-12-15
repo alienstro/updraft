@@ -13,6 +13,7 @@
   --safe: #1fbf6b; --review: #ff9f1c; --blocked: #ff4d6d;
   /* brand: the buddy's sky blue, the only non-status colour */
   --accent: #3d7bff; --accent-ink: #ffffff;
+  --safe-text: var(--safe); --review-text: var(--review);   /* status as text */
   --sun: #ffd23f;                 /* the make-demo sticker */
 
   /* dark (default): night-sky ink */
@@ -36,6 +37,7 @@
   --bg: #fff4df; --surface: #ffffff; --surface-2: #ffe9c2;
   --fg: #15122a; --fg-muted: #57507a; --line: #15122a;
   --safe: #12a85a; --review: #f08c00; --blocked: #f0365a; --accent: #2f6bf0;
+  --safe-text: #0b7f43; --review-text: #b35f00;   /* 4.2:1 or more on paper and card */
   --halo: rgba(21, 18, 42, .16);
 }
 html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); }

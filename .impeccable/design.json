@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T00:00:00Z",
+  "title": "Design System: Updraft",
+  "extensions": {
+    "colorMeta": {
+      "ring-safe": { "role": "status", "displayName": "Ring Safe", "canonical": "#1fbf6b" },
+      "ring-review": { "role": "status", "displayName": "Ring Review", "canonical": "#ff9f1c" },
+      "ring-blocked": { "role": "status", "displayName": "Ring Blocked", "canonical": "#ff4d6d" },
+      "buddy-blue": { "role": "primary", "displayName": "Buddy Blue", "canonical": "#3d7bff" },
+      "sticker-sun": { "role": "primary", "displayName": "Sticker Sun", "canonical": "#ffd23f" },
+      "night-ink": { "role": "neutral", "displayName": "Night Ink", "canonical": "#1d1a33" },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#fff4df" },
+      "outline-ink": { "role": "neutral", "displayName": "Outline Ink", "canonical": "#15122a" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero headline only." },
+      "speech": { "displayName": "Speech", "purpose": "The buddy's speech bubbles only." }
+    },
+    "shadows": [
+      { "name": "cartoon-light", "value": "6px 6px 0 #15122a", "purpose": "Cards, stickers and bubbles in the light theme." },
+      { "name": "cartoon-dark", "value": "6px 6px 0 #000", "purpose": "Cards, stickers and bubbles in the dark theme." }
+    ]
+  },
+  "components": [
+    { "name": "Sticker", "kind": "custom", "refersTo": "sticker", "description": "The one call to action.",
+      "html": "<div class=\"ds-sticker\"><small>Try it: no key, no Mac</small><code>make demo</code></div>",
+      "css": ".ds-sticker{display:inline-flex;flex-direction:column;padding:16px 26px 18px;background:#ffd23f;color:#15122a;border:4px solid #15122a;border-radius:18px;box-shadow:6px 6px 0 #15122a;transform:rotate(-2.5deg);font-family:Nunito,sans-serif}.ds-sticker small{font-weight:800;font-size:18px}.ds-sticker code{font-family:'JetBrains Mono',monospace;font-size:40px}" },
+    { "name": "Card", "kind": "card", "refersTo": "card", "description": "A step or mode panel.",
+      "html": "<div class=\"ds-card\"><h2>Ask</h2><p>Send, delete and buy wait for your yes.</p></div>",
+      "css": ".ds-card{padding:28px 30px;background:#fff;color:#15122a;border:4px solid #15122a;border-radius:18px;box-shadow:6px 6px 0 #15122a;font-family:Nunito,sans-serif}.ds-card h2{margin:0 0 10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;color:#b35f00}.ds-card p{margin:0;font-size:20px;color:#57507a}" },
+    { "name": "Speech bubble", "kind": "custom", "refersTo": "bubble", "description": "The buddy's voice.",
+      "html": "<div class=\"ds-bubble\">Type the note here?</div>",
+      "css": ".ds-bubble{display:inline-block;padding:14px 20px;background:#fff;color:#15122a;border:4px solid #15122a;border-radius:22px;box-shadow:6px 6px 0 #15122a;font-family:Gaegu,cursive;font-weight:700;font-size:30px}" },
+    { "name": "Status pill", "kind": "chip", "refersTo": "status-pill", "description": "A label next to a ring.",
+      "html": "<span class=\"ds-pill\">Click Send · asks you</span>",
+      "css": ".ds-pill{display:inline-block;padding:6px 14px;border-radius:999px;background:#ff9f1c;color:#15122a;border:3px solid #15122a;font-family:Nunito,sans-serif;font-weight:800;font-size:18px}" },
+    { "name": "Legend chip", "kind": "chip", "refersTo": "chip", "description": "One colour of the ring code.",
+      "html": "<span class=\"ds-chip\"><i></i>Orange: asks first</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;border:3px solid #15122a;background:#fff;color:#15122a;font-family:Nunito,sans-serif;font-weight:800;font-size:17px}.ds-chip i{width:16px;height:16px;border-radius:50%;background:#f08c00;border:3px solid #15122a}" }
+  ],
+  "narrative": {
+    "northStar": "The Cursor Buddy",
+    "overview": "Updraft's launch surfaces are a friendly cartoon. A blue mouse pointer with a face (`tools/assets/buddy.svg`) points at each click the agent plans and asks before anything risky. The buddy is the product's promise in one picture: it points first, and you say yes.",
+    "keyCharacteristics": ["A blue cursor character that points and asks, never promises.", "Thick ink outlines and hard offset shadows.", "Three status colours with one meaning each.", "One yellow sticker for the one action: `make demo`."],
+    "rules": [
+      { "name": "The One Meaning Rule", "body": "Green, orange and red mean runs, asks and never. Use Buddy Blue or ink for everything else, including step numbers and table marks.", "section": "colors" },
+      { "name": "The Text Shade Rule", "body": "In the light theme, status-coloured text uses the text shades (4.2:1 or more), never the bright fill shades.", "section": "colors" }
+    ],
+    "dos": ["Do put the buddy's tip exactly on the thing it points at.", "Do keep green, orange and red for ring status only.", "Do label every sample screen \"Sample desktop, fake data\".", "Do let the buddy ask questions (\"Type the note here?\")."],
+    "donts": ["Don't let the buddy promise safety or use \"always\" or \"promise\". State safety as product rules in plain text.", "Don't use blurred glow shadows or gradients.", "Don't use the speech font outside speech bubbles.", "Don't draw a screen that the app does not have."]
+  }
+}
