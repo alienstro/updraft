@@ -1,58 +1,68 @@
-"""The launch-asset script renders every image from code with fake data (writes to tmp only)."""
+"""The asset pages and the render script need no Chromium for these checks."""
 
 import importlib.util
 import pathlib
-
-from PIL import Image
-
-from updraft.shots.screens import SCREENS
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+PAGES = ROOT / "tools" / "assets"
+EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 
 
 def load_script():
-    spec = importlib.util.spec_from_file_location("make_assets", ROOT / "tools" / "make_assets.py")
+    spec = importlib.util.spec_from_file_location("render_assets", ROOT / "tools" / "render_assets.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
-def test_cards_and_logo_render():
+def test_every_page_file_exists():
     m = load_script()
-    for theme in ("dark", "light"):
-        assert m.make_logo(theme).size == (720, 200)
-    for img in (m.make_how_it_works(), m.make_modes(), m.make_compare()):
-        assert img.size == (1600, 900)
+    for page_file, *_ in m.IMAGES:
+        assert (PAGES / page_file).is_file(), page_file
+    assert (PAGES / "gif.html").is_file()
+    assert (PAGES / "icons.svg").is_file()
 
 
-def test_gif_frames_render(tmp_path):
+def test_pages_link_only_design_and_local_files():
+    for page in PAGES.glob("*.html"):
+        text = page.read_text()
+        assert "http://" not in text.replace("http://www.w3.org", "") and "https://" not in text, page.name
+        assert "../../design/tokens.css" in text, page.name
+        for ref in re.findall(r'(?:src|href)="([^"#]+)"', text):
+            assert (page.parent / ref).resolve().exists(), (page.name, ref)
+        assert not EMOJI.search(text), page.name
+
+
+def test_every_readme_image_is_produced_by_the_script():
     m = load_script()
-    n = m.make_gif_frames(tmp_path)
-    assert n > 20
-    first = Image.open(tmp_path / "f-000.png")
-    assert first.size == (960, 600)
+    produced = set(m.output_names())
+    readme = (ROOT / "README.md").read_text()
+    app_screens = set(re.findall(r"updraft-app-[a-z]+-(?:light|dark)\.png", readme))
+    for path in re.findall(r"assets/(updraft-[\w-]+\.png)", readme):
+        assert path in produced or path in app_screens, path
 
 
-def test_main_writes_the_named_assets(tmp_path, monkeypatch):
+def test_scale_and_gif_frames():
     m = load_script()
-    monkeypatch.setattr("sys.argv", ["make_assets", "--out", str(tmp_path / "a"),
-                                     "--frames-dir", str(tmp_path / "g")])
-    assert m.main() == 0
-    names = {p.name for p in (tmp_path / "a").iterdir()}
-    for want in ("updraft-logo-dark.png", "updraft-logo-light.png",
-                 "updraft-readme-hero-dark.png", "updraft-readme-hero-light.png",
-                 "updraft-feature-how-it-works.png", "updraft-feature-modes.png",
-                 "updraft-feature-compare.png"):
-        assert want in names
+    assert m.SCALE == 2 and m.GIF_STEPS == 16 and len(m.GIF_HOLD) == 16
+    assert m.GIF_FRAMES == sum(m.GIF_HOLD) == 40  # 4 s at the 10 fps of the Makefile
 
 
-def test_makefile_shots_exist():
+def test_hero_headline_and_six_steps():
+    hero = (PAGES / "hero.html").read_text()
+    assert "Tell your Mac what to do. See every click first." in hero
+    how = (PAGES / "how-it-works.html").read_text()
+    for n, name in enumerate(["Listen", "See", "Plan", "Mark", "Confirm", "Act"], 1):
+        assert f"<b>{n}</b> {name}" in how, name
+
+
+def test_no_literal_white_in_pages():
+    for page in PAGES.glob("*.html"):
+        assert "#fff" not in page.read_text().lower(), page.name
+
+
+def test_makefile_calls_the_script():
     text = (ROOT / "Makefile").read_text()
-    for name in ("popover", "onboarding", "states", "confirm"):
-        assert name + ":" in text and name in SCREENS
-
-
-def test_no_other_product_names_in_asset_text():
-    src = (ROOT / "tools" / "make_assets.py").read_text().lower()
-    for banned in ("openai", "skydive"):
-        assert banned not in src
+    assert "tools/render_assets.py" in text
+    assert "make_assets" not in text

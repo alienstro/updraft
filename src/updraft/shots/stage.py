@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pathlib
+
 from PIL import Image, ImageDraw, ImageFont
 
 from updraft.types import Point
@@ -103,8 +105,29 @@ def _text_center(d: ImageDraw.ImageDraw, box: tuple[int, int, int, int], s: str,
     d.text((x + w / 2, y + h / 2), s, font=f, fill=fill, anchor="mm")
 
 
+def _backdrop(theme: str) -> Image.Image | None:
+    """The committed real-font backdrop for the theme, or None when the file is missing."""
+    path = pathlib.Path(__file__).parent / f"backdrop-{theme}.png"
+    try:
+        with Image.open(path) as im:
+            img = im.convert("RGB")
+    except OSError:
+        return None
+    return img if img.size == (STAGE_W, STAGE_H) else img.resize((STAGE_W, STAGE_H), Image.LANCZOS)
+
+
 def render_desktop(width: int = STAGE_W, height: int = STAGE_H, theme: str = "dark") -> Image.Image:
     """Draw the fake desktop. The layout is drawn at 1440x900 and scaled to the size asked."""
+    backdrop = _backdrop(theme if theme in THEMES else "dark")
+    if backdrop is not None:
+        if (width, height) != (STAGE_W, STAGE_H):
+            backdrop = backdrop.resize((width, height), Image.LANCZOS)
+        return backdrop
+    return _draw_desktop(width, height, theme)
+
+
+def _draw_desktop(width: int, height: int, theme: str) -> Image.Image:
+    """The old Pillow drawing, kept as the fallback."""
     t = THEMES.get(theme, THEMES["dark"])
     img = _gradient(STAGE_W, STAGE_H, *t["wall"])
     d = ImageDraw.Draw(img)

@@ -20,6 +20,10 @@ dev = [
   # Exact pin: the test runner behaves the same in CI and on every machine.
   "pytest==9.2.0",
 ]
+# Dev tool only: renders the README images from tools/assets/*.html. The product and the tests do not need it.
+assets = [
+  "playwright==1.66.0",
+]
 # The mac pins are set after the first Mac check.
 # MAC-LIVE: only needed for live runs on macOS. Tests never import these.
 mac = [
@@ -35,6 +39,10 @@ updraft = "updraft.cli.main:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"updraft.shots" = ["*.png"]
+"updraft.overlay" = ["fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
