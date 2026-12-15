@@ -1,40 +1,42 @@
-/* Updraft design tokens. One accent, one neutral scale, one font family, one radius, one shadow.
-   Status colours (safe, review, blocked) are product semantics, not decoration. */
-@font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 500; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 600; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 700; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); }
-@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+/* Updraft launch tokens: "Cartoon cursor buddy".
+   Thick ink outlines, hard offset shadows, warm paper. Status colours are product semantics. */
+@font-face { font-family: "Baloo 2"; font-weight: 400 800; font-display: block;
+  src: url("fonts/baloo-2-latin.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 200 1000; font-display: block;
+  src: url("fonts/nunito-latin.woff2") format("woff2"); }
+@font-face { font-family: "Gaegu"; font-weight: 700; font-display: block;
+  src: url("fonts/gaegu-700-latin.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
 
 :root {
-  --accent: #5b5bf0;          /* the only brand colour */
-  --accent-ink: #ffffff;
+  /* status: the three ring colours */
+  --safe: #1fbf6b; --review: #ff9f1c; --blocked: #ff4d6d;
+  /* brand: the buddy's sky blue, the only non-status colour */
+  --accent: #3d7bff; --accent-ink: #ffffff;
+  --sun: #ffd23f;                 /* the make-demo sticker */
 
-  --n-0: #ffffff; --n-50: #f6f7fb; --n-100: #eceef5; --n-200: #dcdfea; --n-300: #c3c8d9;
-  --n-500: #737a92; --n-700: #3a4054; --n-800: #232838; --n-900: #151826; --n-950: #0d0f1a;
+  /* dark (default): night-sky ink */
+  --bg: #1d1a33; --surface: #2a2647; --surface-2: #363159;
+  --fg: #fff8ec; --fg-muted: #c9c2e6; --line: #fff8ec;   /* outlines are the ink colour */
+  --ink: #15122a;                 /* text on bright fills */
+  --halo: rgba(255, 248, 236, .22);
 
-  --safe: #1f9d6b; --review: #e08a00; --blocked: #d6403a;   /* semantics only */
+  --display: "Baloo 2", "Nunito", sans-serif;
+  --font: "Nunito", sans-serif;
+  --hand: "Gaegu", "Baloo 2", cursive;   /* the buddy's speech only */
+  --mono: "JetBrains Mono", monospace;
 
-  --bg: var(--n-950); --surface: var(--n-900); --surface-2: var(--n-800);
-  --fg: #f3f4fa; --fg-muted: #9aa1b9; --line: #2b3047;
-
-  --font: "Inter", "Noto Sans", sans-serif;
-  --mono: "JetBrains Mono", "DejaVu Sans Mono", monospace;
-
-  /* type scale (px, for 1440-wide assets) */
-  --t-xs: 14px; --t-s: 16px; --t-m: 20px; --t-l: 28px; --t-xl: 44px; --t-xxl: 72px;
-  /* spacing scale */
+  --t-xs: 16px; --t-s: 18px; --t-m: 22px; --t-l: 30px; --t-xl: 48px; --t-xxl: 112px;
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
-  --halo: rgba(255, 255, 255, .22);   /* ring halo on busy backgrounds */
-  --radius: 12px;
-  --shadow: 0 18px 48px rgba(13, 15, 26, .35), 0 2px 6px rgba(13, 15, 26, .25);
+  --radius: 18px;
+  --stroke: 4px;
+  --shadow: 6px 6px 0 var(--ink);  /* cartoon: hard offset, no blur */
 }
 :root[data-theme="light"] {
-  --bg: var(--n-50); --surface: var(--n-0); --surface-2: var(--n-100);
-  --fg: var(--n-900); --fg-muted: var(--n-500); --line: var(--n-200);
-  --halo: rgba(13, 15, 26, .18);
-  --shadow: 0 18px 48px rgba(35, 40, 56, .18), 0 2px 6px rgba(35, 40, 56, .12);
+  --bg: #fff4df; --surface: #ffffff; --surface-2: #ffe9c2;
+  --fg: #15122a; --fg-muted: #57507a; --line: #15122a;
+  --safe: #12a85a; --review: #f08c00; --blocked: #f0365a; --accent: #2f6bf0;
+  --halo: rgba(21, 18, 42, .16);
 }
 html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); }
-.icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }

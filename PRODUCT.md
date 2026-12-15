@@ -1,0 +1,50 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Developers who want to try computer-use agents on their own Mac, with their own model or a local one, and who want to see each click before it happens. They meet Updraft first on the GitHub README, a launch post (X, Hacker News) and its short video, then try `make demo` in a terminal.
+
+## Product Purpose
+
+Updraft is an open-source macOS computer-use agent that works with any model. You speak or type a task; it captures the screen, asks the model for the next action, draws a numbered ring where it will act, and acts only after you confirm. Success: a developer understands the safety model in seconds, runs the demo, and trusts it enough to try `--live`.
+
+## Positioning
+
+Dry run is the default: Updraft plans and marks every step on the real screen and clicks nothing until you add `--live`. Every planned action is shown as a ring with a status (safe, needs your review, blocked) before anything moves. Any model (Anthropic, OpenAI-compatible, local through Ollama), your own keys, no telemetry, MIT.
+
+## Operating Context
+
+- Read on GitHub in light and dark themes, at about 800 to 900 px wide for README images.
+- Shared as a launch post with a hook GIF and a short video.
+- Tried in a terminal: `make demo` writes `runs/demo.png`, `make doctor` checks permissions.
+- Live runs happen on macOS 14+ over the user's real desktop; Esc twice or moving the mouse takes back control.
+
+## Capabilities and Constraints
+
+- Modes: dry run (default), `--live` (confirm each action), `--live --confirm risky` (pauses on send, delete, buy, post).
+- Safety statuses: safe, review, blocked.
+- The demo desktop, notes and data are synthetic and must be labeled as sample data where a visitor could mistake them for real use.
+- Python 3.11+, Pillow is the only runtime dependency; README images are rendered from HTML by a dev-only tool.
+- Undecided: no live-run recording exists yet; it needs a Mac.
+
+## Brand Commitments
+
+- The name "Updraft" is fixed. Everything else (logo, headline, colors) may change.
+
+## Evidence on Hand
+
+- Real output of `make demo`: `runs/demo.png` and `runs/steps/step-0*.png` (synthetic desktop).
+- No users, testimonials, benchmarks or press exist. Do not invent any.
+
+## Product Principles
+
+1. Show before acting: the plan is visible before the mouse moves.
+2. The human always wins: stop and take-back are one gesture away.
+3. Bring your own model and keys; nothing phones home.
+4. Honest preview: label sample data, never imply a capability that is not built.

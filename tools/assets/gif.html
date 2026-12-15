@@ -2,46 +2,56 @@
 <html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <title>Hook GIF frame</title>
 <link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="playful.css">
 <style>
   /* One frame of the hook GIF. The renderer sets the frame with the hash #0 to #15. */
   body { width: 960px; height: 600px; position: relative; overflow: hidden; }
   .screen { position: absolute; inset: 0; }
   .screen img { width: 100%; height: 100%; display: block; }
-  .ring { position: absolute; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; border: 3px solid var(--c);
-          box-shadow: 0 0 0 3px var(--halo); margin: -16px 0 0 -16px; display: none; }
-  .ring::before { content: attr(data-n); position: absolute; left: -10px; top: -12px; width: 22px; height: 22px; border-radius: 50%;
-                  background: var(--c); color: var(--accent-ink); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  .safe { --c: var(--safe); } .review { --c: var(--review); } .blocked { --c: var(--blocked); }
-  .bubble { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); max-width: 880px; box-sizing: border-box;
-            display: flex; align-items: center; gap: 12px; padding: 8px 20px; border-radius: 999px; background: var(--surface);
-            border: 2px solid var(--c, var(--accent)); color: var(--fg); font-size: var(--t-m); font-weight: 500; white-space: nowrap; }
-  .bubble .icon { width: 24px; height: 24px; color: var(--c, var(--accent)); flex: none; }
+  .ring { position: absolute; width: 40px; height: 40px; border-radius: 50%; box-sizing: border-box; border: 5px solid var(--c);
+          box-shadow: 0 0 0 3px var(--ink); margin: -20px 0 0 -20px; display: none; }
+  .ring .badge { left: -22px; top: -24px; width: 28px; height: 28px; font-size: 17px; border-width: 2.5px; }
+  .ask { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); box-sizing: border-box; display: flex; align-items: center; gap: 10px;
+         padding: 8px 20px 8px 14px; border-radius: 999px; background: var(--surface); border: 3px solid var(--line); color: var(--fg);
+         font-size: 20px; font-weight: 700; white-space: nowrap; box-shadow: 4px 4px 0 #000; }
+  .ask .icon { width: 22px; height: 22px; color: var(--accent); }
+  .buddy { width: 58px; transition: none; }
+  .bubble { font-size: 26px; }
+  .bubble.r::after { left: -16px; } .bubble.l::after { left: auto; right: -16px; transform: rotate(-135deg); }
 </style></head><body>
 <div class="screen"><img src="../../src/updraft/shots/backdrop-dark.png" alt=""></div>
-<div class="ring safe" data-n="1" style="left:381px;top:572px"></div>
-<div class="ring safe" data-n="2" style="left:224px;top:119px"></div>
-<div class="ring review" data-n="3" style="left:567px;top:302px"></div>
-<div class="ring review" data-n="4" style="left:743px;top:119px"></div>
-<div class="bubble" id="bubble"><svg class="icon" id="bicon" viewBox="0 0 24 24" aria-hidden="true"></svg><span id="text"></span></div>
+<div class="ring" style="--c: var(--safe); left:381px; top:572px"><span class="badge" style="--c: var(--safe)">1</span></div>
+<div class="ring" style="--c: var(--safe); left:224px; top:119px"><span class="badge" style="--c: var(--safe)">2</span></div>
+<div class="ring" style="--c: var(--review); left:567px; top:302px"><span class="badge" style="--c: var(--review)">3</span></div>
+<div class="ring" style="--c: var(--review); left:743px; top:119px"><span class="badge" style="--c: var(--review)">4</span></div>
+<div class="ask"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span id="say"></span></div>
+<img class="buddy" id="buddy" src="buddy.svg" alt="">
+<div class="bubble" id="bubble"></div>
 <script>
-  // Frames 0-5 type the request, 6-9 add rings, 10-13 pause on review, 14-15 show the stop.
+  // Frames 0-5 hear the request, 6-9 point at each ring, 10-13 wait at Send, 14-15 hand back control.
   const SAY = "open Notes and send today's checklist to the team";
-  const MIC = '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>';
-  const EYE = '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
-  const SHIELD = '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>';
-  const HAND = '<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>';
+  // buddy: tip position (the ring it points at), tilt; bubble: left, top, side, html
+  const SCENES = [
+    { tip: [480, 330], tilt: -6, bub: [540, 250, "r", "Hi! I'm listening..."] },
+    { tip: [381, 560], tilt: 160, bub: [470, 420, "r", "Dock first.<br><span>Green: safe, I'd just do it.</span>"] },
+    { tip: [224, 119], tilt: -4, bub: [276, 150, "r", "Then New Note.<br><span>Still only pointing!</span>"] },
+    { tip: [567, 302], tilt: -4, bub: [620, 330, "r", "Type the list here?<br><span>Orange: I ask first.</span>"] },
+    { tip: [743, 119], tilt: 10, bub: [404, 160, "l", "Send it to the team?<br><span>I'll wait for your yes.</span>"] },
+    { tip: [800, 420], tilt: 18, bub: [452, 440, "l", "Esc Esc. You're the boss!<br><span>Nothing was sent.</span>"] },
+  ];
   function show(f) {
-    const rings = document.querySelectorAll(".ring");
-    const shown = f < 6 ? 0 : f < 8 ? 1 : f < 9 ? 2 : f < 10 ? 3 : 4;
-    rings.forEach((r, i) => { r.style.display = i < shown ? "block" : "none"; });
-    const b = document.getElementById("bubble");
-    let icon = MIC, text = SAY.slice(0, Math.min(SAY.length, (f + 1) * 8)), c = "var(--accent)";
-    if (f >= 6 && f < 10) { icon = EYE; text = "dry run: nothing clicked"; }
-    if (f >= 10 && f < 14) { icon = SHIELD; text = "Review: pauses before it sends"; c = "var(--review)"; }
-    if (f >= 14) { icon = HAND; text = "Esc Esc: stopped. You have control."; c = "var(--blocked)"; }
-    b.style.setProperty("--c", c);
-    document.getElementById("bicon").innerHTML = icon;
-    document.getElementById("text").textContent = text;
+    const shown = f < 6 ? 0 : f < 7 ? 1 : f < 8 ? 2 : f < 9 ? 3 : 4;
+    document.querySelectorAll(".ring").forEach((r, i) => { r.style.display = i < shown ? "block" : "none"; });
+    const s = f < 6 ? SCENES[0] : f < 10 ? SCENES[Math.min(shown, 3)] : f < 14 ? SCENES[4] : SCENES[5];
+    document.getElementById("say").textContent = SAY.slice(0, Math.min(SAY.length, (f + 1) * 9));
+    const b = document.getElementById("buddy");
+    // the arrow tip sits at (12, 8) of the 110-wide drawing
+    const k = 58 / 110;
+    b.style.left = (s.tip[0] - 12 * k) + "px"; b.style.top = (s.tip[1] - 8 * k) + "px";
+    b.style.transformOrigin = `${12 * k}px ${8 * k}px`; b.style.transform = `rotate(${s.tilt + (f % 2 ? 3 : -3)}deg)`;
+    const u = document.getElementById("bubble");
+    u.className = "bubble " + s.bub[2]; u.innerHTML = s.bub[3];
+    u.style.left = s.bub[0] + "px"; u.style.top = s.bub[1] + "px";
   }
   show(parseInt(location.hash.slice(1) || "0", 10));
 </script>

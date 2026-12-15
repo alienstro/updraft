@@ -1,0 +1,33 @@
+/* Shared parts of the launch pages: brand, chips, sticker, rings, badges, pills, buddy, bubble. */
+.brand { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-weight: 800; font-size: 40px; }
+.brand img { width: 44px; height: 56px; }
+
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 999px;
+  border: 3px solid var(--line); background: var(--surface); font-weight: 800; font-size: 17px; }
+.chip::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--c); border: 3px solid var(--ink); }
+
+.sticker { display: inline-flex; flex-direction: column; gap: 2px; padding: 16px 26px 18px; background: var(--sun); color: var(--ink);
+  border: var(--stroke) solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); transform: rotate(-2.5deg); }
+.sticker small { font-weight: 800; font-size: var(--t-s); }
+.sticker code { font-family: var(--mono); font-weight: 500; font-size: 40px; }
+:root[data-theme="dark"] .sticker { box-shadow: 6px 6px 0 #000; }
+
+svg.marks { position: absolute; left: 0; top: 0; }
+.ring { fill: none; stroke: var(--c); stroke-width: 6; paint-order: stroke; filter: drop-shadow(0 0 0 var(--ink)); }
+svg.marks .ring { stroke-dasharray: none; }
+
+.badge { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: var(--c); color: var(--ink);
+  border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1; padding-top: 3px; box-sizing: border-box; }
+
+.pill { position: absolute; padding: 6px 14px; border-radius: 999px; background: var(--c); color: var(--ink);
+  border: 3px solid var(--ink); font-weight: 800; font-size: 18px; white-space: nowrap; }
+
+.buddy { position: absolute; filter: drop-shadow(5px 5px 0 rgba(0,0,0,.35)); }
+
+.bubble { position: absolute; padding: 14px 20px; background: var(--surface); color: var(--fg); border: var(--stroke) solid var(--line);
+  border-radius: 22px; box-shadow: var(--shadow); font-family: var(--hand); font-weight: 700; font-size: 30px; line-height: 1.05; white-space: nowrap; }
+.bubble span { font-size: 24px; color: var(--fg-muted); }
+.bubble::after { content: ""; position: absolute; left: -16px; bottom: 18px; width: 22px; height: 22px; background: var(--surface);
+  border-left: var(--stroke) solid var(--line); border-bottom: var(--stroke) solid var(--line); transform: rotate(45deg); }
+:root[data-theme="dark"] .bubble { box-shadow: 6px 6px 0 #000; }

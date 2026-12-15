@@ -2,31 +2,36 @@
 <html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <title>Updraft compared</title>
 <link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="playful.css">
 <style>
-  body { width: 1600px; height: 900px; box-sizing: border-box; padding: 64px; overflow: hidden;
-         display: flex; flex-direction: column; gap: 32px; }
-  h1 { margin: 0; font-size: var(--t-xl); font-weight: 700; letter-spacing: -.01em; }
-  table { width: 100%; border-collapse: collapse; font-size: var(--t-m); table-layout: fixed; }
-  th, td { text-align: left; padding: 34px 24px; border-bottom: 1px solid var(--line); }
-  th { font-size: var(--t-m); font-weight: 600; }
-  td:first-child { font-weight: 600; }
-  td:nth-child(3), th:nth-child(3) { color: var(--fg-muted); }
-  th:nth-child(2), td:nth-child(2) { color: var(--accent); font-weight: 600; background: var(--surface); }
-  tbody tr:nth-child(even) td:not(:nth-child(2)) { background: var(--surface); }
-  .note { margin-top: auto; font-size: var(--t-xs); color: var(--fg-muted); }
+  body { width: 1600px; height: 900px; box-sizing: border-box; padding: 64px; overflow: hidden; display: flex; flex-direction: column; gap: 36px; position: relative; }
+  h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 64px; line-height: 1; }
+  .board { border: var(--stroke) solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; margin-right: 6px; }
+  :root[data-theme="dark"] .board { box-shadow: 6px 6px 0 #000; }
+  table { width: 100%; border-collapse: collapse; font-size: 24px; }
+  th, td { text-align: left; padding: 22px 28px; }
+  thead th { font-family: var(--display); font-weight: 800; font-size: 30px; background: var(--surface-2); border-bottom: var(--stroke) solid var(--line); }
+  thead th.us { color: var(--accent); }
+  tbody tr + tr td { border-top: 2px dashed color-mix(in srgb, var(--line) 30%, transparent); }
+  td:first-child { font-weight: 800; }
+  td.us { font-weight: 800; color: var(--fg); }
+  td.us::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 12px; border-radius: 50%; background: var(--safe); border: 3px solid var(--ink); vertical-align: 1px; }
+  td.them { color: var(--fg-muted); }
+  .note { font-size: 17px; color: var(--fg-muted); }
 </style></head><body>
 <h1>Updraft compared</h1>
-<table>
+<div class="board"><table>
   <colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup>
-  <thead><tr><th></th><th>Updraft</th><th>Closed screen agents</th></tr></thead>
+  <thead><tr><th></th><th class="us">Updraft</th><th>Closed screen agents</th></tr></thead>
   <tbody>
-    <tr><td>Open source</td><td>Yes, MIT</td><td>Usually not</td></tr>
-    <tr><td>Models</td><td>Any: hosted or local</td><td>Usually the vendor's own</td></tr>
-    <tr><td>Platforms</td><td>macOS 14+</td><td>Varies</td></tr>
-    <tr><td>Price</td><td>Free; you pay your model</td><td>Varies</td></tr>
-    <tr><td>Dry run by default</td><td>Yes</td><td>Varies</td></tr>
-    <tr><td>Keys and data</td><td>Your keys, no telemetry</td><td>Usually a vendor account</td></tr>
+    <tr><td>Open source</td><td class="us">Yes, MIT</td><td class="them">Usually not</td></tr>
+    <tr><td>Models</td><td class="us">Any: hosted or local</td><td class="them">Usually the vendor's own</td></tr>
+    <tr><td>Platforms</td><td class="us">macOS 14+</td><td class="them">Varies</td></tr>
+    <tr><td>Price</td><td class="us">Free; you pay your model</td><td class="them">Varies</td></tr>
+    <tr><td>Dry run by default</td><td class="us">Yes</td><td class="them">Varies</td></tr>
+    <tr><td>Keys and data</td><td class="us">Your keys, no telemetry</td><td class="them">Usually a vendor account</td></tr>
   </tbody>
-</table>
+</table></div>
+<img class="buddy" src="buddy.svg" alt="" style="right: 300px; bottom: 60px; width: 70px; transform: rotate(-8deg)"><div class="bubble" style="right: 64px; bottom: 96px; font-size: 28px">Your keys stay yours.</div>
 <div class="note">General categories, not a specific product. See the README for details.</div>
 </body></html>
