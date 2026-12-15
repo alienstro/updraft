@@ -10,17 +10,18 @@
              display: flex; align-items: center; gap: 22px; padding: 0 20px; font-size: 13px; font-weight: 500; color: #eef; }
   .menubar .t { margin-left: auto; }
   .win { position: absolute; left: 260px; top: 110px; width: 921px; height: 601px; border-radius: var(--radius);
-         background: var(--surface); box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--line); }
+         background: var(--surface-2); box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--line); }
   .titlebar { height: 41px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; position: relative; font-size: 13px; font-weight: 600; }
   .dots { position: absolute; left: 14px; display: flex; gap: 8px; } .dots i { width: 12px; height: 12px; border-radius: 50%; }
-  .side { position: absolute; left: 0; top: 41px; bottom: 0; width: 261px; background: var(--n-900); border-right: 1px solid var(--line); }
+  .side { position: absolute; left: 0; top: 41px; bottom: 0; width: 261px; background: var(--surface); border-right: 1px solid var(--line); }
   .btn { position: absolute; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; font-size: 14px; font-weight: 600; }
   .new { left: 16px; top: 52px; width: 121px; height: 35px; background: var(--accent); color: #fff; }
   .send { left: 804px; top: 52px; width: 101px; height: 35px; background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); }
   .note { position: absolute; left: 8px; width: 245px; padding: 10px 14px; box-sizing: border-box; border-radius: 8px; }
   .note b { display: block; font-size: 14px; font-weight: 600; } .note span { font-size: 12px; color: var(--fg-muted); }
   .note.on { background: var(--surface-2); }
-  .body { position: absolute; left: 280px; top: 106px; width: 621px; height: 475px; border-radius: 10px; background: var(--n-950); padding: 16px; box-sizing: border-box; font-size: 14px; color: var(--fg-muted); }
+  :root[data-theme="light"] .note.on { background: var(--n-100); } :root[data-theme="light"] .side { background: var(--n-0); } :root[data-theme="light"] .win { background: var(--n-0); } :root[data-theme="light"] .body { background: var(--n-50); border: 1px solid var(--n-200); }
+  .body { position: absolute; left: 280px; top: 106px; width: 621px; height: 475px; border-radius: 10px; background: var(--bg); padding: 16px; box-sizing: border-box; font-size: 14px; color: var(--fg-muted); }
   .dock { position: absolute; left: 524px; top: 816px; width: 393px; height: 77px; border-radius: 22px; background: rgba(255,255,255,.14); backdrop-filter: blur(10px);
           display: flex; align-items: center; justify-content: center; gap: 16px; border: 1px solid rgba(255,255,255,.18); }
   .app { width: 58px; height: 58px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 28px; }
