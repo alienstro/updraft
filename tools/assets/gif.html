@@ -33,11 +33,11 @@
   // buddy: tip position (the ring it points at), tilt; bubble: left, top, side, html
   const SCENES = [
     { tip: [480, 330], tilt: -6, bub: [540, 250, "r", "Hi! I'm listening..."] },
-    { tip: [381, 560], tilt: 160, bub: [470, 420, "r", "Dock first.<br><span>Green: safe, I'd just do it.</span>"] },
+    { tip: [381, 560], tilt: -120, bub: [480, 400, "r", "Dock first.<br><span>Green: safe, runs when live.</span>"] },
     { tip: [224, 119], tilt: -4, bub: [276, 150, "r", "Then New Note.<br><span>Still only pointing!</span>"] },
     { tip: [567, 302], tilt: -4, bub: [620, 330, "r", "Type the list here?<br><span>Orange: I ask first.</span>"] },
     { tip: [743, 119], tilt: 10, bub: [404, 160, "l", "Send it to the team?<br><span>I'll wait for your yes.</span>"] },
-    { tip: [800, 420], tilt: 18, bub: [452, 440, "l", "Esc Esc. You're the boss!<br><span>Nothing was sent.</span>"] },
+    { tip: [800, 420], tilt: 18, bub: [452, 440, "l", "Esc Esc: stopped.<br><span>Nothing was sent.</span>"] },
   ];
   function show(f) {
     const shown = f < 6 ? 0 : f < 7 ? 1 : f < 8 ? 2 : f < 9 ? 3 : 4;

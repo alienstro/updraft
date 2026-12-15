@@ -7,25 +7,21 @@
   body { width: 1600px; height: 840px; box-sizing: border-box; padding: 64px; display: grid; grid-template-columns: 1fr 860px; gap: 56px; align-items: center; overflow: hidden; position: relative; }
   .left { align-self: stretch; display: flex; flex-direction: column; }
   h1 { margin: 48px 0 0; font-family: var(--display); font-weight: 800; font-size: 100px; line-height: .95; letter-spacing: -.01em; }
-  h1 .yes { color: var(--safe); }
+  h1 .yes { color: var(--safe-text); }
   .sub { margin: 24px 0 0; font-size: 24px; line-height: 1.4; color: var(--fg-muted); max-width: 560px; }
   .sub b { color: var(--fg); font-weight: 800; }
-  .legend { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .try { margin-top: auto; }
+  .legend { position: absolute; left: 0; bottom: -62px; display: flex; gap: 10px; white-space: nowrap; }
+  .legend .chip { font-size: 16px; padding: 6px 12px 6px 8px; }
+  .try { margin-top: 56px; }
   .shotwrap { position: relative; }
   .screen { position: relative; width: 860px; height: 561px; border-radius: var(--radius); overflow: hidden; border: var(--stroke) solid var(--line); box-shadow: var(--shadow); box-sizing: border-box; }
   .screen img#backdrop { position: absolute; left: -246.8px; top: -106.7px; width: 1344.7px; height: 840.4px; }
-  .note { position: absolute; right: 0; bottom: -40px; font-size: 16px; color: var(--fg-muted); }
+  .note { position: absolute; right: 0; bottom: -50px; font-size: 16px; color: var(--fg-muted); }
 </style></head><body>
 <div class="left">
   <div class="brand"><img src="buddy.svg" alt=""><span>Updraft</span></div>
   <h1>It points.<br><span class="yes">You say yes.</span></h1>
   <p class="sub">An open-source computer-use agent for your Mac. It <b>shows every click it plans</b>, right on your screen, and waits for you before anything risky.</p>
-  <div class="legend">
-    <span class="chip" style="--c: var(--safe)">Green: runs</span>
-    <span class="chip" style="--c: var(--review)">Orange: asks you</span>
-    <span class="chip" style="--c: var(--blocked)">Red: never</span>
-  </div>
   <div class="try"><div class="sticker"><small>Try it: no key, no Mac</small><code>make demo</code></div></div>
 </div>
 <div class="shotwrap">
@@ -44,6 +40,11 @@
   </div>
   <img class="buddy" src="buddy.svg" alt="" style="left: 452px; top: 262px; width: 104px; transform: rotate(-10deg)">
   <div class="bubble" style="left: 548px; top: 176px">Type the note here?<br><span>I'll wait for your yes.</span></div>
+  <div class="legend">
+    <span class="chip" style="--c: var(--safe)">Green: runs when live</span>
+    <span class="chip" style="--c: var(--review)">Orange: asks first</span>
+    <span class="chip" style="--c: var(--blocked)">Red: never</span>
+  </div>
   <div class="note">Sample desktop, fake data</div>
 </div>
 </body></html>

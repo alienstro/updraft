@@ -27,7 +27,7 @@ svg.marks .ring { stroke-dasharray: none; }
 
 .bubble { position: absolute; padding: 14px 20px; background: var(--surface); color: var(--fg); border: var(--stroke) solid var(--line);
   border-radius: 22px; box-shadow: var(--shadow); font-family: var(--hand); font-weight: 700; font-size: 30px; line-height: 1.05; white-space: nowrap; }
-.bubble span { font-size: 24px; color: var(--fg-muted); }
+.bubble span { font-size: 27px; color: var(--fg); }
 .bubble::after { content: ""; position: absolute; left: -16px; bottom: 18px; width: 22px; height: 22px; background: var(--surface);
   border-left: var(--stroke) solid var(--line); border-bottom: var(--stroke) solid var(--line); transform: rotate(45deg); }
 :root[data-theme="dark"] .bubble { box-shadow: 6px 6px 0 #000; }
