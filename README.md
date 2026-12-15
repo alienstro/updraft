@@ -31,7 +31,7 @@ keys and the mouse.
 Requires macOS 14+ and Python 3.11+ for live runs; the demo and the tests run on any OS.
 
 ```bash
-git clone https://github.com/OWNER/updraft.git && cd updraft
+git clone https://github.com/alienstro/updraft.git && cd updraft
 make app
 .venv/bin/updraft run "open Notes"          # a dry run: plans and marks, clicks nothing
 ```
