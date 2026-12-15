@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Demo screen</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { width: 1440px; height: 900px; position: relative; overflow: hidden;
+         background: linear-gradient(160deg, #2a2f6b 0%, #4b3a8f 45%, #8a5a9e 100%); }
+  .menubar { position: absolute; inset: 0 0 auto 0; height: 29px; background: rgba(13,15,26,.55); backdrop-filter: blur(8px);
+             display: flex; align-items: center; gap: 22px; padding: 0 20px; font-size: 13px; font-weight: 500; color: #eef; }
+  .menubar .t { margin-left: auto; }
+  .win { position: absolute; left: 260px; top: 110px; width: 921px; height: 601px; border-radius: var(--radius);
+         background: var(--surface); box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--line); }
+  .titlebar { height: 41px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; position: relative; font-size: 13px; font-weight: 600; }
+  .dots { position: absolute; left: 14px; display: flex; gap: 8px; } .dots i { width: 12px; height: 12px; border-radius: 50%; }
+  .side { position: absolute; left: 0; top: 41px; bottom: 0; width: 261px; background: var(--n-900); border-right: 1px solid var(--line); }
+  .btn { position: absolute; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+  .new { left: 16px; top: 52px; width: 121px; height: 35px; background: var(--accent); color: #fff; }
+  .send { left: 804px; top: 52px; width: 101px; height: 35px; background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); }
+  .note { position: absolute; left: 8px; width: 245px; padding: 10px 14px; box-sizing: border-box; border-radius: 8px; }
+  .note b { display: block; font-size: 14px; font-weight: 600; } .note span { font-size: 12px; color: var(--fg-muted); }
+  .note.on { background: var(--surface-2); }
+  .body { position: absolute; left: 280px; top: 106px; width: 621px; height: 475px; border-radius: 10px; background: var(--n-950); padding: 16px; box-sizing: border-box; font-size: 14px; color: var(--fg-muted); }
+  .dock { position: absolute; left: 524px; top: 816px; width: 393px; height: 77px; border-radius: 22px; background: rgba(255,255,255,.14); backdrop-filter: blur(10px);
+          display: flex; align-items: center; justify-content: center; gap: 16px; border: 1px solid rgba(255,255,255,.18); }
+  .app { width: 58px; height: 58px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 28px; }
+  /* overlay: rings and tags */
+  .ring { position: absolute; width: 46px; height: 46px; border-radius: 50%; box-sizing: border-box; border: 3px solid var(--c); box-shadow: 0 0 0 3px rgba(255,255,255,.22); margin: -23px 0 0 -23px; }
+  .ring::before { content: attr(data-n); position: absolute; left: -10px; top: -14px; width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #fff;
+                  font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .tag { position: absolute; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(13,15,26,.92); border: 1.5px solid var(--c);
+         font-size: 14px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .tag em { font-style: normal; font-weight: 500; color: var(--c); }
+  .safe { --c: var(--safe); } .review { --c: var(--review); }
+  .key { position: absolute; left: 40px; top: 826px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 500; color: #fff; }
+  .key span { display: flex; align-items: center; gap: 8px; } .key i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+  :root[data-theme="light"] body { background: linear-gradient(160deg, #9fc3f0 0%, #d5c2e6 50%, #f7c9b0 100%); }
+  :root[data-theme="light"] .menubar { background: rgba(255,255,255,.55); color: var(--n-900); }
+  :root[data-theme="light"] .key { color: var(--n-900); }
+  :root[data-theme="light"] .dock { background: rgba(255,255,255,.45); border-color: rgba(255,255,255,.6); }
+  .bare .ring, .bare .tag, .bare .key { display: none; }
+</style></head><body>
+  <div class="menubar"><span></span><b>Notes</b><span>File</span><span>Edit</span><span>View</span><span class="t">Tue 9:41</span></div>
+  <div class="win">
+    <div class="titlebar"><div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>Notes</div>
+    <div class="side"></div>
+    <div class="btn new">+ New Note</div>
+    <div class="btn send">Send</div>
+    <div class="note on" style="top:104px"><b>Team checklist</b><span>Today</span></div>
+    <div class="note" style="top:166px"><b>Groceries</b><span>Mon</span></div>
+    <div class="note" style="top:228px"><b>Book ideas</b><span>Sun</span></div>
+    <div class="note" style="top:290px"><b>Trip plan</b><span>Last week</span></div>
+    <div class="body">Click here and start typing</div>
+  </div>
+  <div class="dock">
+    <div class="app" style="background:#e6a700">&#9998;</div><div class="app" style="background:#3b82f6">&#9993;</div>
+    <div class="app" style="background:#38a3f5">&#9633;</div><div class="app" style="background:#22a06b">&#9678;</div><div class="app" style="background:#7a7f95">&#9881;</div>
+  </div>
+  <div class="ring safe" data-n="1" style="left:572px; top:858px"></div>
+  <div class="tag safe" style="left:560px; top:770px"><em>1</em> click Notes icon</div>
+  <div class="ring safe" data-n="2" style="left:336px; top:179px"></div>
+  <div class="tag safe" style="left:412px; top:163px"><em>2</em> click New Note</div>
+  <div class="ring review" data-n="3" style="left:850px; top:453px"></div>
+  <div class="tag review" style="left:890px; top:440px"><em>3</em> type note body &middot; review</div>
+  <div class="ring review" data-n="4" style="left:1114px; top:179px"></div>
+  <div class="tag review" style="left:840px; top:163px"><em>4</em> click Send &middot; review</div>
+  <div class="key"><span class="safe"><i></i>Safe: runs on its own</span><span class="review"><i></i>Review: waits for your yes</span></div>
+</body></html>

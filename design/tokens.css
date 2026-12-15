@@ -1,0 +1,38 @@
+/* Updraft design tokens. One accent, one neutral scale, one font family, one radius, one shadow.
+   Status colours (safe, review, blocked) are product semantics, not decoration. */
+@font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  --accent: #5b5bf0;          /* the only brand colour */
+  --accent-ink: #ffffff;
+
+  --n-0: #ffffff; --n-50: #f6f7fb; --n-100: #eceef5; --n-200: #dcdfea; --n-300: #c3c8d9;
+  --n-500: #737a92; --n-700: #3a4054; --n-800: #232838; --n-900: #151826; --n-950: #0d0f1a;
+
+  --safe: #1f9d6b; --review: #e08a00; --blocked: #d6403a;   /* semantics only */
+
+  --bg: var(--n-950); --surface: var(--n-900); --surface-2: var(--n-800);
+  --fg: #f3f4fa; --fg-muted: #9aa1b9; --line: #2b3047;
+
+  --font: "Inter", "Noto Sans", sans-serif;
+  --mono: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+
+  /* type scale (px, for 1440-wide assets) */
+  --t-xs: 14px; --t-s: 16px; --t-m: 20px; --t-l: 28px; --t-xl: 44px; --t-xxl: 72px;
+  /* spacing scale */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --radius: 12px;
+  --shadow: 0 18px 48px rgba(13, 15, 26, .35), 0 2px 6px rgba(13, 15, 26, .25);
+}
+:root[data-theme="light"] {
+  --bg: var(--n-50); --surface: var(--n-0); --surface-2: var(--n-100);
+  --fg: var(--n-900); --fg-muted: var(--n-500); --line: var(--n-200);
+  --shadow: 0 18px 48px rgba(35, 40, 56, .18), 0 2px 6px rgba(35, 40, 56, .12);
+}
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); }
+.icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
