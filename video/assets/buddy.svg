@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 140" width="110" height="140">
+  <!-- Updraft's cursor buddy: a mouse pointer with a face. The tip is the point it plans to click. -->
+  <path d="M12 8 L12 112 L37 89 L55 128 L74 119 L56 81 L92 81 Z"
+        fill="#3d7bff" stroke="#15122a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M20 26 L20 52" stroke="#ffffff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="29" cy="62" rx="7" ry="8.5" fill="#ffffff" stroke="#15122a" stroke-width="3"/>
+  <ellipse cx="48" cy="62" rx="7" ry="8.5" fill="#ffffff" stroke="#15122a" stroke-width="3"/>
+  <circle cx="31" cy="64" r="3.6" fill="#15122a"/>
+  <circle cx="50" cy="64" r="3.6" fill="#15122a"/>
+  <circle cx="21" cy="76" r="4" fill="#ff8fb1" opacity=".9"/>
+  <circle cx="57" cy="76" r="4" fill="#ff8fb1" opacity=".9"/>
+  <path d="M31 75 Q38.5 82 46 75" fill="none" stroke="#15122a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
