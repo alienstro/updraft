@@ -36,3 +36,12 @@ and tests that do not need it, and say in RESULT.md that the host must render an
 `make test`
 ## Do not touch
 `src/updraft/`, `design/`, `plans/`, `docs/`.
+
+## Fix (round 1, from the reviewer; do these and nothing else)
+- `how-it-works.html`: draw a real SVG loop arrow from step 6 back to step 2 and a wrap connector from step 3 down to step 4. Size the boxes to their content (no half-empty boxes) and close the dead gap above the "Always on" strip.
+- `hero.html`: move the rings to the button edge and the icon side exactly as in `design/screens/demo.html` so they do not cover "New Note" or the Notes icon. Make the embedded demo screen wider (at least 760 px) so its text is 12 px or more, or crop to the Notes window.
+- The light backdrop sidebar text is unreadable in `backdrop-light.png`. The owner is replacing the backdrops in your worktree with new ones (already copied): re-check the light hero against them and do not edit the backdrops.
+- `modes.html` and `compare.html`: remove `min-height: 520px` or fill the 900 px height on purpose; no half-empty cards.
+- `gif.html`/`render_assets.py`: hold the review and stop frames with repeated frames so the hook GIF runs about 4 s, not 1.6 s. Wait for fonts with `page.wait_for_function("document.fonts.status==='loaded'")` and wait for `img.decode()` of the backdrop before each screenshot.
+- Tests: assert the hero headline and the 6 steps are in the pages, and the GIF frame count.
+- Use tokens for `#fff` and the ring halo; `.env.example` must not be modified (revert it if the sandbox changed it).
