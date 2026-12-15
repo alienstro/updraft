@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<title>How Updraft works</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<style>
+  body { position: relative; width: 1600px; height: 900px; box-sizing: border-box; padding: 64px; overflow: hidden;
+         display: flex; flex-direction: column; gap: 64px; }
+  h1 { margin: 0; font-size: var(--t-xl); font-weight: 700; letter-spacing: -.01em; }
+  /* Rows size to their content. Extra height goes between the rows, where the wrap connector runs. */
+  .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; align-content: space-between; margin-right: 32px; }
+  .step { position: relative; min-width: 0; box-sizing: border-box; padding: 28px 32px; border-radius: var(--radius);
+          background: var(--surface); border: 2px solid var(--line); }
+  .step h2 { margin: 0 0 12px; font-size: var(--t-l); font-weight: 600; display: flex; align-items: center; gap: 12px; }
+  .step h2 .icon { width: 32px; height: 32px; color: var(--accent); flex: none; }
+  .step h2 b { color: var(--fg-muted); font-weight: 600; }
+  .step p { margin: 0; font-size: var(--t-m); line-height: 1.45; color: var(--fg-muted); }
+  .step.review { border-color: var(--review); } .step.review h2 .icon { color: var(--review); }
+  .arrow { position: absolute; right: -40px; top: 50%; width: 32px; height: 32px; margin-top: -16px; color: var(--fg-muted); }
+  .strip { display: flex; align-items: center; gap: 24px; padding: 28px 32px; border-radius: var(--radius);
+           background: var(--surface); border: 2px solid var(--blocked); }
+  .strip .icon { width: 40px; height: 40px; color: var(--blocked); flex: none; }
+  .strip h2 { margin: 0 0 4px; font-size: var(--t-l); font-weight: 600; color: var(--blocked); }
+  .strip p { margin: 0; font-size: var(--t-m); color: var(--fg-muted); }
+  .icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #links { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; pointer-events: none; }
+  #links path { fill: none; stroke: var(--fg-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #links path.loop { stroke: var(--accent); }
+  #links text { fill: var(--accent); font-family: var(--font); font-size: var(--t-s); font-weight: 600; }
+</style></head><body>
+<h1>How Updraft works</h1>
+<div class="grid">
+  <div class="step"><h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><b>1</b> Listen</h2><p>You speak or type. It starts while you still talk.</p>
+    <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+  <div class="step"><h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><b>2</b> See</h2><p>It captures the screen as a frame.</p>
+    <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+  <div class="step"><h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><b>3</b> Plan</h2><p>Your model picks one next action.</p></div>
+  <div class="step"><h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg><b>4</b> Mark</h2><p>A ring shows where it will click.</p>
+    <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+  <div class="step review"><h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><b>5</b> Confirm</h2><p>Nothing runs until you say yes. Send and delete pause.</p>
+    <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+  <div class="step"><h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><b>6</b> Act</h2><p>Live mode only. Then it looks again.</p></div>
+</div>
+<svg id="links" viewBox="0 0 1600 900" aria-hidden="true"><path id="wrap"/><path id="loop" class="loop"/><text id="label">Repeat from step 2 until done</text></svg>
+<div class="strip">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+  <div><h2>Always on: you win</h2><p>Esc twice stops the run. Moving the mouse takes back control. Say "stop" or "actually ..." to change course.</p></div>
+</div>
+<script>
+  // Draw the wrap connector (3 to 4) and the loop arrow (6 to 2) from the real box positions.
+  const box = (n) => document.querySelectorAll(".step")[n - 1].getBoundingClientRect();
+  const tip = (x, y) => `M${x - 7} ${y - 9}L${x} ${y}L${x + 7} ${y - 9}`;
+  const s2 = box(2), s3 = box(3), s4 = box(4), s6 = box(6);
+  const midY = (s3.bottom + s4.top) / 2, x3 = s3.left + s3.width / 2, x4 = s4.left + s4.width / 2;
+  document.getElementById("wrap").setAttribute("d",
+    `M${x3} ${s3.bottom}V${midY}H${x4}V${s4.top - 2}` + tip(x4, s4.top - 2));
+  const gx = s6.right + 24, topY = s2.top - 32, x2 = s2.left + s2.width / 2;
+  document.getElementById("loop").setAttribute("d",
+    `M${s6.right} ${s6.top + s6.height / 2}H${gx}V${topY}H${x2}V${s2.top - 2}` + tip(x2, s2.top - 2));
+  const label = document.getElementById("label");
+  label.setAttribute("x", x2 + 24); label.setAttribute("y", topY - 10);
+</script>
+</body></html>

@@ -1,4 +1,4 @@
-"""Colors for the marks, per theme."""
+"""Colors for the marks, per theme. Status colors come from design/tokens.css."""
 
 from __future__ import annotations
 
@@ -27,20 +27,20 @@ class Palette:
 
 
 DARK = Palette(
-    safe=(64, 156, 255),
-    review=(255, 176, 32),
-    blocked=(255, 69, 58),
-    pill_fill=(28, 28, 32),
-    pill_text=(240, 240, 245),
+    safe=(31, 157, 107),
+    review=(224, 138, 0),
+    blocked=(214, 64, 58),
+    pill_fill=(13, 15, 26),
+    pill_text=(244, 245, 250),
     badge_text=(255, 255, 255),
 )
 
 LIGHT = Palette(
-    safe=(10, 108, 224),
-    review=(214, 128, 0),
-    blocked=(214, 40, 30),
-    pill_fill=(250, 250, 252),
-    pill_text=(28, 28, 32),
+    safe=(31, 157, 107),
+    review=(224, 138, 0),
+    blocked=(214, 64, 58),
+    pill_fill=(13, 15, 26),
+    pill_text=(244, 245, 250),
     badge_text=(255, 255, 255),
 )
 

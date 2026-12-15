@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 from updraft.imaging import frame_from_image
 from updraft.overlay import ImageOverlay, NullOverlay, make_live_overlay, render_marks
 from updraft.overlay.layout import corner_layout, pill_box, to_screen_points
-from updraft.overlay.render import RING_RADIUS
+from updraft.overlay.render import PILL_ALPHA, RING_RADIUS
 from updraft.overlay.style import DARK
 from updraft.types import Action, ActionKind, Point, Risk, SafetyDecision
 
@@ -102,8 +102,10 @@ def test_to_screen_points_2x_frame():
 def test_corner_pill_fill_color_over_several_pixels():
     out = render_marks(make_frame(), [dec(kind=ActionKind.TYPE, label="")])
     y = 6 + 12
+    a = PILL_ALPHA / 255
+    expected = tuple(round(f * a + 200 * (1 - a)) for f in DARK.pill_fill)
     samples = [out.getpixel((W - 6 - 6 - dx, y)) for dx in range(4)]
-    assert sum(close(p, DARK.pill_fill, 10) for p in samples) >= 3
+    assert sum(close(p, expected, 10) for p in samples) >= 3
 
 
 @pytest.mark.parametrize("pt", [Point(0, 0), Point(W - 1, 0), Point(0, H - 1),

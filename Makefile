@@ -26,11 +26,9 @@ doctor: .venv/.stamp ## Check this machine
 test: .venv/.stamp ## Run the tests
 	.venv/bin/python -m pytest
 
-SHOTS := popover:dark onboarding:light states:dark confirm:light
 
-assets: .venv/.stamp ## Render the launch images and the hook GIF into assets/ (fake data)
-	.venv/bin/python tools/make_assets.py --out assets --frames-dir runs/gif
-	@for s in $(SHOTS); do .venv/bin/updraft shot $${s%%:*} --theme $${s##*:} --out assets; done
+assets: .venv/.stamp ## Render the launch images and the hook GIF into assets/ (needs: pip install -e ".[assets]")
+	.venv/bin/python tools/render_assets.py --out assets --frames-dir runs/gif
 	ffmpeg -loglevel error -y -framerate 10 -i runs/gif/f-%03d.png \
 	  -vf "scale=420:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" \
 	  -loop 0 assets/updraft-hook-talk-small.gif

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<title>Updraft hero</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<style>
+  /* The renderer sets data-theme and the backdrop image for each theme. */
+  body { width: 1600px; height: 840px; box-sizing: border-box; padding: 64px; overflow: hidden;
+         display: grid; grid-template-columns: 1fr 921px; gap: 48px; align-items: center; }
+  .copy { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 16px; font-size: var(--t-l); font-weight: 700; }
+  .brand .mark { width: 48px; height: 48px; }
+  h1 { margin: 0; font-size: var(--t-xl); line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+  .sub { margin: 0; font-size: var(--t-m); color: var(--fg-muted); }
+  .pills { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+          border: 2px solid var(--c); color: var(--c); font-weight: 600; font-size: var(--t-s); }
+  .icon { width: 20px; height: 20px; }
+  .safe { --c: var(--safe); } .review { --c: var(--review); } .acc { --c: var(--accent); }
+  .screen { position: relative; width: 921px; height: 601px; border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); border: 1px solid var(--line); }
+  /* Crop to the Notes window at 1:1, so the sidebar labels stay 12 px: the window starts at x 260, y 110. */
+  .screen img { position: absolute; left: -260px; top: -110px; width: 1440px; height: 900px; display: block; }
+  .ring { position: absolute; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box;
+          border: 3px solid var(--c); box-shadow: 0 0 0 3px var(--halo); margin: -16px 0 0 -16px; }
+  .ring::before { content: attr(data-n); position: absolute; left: -10px; top: -12px; width: 22px; height: 22px;
+                  border-radius: 50%; background: var(--c); color: var(--accent-ink); font-size: 14px; font-weight: 700;
+                  display: flex; align-items: center; justify-content: center; }
+</style></head><body>
+<div class="copy">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--accent)"/><g fill="none" stroke="var(--accent-ink)" stroke-width="5" stroke-linecap="round"><path d="M16 46c8-4 8-14 16-18"/><path d="M26 50c8-4 8-14 16-18"/><path d="M36 54c8-4 8-14 16-18"/></g></svg>
+    Updraft
+  </div>
+  <h1>Tell your Mac what to do. See every click first.</h1>
+  <p class="sub">Open source. Any model. Dry run by default. Esc twice or move the mouse to take back control.</p>
+  <div class="pills">
+    <span class="pill acc"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>dry run</span>
+    <span class="pill safe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>confirm</span>
+    <span class="pill review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>review on send</span>
+  </div>
+</div>
+<div class="screen">
+  <img id="backdrop" src="../../src/updraft/shots/backdrop-dark.png" alt="">
+  <div class="ring safe" data-n="1" style="left:22px;top:69px"></div>
+  <div class="ring review" data-n="2" style="left:590px;top:343px"></div>
+  <div class="ring review" data-n="3" style="left:900px;top:69px"></div>
+</div>
+</body></html>

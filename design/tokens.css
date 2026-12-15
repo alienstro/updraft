@@ -26,12 +26,14 @@
   --t-xs: 14px; --t-s: 16px; --t-m: 20px; --t-l: 28px; --t-xl: 44px; --t-xxl: 72px;
   /* spacing scale */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --halo: rgba(255, 255, 255, .22);   /* ring halo on busy backgrounds */
   --radius: 12px;
   --shadow: 0 18px 48px rgba(13, 15, 26, .35), 0 2px 6px rgba(13, 15, 26, .25);
 }
 :root[data-theme="light"] {
   --bg: var(--n-50); --surface: var(--n-0); --surface-2: var(--n-100);
   --fg: var(--n-900); --fg-muted: var(--n-500); --line: var(--n-200);
+  --halo: rgba(13, 15, 26, .18);
   --shadow: 0 18px 48px rgba(35, 40, 56, .18), 0 2px 6px rgba(35, 40, 56, .12);
 }
 html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); }
