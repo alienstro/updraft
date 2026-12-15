@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); }
+      :root { --ground: #0d0f1a; --ink: #f3f4fa; --muted: #9aa1b9; --accent: #5b5bf0; --safe: #1f9d6b; --review: #e08a00; --font-display: "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-display); color: var(--ink); }
+      .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+      h1 { font-size: 96px; font-weight: 700; letter-spacing: -0.03em; text-align: center; line-height: 1.05; }
+      h2 { font-size: 56px; font-weight: 700; letter-spacing: -0.02em; text-align: center; }
+      p.sub { font-size: 40px; color: var(--muted); text-align: center; }
+      .shot { border-radius: 16px; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+      .cap { font-size: 28px; color: var(--muted); }
+      .logo { height: 190px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26" data-width="1920" data-height="1080">
+
+      <div id="s1" class="scene clip" data-start="0" data-duration="4" data-track-index="0">
+        <img class="logo" src="assets/updraft-logo-dark.png" alt="Updraft" />
+        <h1>Tell your Mac what to do.<br />See every click first.</h1>
+      </div>
+
+      <div id="s2" class="scene clip" data-start="4" data-duration="8" data-track-index="0">
+        <h2>It plans. It marks. You decide.</h2>
+        <img id="step" class="shot" src="assets/step-01.png" alt="Step 1" style="height:700px" />
+        <p class="cap">Sample desktop with fake data. Dry run: nothing is clicked.</p>
+      </div>
+
+      <div id="s3" class="scene clip" data-start="12" data-duration="5" data-track-index="0">
+        <img class="shot" src="assets/updraft-feature-how-it-works.png" alt="How it works" style="width:1500px" />
+      </div>
+
+      <div id="s4" class="scene clip" data-start="17" data-duration="5" data-track-index="0">
+        <img class="shot" src="assets/updraft-feature-modes.png" alt="Three ways to run" style="width:1500px" />
+      </div>
+
+      <div id="s5" class="scene clip" data-start="22" data-duration="4" data-track-index="0">
+        <img class="logo" src="assets/updraft-logo-dark.png" alt="Updraft" />
+        <h1>Dry run by default.</h1>
+        <p class="sub">Open source. Any model. Esc twice to stop.</p>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const fadeIn = (id, t) => tl.fromTo(id, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t);
+      const fadeOut = (id, t) => tl.to(id, { opacity: 0, duration: 0.4, ease: "power2.in" }, t);
+      [["#s1", 0, 4], ["#s2", 4, 12], ["#s3", 12, 17], ["#s4", 17, 22], ["#s5", 22, 26]].forEach(([id, a, b]) => {
+        fadeIn(id, a); if (b < 26) fadeOut(id, b - 0.4);
+      });
+      // Scene 2: step through the five real frames from `updraft demo`.
+      [2, 3, 4, 5].forEach((n, i) => {
+        tl.call(() => { document.getElementById("step").src = "assets/step-0" + n + ".png"; }, null, 5.6 + i * 1.6);
+      });
+      tl.call(() => { document.getElementById("step").src = "assets/step-01.png"; }, null, 4.0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
