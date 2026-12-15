@@ -1,0 +1,24 @@
+# Python build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local environment
+.venv/
+.env
+.env.*
+!.env.example
+
+# Run output (demo frames, dry-run images)
+runs/
+
+# Worker files
+.ship-fast/
+
+# OS
+.DS_Store

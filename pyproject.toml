@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "updraft"
+version = "0.1.0"
+description = "An open-source macOS computer-use agent for any model: it sees the screen, shows where it will click, and acts only after you confirm."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Updraft contributors" }]
+requires-python = ">=3.11"
+dependencies = [
+  "pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+]
+# MAC-LIVE: only needed for live runs on macOS. Tests never import these.
+mac = [
+  "pyobjc-framework-Quartz; sys_platform == 'darwin'",
+  "pyobjc-framework-Cocoa; sys_platform == 'darwin'",
+  "pyobjc-framework-AVFoundation; sys_platform == 'darwin'",
+  "pyobjc-framework-ApplicationServices; sys_platform == 'darwin'",
+  "sounddevice; sys_platform == 'darwin'",
+]
+
+[project.scripts]
+updraft = "updraft.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
