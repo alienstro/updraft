@@ -8,8 +8,8 @@ from typing import Sequence
 
 from PIL import Image, ImageDraw, ImageFont
 
-from updraft.overlay.layout import (CARD_BORDER, CARD_RADIUS, CARD_SHADOW, CARD_W, FONT_SIZE,
-                                    KEY_BOTTOM, KEY_LEFT, TITLE_SIZE, Box, card_origin)
+from updraft.overlay.layout import (CARD_BORDER, CARD_CORNERS, CARD_RADIUS, CARD_SHADOW, CARD_W,
+                                    FONT_SIZE, KEY_CORNERS, TITLE_SIZE, Box, corner_box, touches)
 from updraft.overlay.style import RGB, Palette
 from updraft.types import Action, ActionKind, Mode, Risk, SafetyDecision, is_missing_key
 
@@ -188,10 +188,12 @@ def hints_for(state: str, mode: Mode, number: int, error: str = "") -> list[str]
 
 def paint_card(base: Image.Image, pal: Palette, decisions: Sequence[SafetyDecision], *,
                mode: Mode = Mode.DRY_RUN, task: str = "", state: str = "main",
-               start: int = 1, done: int = 0, scale: float = 1.0, error: str = "") -> Box:
-    """Draw the status card at the top right. Steps are numbered from `start`.
+               start: int = 1, done: int = 0, scale: float = 1.0, error: str = "",
+               avoid: Sequence[Box] = ()) -> Box:
+    """Draw the status card. Steps are numbered from `start`.
 
-    The first `done` decisions already ran. Returns the box of the card.
+    The first `done` decisions already ran. The card takes the first corner that touches no box
+    in `avoid`, or else the top right. Returns the box of the card.
     """
     if state not in STATES:
         raise ValueError(f"Unknown state {state!r}. Use one of: {', '.join(STATES)}.")
@@ -266,8 +268,10 @@ def paint_card(base: Image.Image, pal: Palette, decisions: Sequence[SafetyDecisi
 
     pad_y = (CARD_BORDER + 16) * s
     height = sum(h for h, _ in blocks) + gap * (len(blocks) - 1) + 2 * pad_y
-    x0, y0 = card_origin(base.width, s)
-    box = (x0, y0, x0 + round(CARD_W * s), y0 + round(height))
+    size = (round(CARD_W * s), round(height))
+    boxes = [corner_box(c, size, base.size, s) for c in CARD_CORNERS]
+    box = next((b for b in boxes if not touches(b, avoid, s)), boxes[0])
+    x0, y0 = box[:2]
     _panel(base, box, pal, s)
     draw = ImageDraw.Draw(base)
     x, y = x0 + (CARD_BORDER + 20) * s, y0 + pad_y
@@ -277,21 +281,24 @@ def paint_card(base: Image.Image, pal: Palette, decisions: Sequence[SafetyDecisi
     return box
 
 
-def key_box(frame_size: tuple[int, int], scale: float = 1.0) -> Box:
-    """Box of the colour key card at the bottom left."""
+def key_box(frame_size: tuple[int, int], scale: float = 1.0,
+            corner: str = KEY_CORNERS[0]) -> Box:
+    """Box of the colour key card at a corner, by default the bottom left."""
     s = scale
     f = font(round(FONT_SIZE * s), 700)
     widest = max(f.getlength(t) for t in KEY_TEXT.values())
     width = round(2 * (CARD_BORDER + 18) * s + 32 * s + widest)
     height = round((2 * (CARD_BORDER + 14) + 3 * 26 + 2 * 10) * s)
-    x0 = round(KEY_LEFT * s)
-    y1 = frame_size[1] - round(KEY_BOTTOM * s)
-    return (x0, y1 - height, x0 + width, y1)
+    return corner_box(corner, (width, height), frame_size, s)
 
 
-def paint_key(base: Image.Image, pal: Palette, scale: float = 1.0) -> None:
+def paint_key(base: Image.Image, pal: Palette, scale: float = 1.0, *,
+              avoid: Sequence[Box] = (), card: Box | None = None) -> Box:
+    """Draw the colour key in the first corner clear of the `card` and of the `avoid` boxes."""
     s = scale
-    box = key_box(base.size, s)
+    boxes = [key_box(base.size, s, c) for c in KEY_CORNERS]
+    off_card = [b for b in boxes if card is None or not touches(b, [card], s)] or boxes
+    box = next((b for b in off_card if not touches(b, avoid, s)), off_card[0])
     _panel(base, box, pal, s)
     f = font(round(FONT_SIZE * s), 700)
     x = box[0] + (CARD_BORDER + 18) * s
@@ -303,3 +310,4 @@ def paint_key(base: Image.Image, pal: Palette, scale: float = 1.0) -> None:
                                         outline=color, width=round(5 * s * n)))
         ImageDraw.Draw(base).text((x + 32 * s, cy), text, font=f, fill=pal.fg + (255,),
                                   anchor="lm")
+    return box
