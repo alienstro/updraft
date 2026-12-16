@@ -4,18 +4,8 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="app-screen.css">
 </head><body>
-<div class="desk"><img src="../../src/updraft/shots/backdrop-dark.png" alt=""></div>
-<div class="menu"><b>Notes</b><span>File</span><span>Edit</span><span>View</span></div>
-<div class="pill sample">Sample desktop, fake data</div>
-<div class="col">
-<div class="pill status" style="--c: var(--blocked)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Stopped: nothing was clicked</div>
-<div class="term"><div class="bar">Terminal · updraft</div><pre>$ updraft run --live \
-    "open Notes and send today's
-    checklist to the team"
-<span class="err">Missing ANTHROPIC_API_KEY: set the
-ANTHROPIC_API_KEY environment
-variable.</span>
-$ <span class="cursor"></span></pre></div>
+<img class="desk" src="../../src/updraft/shots/backdrop-dark.png" alt="">
+<div class="sample">Sample desktop, fake data</div>
+<div class="status" style="--c: var(--blocked)"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Updraft · Stopped</b><span>Missing ANTHROPIC_API_KEY. Nothing was clicked.<br>Set the key, or use a local model:<br><code>--model ollama:llama3.2-vision</code><br>Check setup: <code>updraft doctor</code></span></div>
 <div class="key"><span style="--c: var(--safe)"><i></i>Safe: runs without a question when live</span><span style="--c: var(--review)"><i></i>Review: waits for your yes</span><span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>
-</div>
 </body></html>

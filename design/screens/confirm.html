@@ -4,25 +4,10 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="app-screen.css">
 </head><body>
-<div class="desk"><img src="../../src/updraft/shots/backdrop-dark.png" alt=""></div>
-<div class="menu"><b>Notes</b><span>File</span><span>Edit</span><span>View</span></div>
-<div class="pill sample">Sample desktop, fake data</div>
-<div class="typed">Today's checklist<br>1. Review the launch notes<br>2. Book the team room<br>3. Send the demo link</div>
-<svg class="marks" viewBox="0 0 960 900" aria-hidden="true"><g class="done"><circle class="halo" cx="333" cy="856" r="38"/><circle class="ring" cx="333" cy="856" r="38"/><circle class="badge" cx="306" cy="829" r="15"/><text class="num" x="306" y="829">1</text></g><g class="done"><circle class="halo" cx="97" cy="180" r="38"/><circle class="ring" cx="97" cy="180" r="38"/><circle class="badge" cx="70" cy="153" r="15"/><text class="num" x="70" y="153">2</text></g><g class="done"><circle class="halo" cx="610" cy="453" r="38"/><circle class="ring" cx="610" cy="453" r="38"/><circle class="badge" cx="583" cy="426" r="15"/><text class="num" x="583" y="426">3</text></g><g style="--c: var(--review)"><circle class="halo" cx="876" cy="181" r="38"/><circle class="ring" cx="876" cy="181" r="38"/><circle class="badge" cx="849" cy="154" r="15"/><text class="num" x="849" y="154">4</text></g></svg>
-<div class="col">
-<div class="pill status" style="--c: var(--review)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Live · step 4 waits for your yes</div>
-<div class="term"><div class="bar">Terminal · updraft</div><pre>$ updraft run --live \
-    "open Notes and send today's
-    checklist to the team"
-Step 4: click Send button
-<span class="ask">  Risk: REVIEW</span>
-<span class="dim">  Reason: The label mentions
-  "send", so you should check it
-  first.</span>
-<span class="dim">  Sends the note
-  "Today's checklist".</span>
-Run this step? [y/N] <span class="cursor"></span>
-<span class="dim">Press Esc twice to stop.</span></pre></div>
+<img class="desk" src="../../src/updraft/shots/backdrop-dark.png" alt="">
+<div class="sample">Sample desktop, fake data</div>
+<div class="typed">Team checklist: 1) standup at 10&nbsp; 2) review the draft&nbsp; 3) send the recap</div>
+<svg class="marks" viewBox="0 0 1440 900" aria-hidden="true"><g class="done"><rect class="halo" x="307" y="154" width="60" height="50" rx="12"/><rect class="ring" x="307" y="154" width="60" height="50" rx="12"/><circle class="badge" cx="307" cy="154" r="15"/><text class="num" x="307" y="154">1</text></g><g class="done"><rect class="halo" x="532" y="208" width="636" height="490" rx="12"/><rect class="ring" x="532" y="208" width="636" height="490" rx="12"/><circle class="badge" cx="532" cy="208" r="15"/><text class="num" x="532" y="208">2</text></g><g style="--c: var(--review)"><rect class="halo" x="1056" y="154" width="116" height="50" rx="12"/><rect class="ring" x="1056" y="154" width="116" height="50" rx="12"/><circle class="badge" cx="1056" cy="154" r="15"/><text class="num" x="1056" y="154">3</text></g></svg>
+<div class="status" style="--c: var(--review)"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Updraft · Live</b><span>Step 3 (click Send button) waits for your yes.<br>Type y in the terminal. Esc twice stops.</span></div>
 <div class="key"><span style="--c: var(--safe)"><i></i>Safe: runs without a question when live</span><span style="--c: var(--review)"><i></i>Review: waits for your yes</span><span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>
-</div>
 </body></html>
