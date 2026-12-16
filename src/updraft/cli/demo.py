@@ -84,9 +84,11 @@ def run_demo(out_dir: pathlib.Path) -> int:
     result = agent.run(DEMO_TASK)
 
     for step in result.steps:
-        print("%d. %s — %s — %s" % (
-            step.index, _describe(step.action), step.decision.risk.value,
-            step.action.reason or step.decision.reason))
+        # A review or blocked step shows the policy reason, not the model's reason.
+        risk, reason = step.decision.risk, step.decision.reason
+        if risk == Risk.SAFE:
+            reason = step.action.reason or reason
+        print("%d. %s — %s — %s" % (step.index, _describe(step.action), risk.value, reason))
 
     counts = Counter(s.decision.risk for s in result.steps)
     print("")

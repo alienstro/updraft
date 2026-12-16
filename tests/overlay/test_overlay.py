@@ -304,3 +304,23 @@ def test_to_screen_points_2x_frame():
                                 Point(W - 1, H - 1), Point(5000, 10)])
 def test_marks_at_or_past_the_edges_do_not_fail(pt):
     assert render_marks(make_frame(), [dec(target=pt)]).size == (W, H)
+
+
+@pytest.mark.parametrize("state, done, risk, shown", [
+    ("main", 0, Risk.REVIEW, True), ("confirm", 0, Risk.REVIEW, True),
+    ("main", 0, Risk.SAFE, False), ("main", 1, Risk.REVIEW, False),
+])
+def test_card_shows_the_reason_of_the_current_review_step(monkeypatch, state, done, risk, shown):
+    from PIL import ImageDraw
+
+    texts = []
+    real = ImageDraw.ImageDraw.text
+
+    def spy(self, xy, text, *args, **kwargs):
+        texts.append(text)
+        return real(self, xy, text, *args, **kwargs)
+
+    monkeypatch.setattr(ImageDraw.ImageDraw, "text", spy)
+    d = SafetyDecision(Action(ActionKind.CLICK, Point(100, 350)), risk, "Zebra reason.")
+    render_marks(make_frame(), [d], state=state, done=done)
+    assert ("Zebra reason." in texts) is shown

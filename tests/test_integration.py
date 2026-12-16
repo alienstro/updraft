@@ -30,6 +30,9 @@ def test_demo_end_to_end_prints_plan_and_writes_ring(tmp_path, capsys):
     assert run_demo(tmp_path) == 0
     out = capsys.readouterr().out
     assert "review" in out and "dry run" in out.lower()
+    assert "safe — a new note gives the checklist a clean page" in out
+    assert "review — The text has the word send." in out
+    assert "review — The label has the word send." in out
     img = Image.open(tmp_path / "demo.png")
     assert img.size == (1440, 900)
     # The left edge of each of the three rings: safe, review, review.

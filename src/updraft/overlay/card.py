@@ -258,6 +258,9 @@ def paint_card(base: Image.Image, pal: Palette, decisions: Sequence[SafetyDecisi
 
     if rows:
         blocks.append((sum(heights) + 6 * s * (len(rows) - 1), paint_rows))
+    current = decisions[done] if state in ("main", "confirm") and done < len(decisions) else None
+    if current is not None and current.risk == Risk.REVIEW:
+        text_block(_wrap(current.reason, small_f, inner, 2), small_f, pal.muted)
     for hint in hints_for(state, mode, number, error):
         text_block(_wrap(hint, small_f, inner), small_f, pal.muted)
 
