@@ -13,7 +13,6 @@
   li { position: relative; }
   li i { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; box-sizing: border-box;
          background: var(--surface); border: 1px solid var(--line); font: 600 20px/1 var(--font); font-style: normal; color: var(--fg); }
-  li.ask i { background: var(--review); border-color: var(--review); color: var(--ink); }
   li h2 { margin: 22px 0 8px; font: 600 30px/1.15 var(--serif); }
   li p { margin: 0; font: 400 21px/1.45 var(--font); color: var(--fg-muted); }
   li code { font: 500 19px var(--mono); color: var(--fg); }
@@ -31,7 +30,7 @@
   <li><i>2</i><h2>Look</h2><p>It takes one screenshot of the screen.</p></li>
   <li><i>3</i><h2>Plan</h2><p>Your model picks the next action.</p></li>
   <li><i>4</i><h2>Point</h2><p>A numbered ring marks the spot.</p></li>
-  <li class="ask"><i>5</i><h2>Ask</h2><p>In live mode, the step waits for your yes.</p></li>
+  <li><i>5</i><h2>Ask</h2><p>In live mode, the step waits for your yes.</p></li>
   <li><i>6</i><h2>Act</h2><p>Only with <code>--live</code>.</p></li>
 </ol>
 <p class="loop">Then it looks again, until the task is done. A dry run marks each step and clicks nothing.</p>

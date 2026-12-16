@@ -66,8 +66,8 @@ def svg(name):
 
 
 def status(color, icon, mode, title, body, footer):
-    # A dry run gets a neutral chip: green, orange and red mean only a step's status.
-    tint = f' style="--c-text: var(--{color}-text)"' if color else ""
+    # The chip is always neutral: green, orange and red mean only a step's status.
+    tint = ""
     card = f' style="--c: var(--{color})"' if color else ""
     head = (f'<header><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{ICON["wind"]}</svg>Updraft</span>'
             f'<span class="chip"{tint}>{svg(icon)}{mode}</span></header>')
@@ -81,7 +81,10 @@ KEY = ('<div class="card key"><span style="--c: var(--safe)"><i></i>Safe: low ri
        '<span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>\n')
 STOP = ('<div class="keys"><span><kbd>Esc</kbd><kbd>Esc</kbd> Take back control</span></div>'
         '<p>A mouse move also takes back control.</p>')
-ANSWER = ('<p>Answer in the terminal</p><div class="keys"><span><kbd>y</kbd> Run</span><span><kbd>n</kbd> Stop</span>'
+ANSWER = ('<p>Answer in the terminal</p><div class="keys">'
+          '<span><kbd>Cmd</kbd><kbd>Tab</kbd> Go to the terminal</span>'
+          '<span><kbd>y</kbd><kbd>Return</kbd> Run this step</span>'
+          '<span><kbd>n</kbd><kbd>Return</kbd> Stop the run</span>'
           '<span><kbd>Esc</kbd><kbd>Esc</kbd> Take back control</span></div>')
 
 STATE = {"confirm": "-typed"}   # the confirm backdrop shows the new note with the typed text

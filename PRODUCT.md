@@ -64,7 +64,8 @@ Run u4, the professional redesign (2026-12-16). The owner asked for a profession
 
 - Look "Quiet desk": warm charcoal and warm off-white surfaces, a serif title voice (Source Serif 4), a clean grotesk for the work (Hanken Grotesk), and one clay accent (#d97757) for the product mark only. It follows the style of the Claude apps; it copies no Claude logo, name or asset.
 - The cartoon cursor buddy, the speech bubbles, the hard offset shadows and the hand font are removed from the app and the launch kit.
-- Green, orange and red stay the ring status colours, muted to sit with the warm neutrals. A dry run shows a neutral chip, because green means only "runs".
-- The status card has a header (product mark and mode chip), a serif title, the task, the steps, the policy reason, and a footer with real keycaps (y Run, n Stop, Esc Esc Take back control).
+- Green, orange and red stay the ring status colours, muted to sit with the warm neutrals. The mode chip (Dry run, Live, Stopped) is always neutral, because these colours mean only a step's status.
+- The status card has a header (product mark and mode chip), a serif title, the task, the steps, the policy reason, and a footer with real keycaps.
+- The confirm footer tells how to reach the terminal without the mouse (Cmd Tab), because a mouse move takes back control. It shows that y and n need Return, and that n stops the run.
 - Steps that already ran get no ring in the mocks either, because the screen changed after them. This matches the app.
 - The sample desktop wallpaper is a muted slate-to-sand gradient, so the overlay, not the wallpaper, holds the eye.

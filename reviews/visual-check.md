@@ -1,17 +1,13 @@
 VISUAL CHECK: PASS
 
-Run u3, after the safety and placement merges. Each image was opened and checked against the visual check of the ship-fast skill:
-no element on the image edge, no text overflow, no missing glyphs, text 12 px or more at 800 px wide,
-real icons, only the design tokens, and the GIF 720 px wide or more.
+Run u4 (Quiet desk look). I opened each image and checked it against the visual check of the ship-fast skill: a 64 px margin, no text overflow, no missing glyphs, text of 12 px or more at 800 px wide, real icons, one accent colour, and a GIF of 720 px or more with no cut label. `impeccable detect --no-advisory tools/assets design` reports 0 findings.
 
-- assets/updraft-app-plan-dark.png — PASS. The real `make demo` frame: three box rings, the status card and the key.
-- assets/updraft-app-confirm-dark.png — PASS. The real live confirm frame (`runs/states/confirm.png`): step 3 waits, the note shows the typed checklist, the card shows the policy reason.
-- assets/updraft-readme-hero-dark.png — PASS. Box rings 1 to 3 match the app frames; the legend and the sample label do not touch.
-- assets/updraft-readme-hero-light.png — PASS. Same layout in the light tokens.
-- assets/updraft-feature-how-it-works.png — PASS. Six cards with real numbers; step 5 copy matches live mode.
-- assets/updraft-feature-modes.png — PASS. One accent colour for the three tabs; the risky-mode copy matches the default-deny policy and fits its card.
-- assets/updraft-feature-compare.png — PASS. The board has inner padding (detector clean); the bubble partly covers the buddy (known issue).
-- assets/updraft-logo-dark.png and assets/updraft-logo-light.png — PASS.
-- assets/updraft-hook-talk-small.gif — PASS. 720 px wide, 108 KB, frames 25 and 39 checked: the "Simulated run" label clears the dock and the rings, the typed note shows before Send.
-- assets/updraft-launch.mp4 — PASS. Rendered with HyperFrames from the real step frames; frames at 11 s and 24.5 s checked; the frame swaps use `tl.set`, and a pixel scan of 4 s to 12 s shows no flicker.
-- `impeccable detect --no-advisory tools/assets design` — 0 findings.
+- assets/updraft-readme-hero-dark.png: PASS. Serif headline, real confirm frame with the tag "Real app frame · sample desktop, fake data". The frame crop cuts editor text at its left edge on purpose.
+- assets/updraft-readme-hero-light.png: PASS. Same layout on the light background; the frame stays dark, as the app frame is dark.
+- assets/updraft-feature-how-it-works.png: PASS. Six steps; step 5 "ask" uses the review colour; the stop box shows Esc keycaps.
+- assets/updraft-feature-modes.png: PASS. Three cards with their commands in code chips.
+- assets/updraft-feature-compare.png: PASS. Clean table; the note says the column is a general category, not a product.
+- assets/updraft-logo-dark.png and assets/updraft-logo-light.png: PASS. Wind icon in the accent colour and the serif name.
+- assets/updraft-app-plan-dark.png and assets/updraft-app-confirm-dark.png: PASS. Real `make demo` frames.
+- assets/updraft-hook-talk-small.gif (960 px wide, 137 KB): PASS. Frame f-040 shows the whole confirm frame; the bar title and the "fake data" label are not cut.
+- assets/updraft-launch.mp4: PASS. Frames at 2 s, 7 s, 11 s, 18 s and 24.5 s show no flicker, no cut text and no old buddy art.

@@ -266,17 +266,21 @@ def footer_for(state: str, error: str = "") -> list:
     if state == "error" and error:
         return ["Check the setup with `updraft doctor`"] if is_missing_key(error) else []
     if state == "confirm":
-        return ["Answer in the terminal", [(("y",), "Run"), (("n",), "Stop"), esc]]
+        # Cmd Tab keeps the mouse still, so the takeover does not stop the run.
+        return ["Answer in the terminal",
+                [(("Cmd", "Tab"), "Go to the terminal"), (("y", "Return"), "Run this step"),
+                 (("n", "Return"), "Stop the run"), esc]]
     return [[esc], MOUSE_TEXT]
 
 
-def _chip(state: str, mode: Mode, waits_review: bool, pal: Palette) -> tuple[str, str, RGB]:
+def _chip(state: str, mode: Mode, pal: Palette) -> tuple[str, str, RGB]:
     """(icon, word, color) of the mode chip."""
     if state == "error":
-        return "alert", "Stopped", pal.blocked_text
+        return "alert", "Stopped", pal.muted
     if mode == Mode.DRY_RUN:
         return "eye", "Dry run", pal.muted
-    return "shield", "Live", pal.review_text if waits_review else pal.muted
+    # The chip stays neutral: the status colours mark only rings and steps.
+    return "shield", "Live", pal.muted
 
 
 def paint_card(base: Image.Image, pal: Palette, decisions: Sequence[SafetyDecision], *,
@@ -343,7 +347,7 @@ def paint_card(base: Image.Image, pal: Palette, decisions: Sequence[SafetyDecisi
         cy = y + 16 * s
         _icon(base, "wind", x, cy - 10 * s, 20 * s, pal.accent)
         _text(base, (x + 28 * s, cy), "Updraft", strong_f, pal.fg)
-        icon, word, color = _chip(state, mode, waits_review, pal)
+        icon, word, color = _chip(state, mode, pal)
         left = x + inner - 42 * s - small_f.getlength(word)
         _box(base, (left, y, x + inner, y + 32 * s), 16 * s, pal.surface2)
         _icon(base, icon, left + 8 * s, cy - 9 * s, 18 * s, color)

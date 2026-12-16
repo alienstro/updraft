@@ -116,7 +116,9 @@ CARD_TEXT = {
     "busy": ("Planning step 2", ["Asking the model", *STOP]),
     "error": ("Stopped: step 1 is blocked", ["This step never runs.", "Stopped", *STOP]),
     "confirm": ("Step 1 waits for your yes",
-                ["Answer in the terminal", "y Run n Stop Esc Esc Take back control"]),
+                ["Answer in the terminal",
+                 "Cmd Tab Go to the terminal y Return Run this step n Return Stop the run "
+                 "Esc Esc Take back control"]),
     "done": ("Done: 0 steps ran", STOP),
 }
 
@@ -180,7 +182,7 @@ def test_confirm_card_draws_keycaps_and_a_live_chip(monkeypatch):
     texts = spy_text(monkeypatch)
     render_marks(make_frame(), [dec(target=Point(100, 350), risk=Risk.REVIEW)],
                  state="confirm", mode=Mode.LIVE)
-    assert [box[3] - box[1] for box in caps] == [33] * 4      # y, n, Esc, Esc
+    assert [round(box[3] - box[1]) for box in caps] == [33] * 8  # Cmd Tab, y Return, n Return, Esc Esc
     assert "Live" in texts and "Dry run" not in texts
 
 
