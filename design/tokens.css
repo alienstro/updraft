@@ -13,7 +13,7 @@
   --safe: #1fbf6b; --review: #ff9f1c; --blocked: #ff4d6d;
   /* brand: the buddy's sky blue, the only non-status colour */
   --accent: #3d7bff; --accent-ink: #ffffff;
-  --safe-text: var(--safe); --review-text: var(--review); --blocked-text: var(--blocked);   /* status as text */
+  --safe-text: var(--safe); --review-text: var(--review); --blocked-text: #ff6f8a;   /* status as text */
   --sun: #ffd23f;                 /* the make-demo sticker */
 
   /* dark (default): night-sky ink */

@@ -4,12 +4,17 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="app-screen.css">
 </head><body>
-<img class="desk" src="../../src/updraft/shots/backdrop-light.png" alt="">
-<div class="sample">Sample desktop, fake data</div>
-<svg class="marks" viewBox="0 0 1440 900" aria-hidden="true"><g class="done" style="--c: var(--safe)"><line class="lead" x1="573" y1="856" x2="512" y2="856"/><circle class="dot-halo" cx="573" cy="856" r="7"/><circle class="dot" cx="573" cy="856" r="7"/></g></svg>
-<div class="tag done" style="--c: var(--safe); right:928px; top:836px"><i>1</i>done</div>
-<div class="status" style="--c: var(--accent)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Dry run · planning step 2</div>
-<div class="term"><div class="bar">Terminal · updraft</div><pre>$ updraft run "open Notes and send today's checklist to the team"
+<div class="desk"><img src="../../src/updraft/shots/backdrop-light.png" alt=""></div>
+<div class="menu"><b>Notes</b><span>File</span><span>Edit</span><span>View</span></div>
+<div class="pill sample">Sample desktop, fake data</div>
+<svg class="marks" viewBox="0 0 960 900" aria-hidden="true"><g class="done"><circle class="halo" cx="333" cy="856" r="38"/><circle class="ring" cx="333" cy="856" r="38"/><circle class="badge" cx="306" cy="829" r="15"/><text class="num" x="306" y="829">1</text></g></svg>
+<div class="col">
+<div class="pill status" style="--c: var(--accent)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Dry run · planning step 2</div>
+<div class="term"><div class="bar">Terminal · updraft</div><pre>$ updraft run \
+    "open Notes and send today's
+    checklist to the team"
 <span class="ok">1. click Notes icon — SAFE</span>
 <span class="dim">Planning step 2...</span></pre></div>
+<div class="key"><span style="--c: var(--safe)"><i></i>Safe: runs without a question when live</span><span style="--c: var(--review)"><i></i>Review: waits for your yes</span><span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>
+</div>
 </body></html>

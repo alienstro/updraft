@@ -4,12 +4,17 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="app-screen.css">
 </head><body>
-<img class="desk" src="../../src/updraft/shots/backdrop-dark.png" alt="">
-<div class="sample">Sample desktop, fake data</div>
-<div class="status" style="--c: var(--accent)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>Dry run · type a task</div>
+<div class="desk"><img src="../../src/updraft/shots/backdrop-dark.png" alt=""></div>
+<div class="menu"><b>Notes</b><span>File</span><span>Edit</span><span>View</span></div>
+<div class="pill sample">Sample desktop, fake data</div>
+<div class="col">
+<div class="pill status" style="--c: var(--accent)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>Dry run · type a task</div>
 <div class="term"><div class="bar">Terminal · updraft</div><pre>$ updraft run
 <span class="dim">No steps yet.</span>
-<span class="dim">Type a task and press Enter, for example:</span>
+<span class="dim">Type a task, then press Enter.
+For example:</span>
 <b>open Notes and make a new note</b>
 &gt; <span class="cursor"></span></pre></div>
+<div class="key"><span style="--c: var(--safe)"><i></i>Safe: runs without a question when live</span><span style="--c: var(--review)"><i></i>Review: waits for your yes</span><span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>
+</div>
 </body></html>

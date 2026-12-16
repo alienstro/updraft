@@ -7,18 +7,18 @@
   body { width: 1440px; height: 900px; position: relative; overflow: hidden;
          background: linear-gradient(160deg, #2a2f6b 0%, #4b3a8f 45%, #8a5a9e 100%); }
   .menubar { position: absolute; inset: 0 0 auto 0; height: 29px; background: rgba(13,15,26,.55); backdrop-filter: blur(8px);
-             display: flex; align-items: center; gap: 22px; padding: 0 20px; font-size: 13px; font-weight: 500; color: #eef; }
+             display: flex; align-items: center; gap: 22px; padding: 0 20px; font-size: 14px; font-weight: 500; color: #eef; }
   .menubar .t { margin-left: auto; }
   .win { position: absolute; left: 260px; top: 110px; width: 921px; height: 601px; border-radius: var(--radius);
          background: var(--surface-2); box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--line); }
-  .titlebar { height: 41px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; position: relative; font-size: 13px; font-weight: 600; }
+  .titlebar { height: 41px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; position: relative; font-size: 14px; font-weight: 600; }
   .dots { position: absolute; left: 14px; display: flex; gap: 8px; } .dots i { width: 12px; height: 12px; border-radius: 50%; }
   .side { position: absolute; left: 0; top: 41px; bottom: 0; width: 261px; background: var(--surface); border-right: 1px solid var(--line); }
   .btn { position: absolute; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; font-size: 14px; font-weight: 600; }
-  .new { left: 16px; top: 52px; width: 121px; height: 35px; background: var(--accent); color: #fff; }
+  .new { left: 55px; top: 52px; width: 44px; height: 35px; background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); }
   .send { left: 804px; top: 52px; width: 101px; height: 35px; background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); }
   .note { position: absolute; left: 8px; width: 245px; padding: 10px 14px; box-sizing: border-box; border-radius: 8px; }
-  .note b { display: block; font-size: 14px; font-weight: 600; } .note span { font-size: 12px; color: var(--fg-muted); }
+  .note b { display: block; font-size: 14px; font-weight: 600; } .note span { font-size: 14px; color: var(--fg-muted); }
   .note.on { background: var(--surface-2); }
   :root[data-theme="light"] .note.on { background: var(--n-100); } :root[data-theme="light"] .side { background: var(--n-0); } :root[data-theme="light"] .win { background: var(--n-0); } :root[data-theme="light"] .body { background: var(--n-50); border: 1px solid var(--n-200); }
   .body { position: absolute; left: 280px; top: 106px; width: 621px; height: 475px; border-radius: 10px; background: var(--bg); padding: 16px; box-sizing: border-box; font-size: 14px; color: var(--fg-muted); }
@@ -45,7 +45,7 @@
   <div class="win">
     <div class="titlebar"><div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>Notes</div>
     <div class="side"></div>
-    <div class="btn new">+ New Note</div>
+    <div class="btn new" title="New Note"><svg class="icon" viewBox="0 0 24 24" style="font-size:20px"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg></div>
     <div class="btn send">Send</div>
     <div class="note on" style="top:104px"><b>Team checklist</b><span>Today</span></div>
     <div class="note" style="top:166px"><b>Groceries</b><span>Mon</span></div>
@@ -65,5 +65,5 @@
   <div class="tag review" style="left:890px; top:440px"><em>3</em> type note body &middot; review</div>
   <div class="ring review" data-n="4" style="left:1114px; top:179px"></div>
   <div class="tag review" style="left:840px; top:163px"><em>4</em> click Send &middot; review</div>
-  <div class="key"><span class="safe"><i></i>Safe: runs on its own</span><span class="review"><i></i>Review: waits for your yes</span></div>
+  <div class="key"><span class="safe"><i></i>Safe: runs without a question when live</span><span class="review"><i></i>Review: waits for your yes</span></div>
 </body></html>

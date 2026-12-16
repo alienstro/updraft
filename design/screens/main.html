@@ -4,20 +4,21 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="app-screen.css">
 </head><body>
-<img class="desk" src="../../src/updraft/shots/backdrop-dark.png" alt="">
-<div class="sample">Sample desktop, fake data</div>
-<svg class="marks" viewBox="0 0 1440 900" aria-hidden="true"><g style="--c: var(--safe)"><line class="lead" x1="573" y1="856" x2="512" y2="856"/><circle class="dot-halo" cx="573" cy="856" r="7"/><circle class="dot" cx="573" cy="856" r="7"/></g><g style="--c: var(--safe)"><line class="lead" x1="337" y1="180" x2="396" y2="128"/><circle class="dot-halo" cx="337" cy="180" r="7"/><circle class="dot" cx="337" cy="180" r="7"/></g><g style="--c: var(--review)"><line class="lead" x1="850" y1="453" x2="880" y2="453"/><circle class="dot-halo" cx="850" cy="453" r="7"/><circle class="dot" cx="850" cy="453" r="7"/></g><g style="--c: var(--review)"><line class="lead" x1="1116" y1="181" x2="1064" y2="258"/><circle class="dot-halo" cx="1116" cy="181" r="7"/><circle class="dot" cx="1116" cy="181" r="7"/></g></svg>
-<div class="tag" style="--c: var(--safe); right:928px; top:836px"><i>1</i>click Notes icon</div>
-<div class="tag later" style="--c: var(--safe); left:396px; top:108px"><i>2</i>click New Note button</div>
-<div class="tag later" style="--c: var(--review); left:880px; top:433px"><i>3</i>type note body · review</div>
-<div class="tag later" style="--c: var(--review); right:376px; top:238px"><i>4</i>click Send button · review</div>
-<div class="status" style="--c: var(--accent)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Dry run: nothing is clicked</div>
+<div class="desk"><img src="../../src/updraft/shots/backdrop-dark.png" alt=""></div>
+<div class="menu"><b>Notes</b><span>File</span><span>Edit</span><span>View</span></div>
+<div class="pill sample">Sample desktop, fake data</div>
+<svg class="marks" viewBox="0 0 960 900" aria-hidden="true"><g style="--c: var(--safe)"><circle class="halo" cx="333" cy="856" r="38"/><circle class="ring" cx="333" cy="856" r="38"/><circle class="badge" cx="306" cy="829" r="15"/><text class="num" x="306" y="829">1</text></g><g style="--c: var(--safe)"><circle class="halo" cx="97" cy="180" r="38"/><circle class="ring" cx="97" cy="180" r="38"/><circle class="badge" cx="70" cy="153" r="15"/><text class="num" x="70" y="153">2</text></g><g style="--c: var(--review)"><circle class="halo" cx="610" cy="453" r="38"/><circle class="ring" cx="610" cy="453" r="38"/><circle class="badge" cx="583" cy="426" r="15"/><text class="num" x="583" y="426">3</text></g><g style="--c: var(--review)"><circle class="halo" cx="876" cy="181" r="38"/><circle class="ring" cx="876" cy="181" r="38"/><circle class="badge" cx="849" cy="154" r="15"/><text class="num" x="849" y="154">4</text></g></svg>
+<div class="col">
+<div class="pill status" style="--c: var(--accent)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Dry run: nothing is clicked</div>
 <div class="term"><div class="bar">Terminal · updraft</div><pre>$ make demo
-Task: open Notes and send today's checklist to the team
+Task: open Notes and send today's
+checklist to the team
 <span class="ok">1. click Notes icon — SAFE</span>
 <span class="ok">2. click New Note button — SAFE</span>
 <span class="ask">3. type note body — REVIEW</span>
 <span class="ask">4. click Send button — REVIEW</span>
 <span class="dim">Saved runs/demo.png</span>
 Nothing was clicked: dry run.</pre></div>
+<div class="key"><span style="--c: var(--safe)"><i></i>Safe: runs without a question when live</span><span style="--c: var(--review)"><i></i>Review: waits for your yes</span><span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>
+</div>
 </body></html>

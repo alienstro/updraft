@@ -8,16 +8,20 @@ drawn by `src/updraft/overlay/render.py` (`render_marks`), called from `src/updr
 `design/png/confirm.png` (sources `design/screens/*.html`, tokens `design/tokens.css`). This part
 owns `src/updraft/overlay/`, `src/updraft/cli/demo.py` and their tests under `tests/`.
 
-## Tasks
-1. Keep the plan's step number on each mark. A per-step frame for step 4 must show "4", not "1".
+## Tasks (keep to these)
+1. Draw each mark as `design/png/main.png` does: a ring around the target (a rounded box 4 px
+   outside a button, or a circle around a dock icon), 4 px in the status colour over a 9 px ink
+   halo, and a 32 px number badge on the ring's top-left edge. Done steps use the muted grey.
+   Draw no label pill on the screen and remove the old tag pills; the terminal lists each step.
+   A per-step frame for step 4 must show "4", not "1".
    Give `render_marks` an optional start number or per-decision numbers, and pass the step index
    from `image.py`.
 2. Draw a status pill at the top right of each frame, 64 px from the right edge and 48 px from the
    top, with the dark ink fill and an outline in the accent blue (#3d7bff). Text: "Dry run: nothing
-   is clicked" in dry run. In live mode at a review step: "Step N waits for your yes · Esc Esc to
-   stop" with an orange (review colour) outline. Pass the mode from the agent or the caller.
+   is clicked" in dry run. In live mode at a review step: "Live · step N waits for your yes", with
+   an orange (review colour) outline. Pass the mode from the agent or the caller.
 3. Use one name per status everywhere in the overlay and the demo output: "safe", "review",
-   "blocked". Tag suffix stays "· review". Key lines: "Safe: runs without a question when live",
+   "blocked". Key lines: "Safe: runs without a question when live",
    "Review: waits for your yes", "Blocked: never runs". In `demo.py`, replace "Would pause for you
    at step N" with "Review at step N: waits for your yes".
 4. At the end of `demo.py`, after "Saved runs/demo.png", print one line that tells how to open it:
