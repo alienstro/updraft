@@ -55,3 +55,13 @@ drawn by `src/updraft/overlay/render.py` (`render_marks`), called from `src/updr
 4. Pass the current task to the overlay, so a task that the user changes mid-run shows on the card.
 5. The `n` answer stops the run (`agent.py`), so the hint is "n stop", not "n skip".
 6. `test_each_state_draws_a_card`: assert the title and the hint text of each state, not one pixel.
+
+## Fix 2
+1. Live mode: after the user answers `y`, redraw at once: clear the ring of the step that ran and
+   show the `busy` card ("planning step N+1") while the model works. Show `empty` before the task.
+2. Hold the final card (DONE, BLOCKED, error) on screen for 3 seconds before the process exits.
+3. `ImageOverlay` keeps a history as `MacOverlay` does: each per-step frame lists the earlier steps
+   in muted grey above the current one, as `design/png/confirm.png` shows.
+4. `make demo` also saves one frame per state with the sample data to `runs/states/`: `main.png`,
+   `empty.png`, `busy.png`, `error.png` and `confirm.png` (live confirm at step 3, steps 1 and 2
+   done). Use the same renderer as the live overlay. Add a test that the five files exist.
