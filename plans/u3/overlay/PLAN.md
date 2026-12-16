@@ -44,3 +44,14 @@ drawn by `src/updraft/overlay/render.py` (`render_marks`), called from `src/updr
 
 ## Do not touch
 `design/`, `tools/`, `assets/`, `README.md`, `video/`, and the backdrop PNGs in `src/updraft/shots/`.
+
+## Fix
+1. `overlay/macos.py`: keep the overlay out of the model's screenshots. Set
+   `window.setSharingType_(AppKit.NSWindowSharingNone)` on the overlay window, so screen capture
+   skips it. Add a test that checks the call (mock AppKit).
+2. `overlay/macos.py`: draw rings only for the current step. Keep earlier steps in the card list
+   only, because old rings mark the wrong place once the screen changes.
+3. Give the DONE state its own title ("Done: N steps ran"), not "Live: step N runs".
+4. Pass the current task to the overlay, so a task that the user changes mid-run shows on the card.
+5. The `n` answer stops the run (`agent.py`), so the hint is "n stop", not "n skip".
+6. `test_each_state_draws_a_card`: assert the title and the hint text of each state, not one pixel.
