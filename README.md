@@ -45,6 +45,18 @@ export ANTHROPIC_API_KEY=sk-...                        # or: --model ollama:llav
 .venv/bin/updraft run "open Notes"
 ```
 
+Or download a release. Each [release](https://github.com/alienstro/updraft/releases) has a
+standalone binary for Linux (x86_64) and, when its build passes, for macOS (Apple silicon), plus a
+Python wheel that installs on both. The binaries are not signed yet.
+
+```bash
+tar -xzf updraft-v0.1.0-linux-x86_64.tar.gz
+./updraft-v0.1.0-linux-x86_64/updraft demo     # or: pipx install updraft-0.1.0-py3-none-any.whl
+```
+
+On macOS, Gatekeeper blocks an unsigned binary. Run `xattr -d com.apple.quarantine updraft` on the
+file once, or install the wheel with `pipx`.
+
 ## How it works
 
 <img src="assets/updraft-feature-how-it-works.png" alt="Listen, look, plan, point, ask, act, then look again. Esc twice or a mouse move stops it at any time.">
