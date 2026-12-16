@@ -43,6 +43,8 @@ def _b64(frame: Frame) -> str:
 
 
 class AnthropicModel:
+    dry_run = False   # the agent sets this before a run
+
     def __init__(self, model_id: str, transport: Transport | None = None):
         self.name = f"anthropic:{model_id}"
         self.model_id = model_id
@@ -57,7 +59,7 @@ class AnthropicModel:
             "messages": [{"role": "user", "content": [
                 {"type": "image", "source": {"type": "base64", "media_type": "image/png",
                                              "data": _b64(frame)}},
-                {"type": "text", "text": user_text(task, history)},
+                {"type": "text", "text": user_text(task, history, self.dry_run)},
             ]}],
         }
         headers = {"x-api-key": key, "anthropic-version": "2023-06-01"}
@@ -69,6 +71,8 @@ class AnthropicModel:
 
 
 class OpenAICompatModel:
+    dry_run = False   # the agent sets this before a run
+
     def __init__(self, name: str, model_id: str, base_url: "str | Callable[[], str]",
                  key_var: str | None, transport: Transport | None = None):
         self.name = name
@@ -88,7 +92,7 @@ class OpenAICompatModel:
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": [
-                    {"type": "text", "text": user_text(task, history)},
+                    {"type": "text", "text": user_text(task, history, self.dry_run)},
                     {"type": "image_url",
                      "image_url": {"url": "data:image/png;base64," + _b64(frame)}},
                 ]},

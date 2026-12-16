@@ -10,6 +10,7 @@ from typing import Sequence
 from updraft.types import ConfirmPolicy, EventKind, Mode, StopReason, is_missing_key
 
 EXIT_DONE, EXIT_STOPPED, EXIT_ERROR = 0, 1, 2
+REPEAT_MESSAGE = "Stopped: the plan repeats a step. In a dry run the screen does not change."
 
 WARNING_BOX = [
     "+------------------------------------------------------------+",
@@ -165,7 +166,10 @@ def _cmd_run(args) -> int:
         print("Error: %s" % e, file=sys.stderr)
         return EXIT_ERROR
 
-    print("Stopped: %s" % result.stop_reason.value)
+    if getattr(agent, "repeated", False):
+        print(REPEAT_MESSAGE)
+    else:
+        print("Stopped: %s" % result.stop_reason.value)
     if result.error:
         print("Error: %s" % result.error, file=sys.stderr)
         _print_key_help(result.error)

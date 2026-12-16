@@ -7,8 +7,14 @@ from typing import Callable
 from updraft.core.safety import SafetyPolicy
 from updraft.interfaces import (Actuator, Confirmer, EventSource, InputMonitor, Model,
                                 Overlay, Screen)
-from updraft.types import (ActionKind, ConfirmPolicy, EventKind, Mode, Risk, RunResult,
+from updraft.types import (Action, ActionKind, ConfirmPolicy, EventKind, Mode, Risk, RunResult,
                            Step, StopReason, UserEvent)
+
+
+def _same_step(a: Action, b: Action) -> bool:
+    """True when two actions do the same thing. The model's label and reason can differ."""
+    return (a.kind, a.target, a.text, a.keys, a.amount) == (
+        b.kind, b.target, b.text, b.keys, b.amount)
 
 
 class Agent:
@@ -33,9 +39,12 @@ class Agent:
         self.max_steps = max_steps
         self.on_step = on_step
         self.on_event = on_event
+        self.repeated = False   # True when a dry run stops on a repeated step
 
     def run(self, task: str) -> RunResult:
         result = RunResult(task=task, mode=self.mode)
+        self.repeated = False
+        self.model.dry_run = self.mode == Mode.DRY_RUN
         self.monitor.start()
         try:
             self._loop(task, result)
@@ -72,6 +81,12 @@ class Agent:
 
             frame = self.screen.capture()
             action = self.model.next_action(task, frame, list(result.steps))
+            if (self.mode == Mode.DRY_RUN and result.steps
+                    and _same_step(action, result.steps[-1].action)):
+                # The screen does not change in a dry run, so the model cannot go on.
+                self.repeated = True
+                result.stop_reason = StopReason.DONE
+                return
             if self._size_from_frame:
                 # No size given: block targets outside the frame that the model saw.
                 self.policy.screen_size = (frame.width, frame.height)

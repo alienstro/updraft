@@ -90,7 +90,7 @@ class RaisingModel:
         raise RuntimeError("model is down")
 
 
-def click(x=10, y=10, label="OK button", reason="press it"):
+def click(x=10, y=10, label="Next button", reason="press it"):
     return Action(ActionKind.CLICK, target=Point(x, y), label=label, reason=reason)
 
 

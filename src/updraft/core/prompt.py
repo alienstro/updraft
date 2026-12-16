@@ -20,6 +20,10 @@ object and nothing else:
 - "label" says what is at the target, such as "Send button". "reason" is one short line.
 Reply with done when the task is complete. Never add prose outside the JSON object."""
 
+DRY_RUN_NOTE = ("This is a dry run. Nothing is clicked or typed. "
+                "The screen does not change between steps. Plan the next step as if the "
+                "earlier steps worked. Reply with done when the plan is complete.")
+
 _FENCE = re.compile(r"```(?:json)?\s*(\{.*\})\s*```", re.DOTALL)
 
 
@@ -89,5 +93,6 @@ def history_text(history: Sequence[Step], limit: int = 6) -> str:
     return "Steps so far:\n" + "\n".join(lines)
 
 
-def user_text(task: str, history: Sequence[Step]) -> str:
-    return f"Task: {task}\n{history_text(history)}\nReply with the next action as JSON."
+def user_text(task: str, history: Sequence[Step], dry_run: bool = False) -> str:
+    note = f"{DRY_RUN_NOTE}\n" if dry_run else ""
+    return f"Task: {task}\n{history_text(history)}\n{note}Reply with the next action as JSON."

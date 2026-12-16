@@ -13,8 +13,9 @@ def risk(a, policy=P):
 
 
 def test_safe():
-    assert risk(Action(ActionKind.CLICK, Point(5, 5), label="Notes icon")) == Risk.SAFE
-    assert risk(Action(ActionKind.TYPE, text="hello")) == Risk.SAFE
+    assert risk(Action(ActionKind.CLICK, Point(5, 5), label="New Note")) == Risk.SAFE
+    assert risk(Action(ActionKind.SCROLL, Point(5, 5), amount=3)) == Risk.SAFE
+    assert risk(Action(ActionKind.WAIT, amount=100)) == Risk.SAFE
     assert risk(Action(ActionKind.KEY, keys=("cmd", "n"))) == Risk.SAFE
     assert risk(Action(ActionKind.DONE, text="finished")) == Risk.SAFE
 
@@ -32,8 +33,35 @@ def test_review_in_reason_and_text():
 
 
 def test_whole_words_only():
-    assert risk(Action(ActionKind.CLICK, Point(1, 1), label="Sender list")) == Risk.SAFE
-    assert risk(Action(ActionKind.CLICK, Point(1, 1), label="Postcard")) == Risk.SAFE
+    for label in ("Sender list", "Postcard", "Newsletter"):
+        d = P.decide(Action(ActionKind.CLICK, Point(1, 1), label=label))
+        assert d.risk == Risk.REVIEW
+        assert d.reason == "The policy does not know this target, so you check it first."
+
+
+@pytest.mark.parametrize("word", ["new", "Open", "next", "back", "cancel", "close", "search",
+                                  "tab", "menu", "view", "show"])
+def test_low_risk_words(word):
+    for kind in (ActionKind.CLICK, ActionKind.DOUBLE_CLICK):
+        assert risk(Action(kind, Point(1, 1), label=f"{word} button")) == Risk.SAFE
+
+
+@pytest.mark.parametrize("label", ["blue button", ""])
+def test_neutral_click_is_review(label):
+    for kind in (ActionKind.CLICK, ActionKind.DOUBLE_CLICK):
+        assert risk(Action(kind, Point(1, 1), label=label, reason="open it")) == Risk.REVIEW
+
+
+def test_type_is_review():
+    d = P.decide(Action(ActionKind.TYPE, text="hello", label="New Note"))
+    assert d.risk == Risk.REVIEW
+    assert d.reason == "Typing text can change data, so you check it first."
+
+
+def test_risky_word_beats_low_risk_word():
+    d = P.decide(Action(ActionKind.CLICK, Point(1, 1), label="Open Send menu"))
+    assert d.risk == Risk.REVIEW
+    assert d.reason == "The label has the word send."
 
 
 def test_review_keys():
@@ -46,14 +74,14 @@ def test_review_keys():
 def test_blocked_out_of_bounds():
     assert risk(Action(ActionKind.CLICK, Point(100, 5))) == Risk.BLOCKED
     assert risk(Action(ActionKind.CLICK, Point(-1, 5))) == Risk.BLOCKED
-    assert risk(Action(ActionKind.CLICK, Point(500, 500)), SafetyPolicy()) == Risk.SAFE
+    assert risk(Action(ActionKind.CLICK, Point(500, 500), label="Next"), SafetyPolicy()) == Risk.SAFE
 
 
 def test_blocked_type():
     assert risk(Action(ActionKind.TYPE, text="a" * 2001)) == Risk.BLOCKED
-    assert risk(Action(ActionKind.TYPE, text="a" * 2000)) == Risk.SAFE
+    assert risk(Action(ActionKind.TYPE, text="a" * 2000)) == Risk.REVIEW
     assert risk(Action(ActionKind.TYPE, text="x\x1b[0m")) == Risk.BLOCKED
-    assert risk(Action(ActionKind.TYPE, text="line1\nline2\tok")) == Risk.SAFE
+    assert risk(Action(ActionKind.TYPE, text="line1\nline2\tok")) == Risk.REVIEW
 
 
 def test_open_app():

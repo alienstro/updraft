@@ -14,6 +14,11 @@ _REVIEW_RE = re.compile(
     r"(?<![A-Za-z0-9])(" + "|".join(w.replace(" ", r"\s+") for w in _WORDS) + r")(?![A-Za-z0-9])",
     re.IGNORECASE,
 )
+# Default-deny: a click is SAFE only when its label has one of these words.
+_LOW_RISK_RE = re.compile(
+    r"(?<![A-Za-z0-9])(new|open|next|back|cancel|close|search|tab|menu|view|show)(?![A-Za-z0-9])",
+    re.IGNORECASE,
+)
 _APP_RE = re.compile(r"^[A-Za-z0-9 ._-]{1,64}$")
 _MODS = {"cmd", "command", "ctrl", "control", "alt", "option", "opt", "shift", "fn"}
 _NAMED = {
@@ -41,7 +46,7 @@ class SafetyPolicy:
         review = self._review(action)
         if review:
             return SafetyDecision(action, Risk.REVIEW, review)
-        return SafetyDecision(action, Risk.SAFE, "This step looks routine.")
+        return SafetyDecision(action, Risk.SAFE, "The policy knows that this step is low risk.")
 
     def _blocked(self, a: Action) -> str:
         if a.target is not None and self.screen_size is not None:
@@ -70,11 +75,23 @@ class SafetyPolicy:
         for field_name, value in (("label", a.label), ("reason", a.reason), ("text", a.text or "")):
             m = _REVIEW_RE.search(value)
             if m:
-                return f'The {field_name} mentions "{m.group(1).lower()}", so you should check it first.'
+                word = " ".join(m.group(1).lower().split())
+                return f"The {field_name} has the word {word}."
         if a.kind == ActionKind.KEY:
             ks = {k.lower() for k in a.keys}
             if ks & {"return", "enter"}:
-                return "Pressing Return can send or submit something, so you should check it first."
+                return "The Return key can send or submit data, so you check it first."
             if ks & {"cmd", "command"} and ks & {"delete", "backspace"}:
-                return "Cmd+Delete can remove items, so you should check it first."
-        return ""
+                return "Cmd+Delete can remove items, so you check it first."
+        return self._unknown(a)
+
+    def _unknown(self, a: Action) -> str:
+        """The reason to review a step that the policy does not recognise as low risk."""
+        if a.kind == ActionKind.TYPE:
+            return "Typing text can change data, so you check it first."
+        if a.kind in (ActionKind.SCROLL, ActionKind.WAIT, ActionKind.KEY, ActionKind.OPEN_APP,
+                      ActionKind.DONE):
+            return ""
+        if a.kind in (ActionKind.CLICK, ActionKind.DOUBLE_CLICK) and _LOW_RISK_RE.search(a.label):
+            return ""
+        return "The policy does not know this target, so you check it first."

@@ -39,6 +39,8 @@ def test_run_demo_prints_plan_and_writes_png(fake_parts, tmp_path, capsys):
     assert "1. click New Note button at (" in out
     assert " review " in out and "Safety decisions" in out and "REVIEW" not in out
     assert "Review at step 3: waits for your yes" in out
+    assert "review — fake decision" in out
+    assert "send the checklist to the team" not in out
     saved = tmp_path / "demo.png"
     assert "Open it: open %s (macOS) or xdg-open %s (Linux)" % (saved, saved) in out
     assert "Nothing was clicked: dry run." in out
@@ -157,3 +159,15 @@ def test_doctor_hides_key_values(fake_parts, monkeypatch, capsys):
     assert "ANTHROPIC_API_KEY: set" in out
     assert "anthropic:claude-sonnet-5-5" in out
     assert "Screen Recording" in out
+
+
+def test_dry_run_says_that_the_plan_repeats_a_step(fake_parts, monkeypatch, capsys):
+    def run(agent, task):
+        agent.repeated = True
+        return RunResult(task=task, mode=agent.mode)
+
+    monkeypatch.setattr(fake_parts.core.Agent, "run", run)
+    assert main(["run", "--model", "fake:scripted", "open Notes"]) == 0
+    out = capsys.readouterr().out
+    assert "Stopped: the plan repeats a step. In a dry run the screen does not change." in out
+    assert "Stopped: done" not in out

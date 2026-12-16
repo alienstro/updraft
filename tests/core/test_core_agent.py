@@ -1,3 +1,4 @@
+import pytest
 from conftest import RaisingModel, StubEvents, click
 
 from updraft.core import Agent, ScriptedModel
@@ -12,7 +13,7 @@ def make(parts, actions, **kw):
 
 
 def test_dry_run_never_acts(parts):
-    agent, _ = make(parts, [click(), click(label="Next")])
+    agent, _ = make(parts, [click(), click(x=20)])
     r = agent.run("do it")
     assert r.stop_reason == StopReason.DONE
     assert parts.actuator.performed == []
@@ -80,7 +81,7 @@ def test_partial_then_redirect_changes_task(parts):
         [],
     ])
     seen = []
-    agent, model = make(parts, [click(), click(), click()], events=events,
+    agent, model = make(parts, [click(), click(x=20), click(x=30)], events=events,
                         on_event=seen.append)
     r = agent.run("start")
     assert model.seen_tasks[:3] == ["open not", "actually open Mail", "actually open Mail"]
@@ -97,7 +98,7 @@ def test_stop_event(parts):
 
 
 def test_max_steps(parts):
-    agent, _ = make(parts, [click()] * 10, max_steps=3)
+    agent, _ = make(parts, [click(x=i) for i in range(10)], max_steps=3)
     r = agent.run("t")
     assert r.stop_reason == StopReason.MAX_STEPS
     assert len(r.steps) == 3
@@ -124,3 +125,33 @@ def test_on_step_called(parts):
     agent, _ = make(parts, [click()], on_step=steps.append)
     agent.run("t")
     assert len(steps) == 2  # one click and the final done
+
+
+def test_live_risky_asks_for_a_neutral_label(parts):
+    agent, _ = make(parts, [click(label="blue button")], mode=Mode.LIVE,
+                    confirm_policy=ConfirmPolicy.RISKY)
+    agent.run("t")
+    assert [d.risk for d, _i in parts.confirmer.asked] == [Risk.REVIEW]
+
+
+def test_dry_run_stops_when_the_plan_repeats_a_step(parts):
+    agent, model = make(parts, [click(reason="a"), click(reason="b"), click(x=20)])
+    r = agent.run("t")
+    assert agent.repeated
+    assert r.stop_reason == StopReason.DONE
+    assert len(r.steps) == 1 and len(parts.overlay.shown) == 1
+    assert len(model.seen_tasks) == 2
+
+
+def test_live_run_allows_a_repeated_step(parts):
+    agent, _ = make(parts, [click(), click()], mode=Mode.LIVE)
+    agent.run("t")
+    assert not agent.repeated
+    assert len(parts.actuator.performed) == 2
+
+
+@pytest.mark.parametrize("mode", [Mode.DRY_RUN, Mode.LIVE])
+def test_agent_tells_the_model_about_a_dry_run(parts, mode):
+    agent, model = make(parts, [], mode=mode)
+    agent.run("t")
+    assert model.dry_run is (mode == Mode.DRY_RUN)

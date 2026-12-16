@@ -129,3 +129,19 @@ def test_unknown_vendor():
         make_model("bogus:x")
     for v in ("anthropic", "openai", "ollama", "compat", "fake"):
         assert v in str(e.value)
+
+
+@pytest.mark.parametrize("spec, var, response", [
+    ("anthropic:claude-x", "ANTHROPIC_API_KEY", {"content": [{"type": "text", "text": REPLY}]}),
+    ("openai:gpt-x", "OPENAI_API_KEY", {"choices": [{"message": {"content": REPLY}}]}),
+])
+@pytest.mark.parametrize("dry_run", [True, False])
+def test_dry_run_prompt_line(monkeypatch, spec, var, response, dry_run):
+    monkeypatch.setenv(var, "sk-fake")
+    t = Mock(response)
+    m = make_model(spec, t)
+    m.dry_run = dry_run
+    m.next_action("open notes", FRAME, [])
+    sent = json.dumps(t.calls[0][2])
+    assert ("This is a dry run" in sent) is dry_run
+    assert ("screen does not change between steps" in sent) is dry_run
