@@ -245,7 +245,15 @@ Read [SECURITY.md](SECURITY.md) for what leaves your machine and how to limit it
 **Preview: known issues**
 
 - The live macOS paths (screen capture, input, kill-switch tap, overlay window, microphone) are written and unit-tested through fakes, but not yet run on a Mac.
-- Typing (`type`) steps are marked "review" when the text mentions words such as "send", even when only writing a note.
+- Every typing (`type`) step is marked "review", also when it only writes a note.
+- A key press without Return or Enter counts as safe, so a shortcut such as Cmd+Q also counts as safe.
+- One known low-risk word makes a click safe, so a label such as "Close without saving" counts as safe.
+- A dry run stops when the model proposes the same step twice, also for a real "scroll again" plan.
+- The real card shows commands and the y / n / Esc answers as plain text, without keycaps, and it has no "Sample desktop" label.
+- Steps that already ran get no muted ring on the live card frame.
+- When no screen corner is free, the rings are painted over the card, and they can cover its text.
+- The launch images and the hook GIF show the project mascot and speech bubbles; the app draws only the rings, the card and the key.
+- The launch images are dark only, and some small text is under 12 px at README width.
 - The live overlay is drawn on the main display only.
 - The `mac` extra (pyobjc, sounddevice) is not pinned yet.
 
