@@ -47,3 +47,8 @@ The new sample backdrops are committed in `src/updraft/shots/`. This part owns `
 ## Do not touch
 `design/`, `tools/`, `assets/`, `README.md`, `video/`, `src/updraft/core/`, `src/updraft/shots/*.png`,
 `src/updraft/overlay/fonts/`.
+
+## Fix
+- `src/updraft/overlay/card.py:533-534` — The error text has no line limit. A long provider error (about 900 characters, such as a JSON body) runs the card off a 1440x900 screen. — Limit the error paragraph to about 6 lines with an ellipsis, and add a test with a very long error.
+- `src/updraft/overlay/card.py:405-408` (with `_rich` at `:253-278`) — A task with line breaks can crash the card (`"Do these\nthings\n\nnow"` raises `IndexError`). — Collapse whitespace in the task and the reason (`" ".join(text.split())`) before wrapping, and add a test.
+- `src/updraft/overlay/image.py:40-43` — In dry-run `runs/steps/step-NN.png` frames, earlier steps show a check mark, but nothing ran. — In a dry run, earlier planned steps keep their number in an outline circle with their status word; only steps that really ran in a live run get the check. While planning is still going on in those frames, do not title the card "Plan ready".
