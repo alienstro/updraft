@@ -13,10 +13,11 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="app-screen.css">
 </head><body>
 <img class="desk" src="../backdrop{state}-{theme}.png" alt="">
-<div class="card sample">Sample desktop, fake data</div>
+<div class="card sample">Sample desktop · fake data</div>
 """
-# Lucide icons: eye, loader, circle-alert, shield, keyboard.
+# Lucide icons: eye, loader, circle-alert, shield, keyboard, wind (the product mark).
 ICON = {
+    "wind": '<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
     "eye": '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
     "loader": '<path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/>'
               '<path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/>',
@@ -31,71 +32,88 @@ ICON = {
 BOX = {1: (191, 163, 46, 37), 2: (321, 217, 621, 395), 3: (845, 163, 103, 37)}
 COLOR = {1: "safe", 2: "review", 3: "review"}
 STEP = {1: "Click New Note", 2: "Type the checklist", 3: "Click Send"}
-PAD, R = 8, 18
+PAD, R = 8, 15
 
 
-def mark(n, done=False):
+def mark(n):
     x, y, w, h = BOX[n]
     x, y, w, h = x - PAD, y - PAD, w + 2 * PAD, h + 2 * PAD
-    attr = ' class="done"' if done else f' style="--c: var(--{COLOR[n]})"'
-    box = f'x="{x}" y="{y}" width="{w}" height="{h}" rx="12"'
-    bx, by = x, y   # every badge sits on the top-left corner of its ring
-    return (f'<g{attr}><rect class="halo" {box}/><rect class="ring" {box}/>'
-            f'<circle class="badge" cx="{bx}" cy="{by}" r="{R}"/><text class="num" x="{bx}" y="{by}">{n}</text></g>')
+    box = f'x="{x}" y="{y}" width="{w}" height="{h}" rx="10"'
+    # every badge sits on the top-left corner of its ring
+    return (f'<g style="--c: var(--{COLOR[n]})"><rect class="halo" {box}/><rect class="ring" {box}/>'
+            f'<circle class="badge" cx="{x}" cy="{y}" r="{R}"/><text class="num" x="{x}" y="{y}">{n}</text></g>')
 
 
-def marks(spec):
-    body = "".join(mark(n, **kw) for n, kw in spec)
-    return f'<svg class="marks" viewBox="0 0 1440 900" aria-hidden="true">{body}</svg>\n'
+def marks(ns):
+    # Steps that already ran get no ring: the screen changed after them (the app does the same).
+    return f'<svg class="marks" viewBox="0 0 1440 900" aria-hidden="true">{"".join(mark(n) for n in ns)}</svg>\n'
 
 
 def steps(spec):
-    rows = "".join(f'<li class="done"><i>{n}</i>{STEP[n]}</li>' if done else
-                   f'<li style="--c: var(--{COLOR[n]})"><i>{n}</i>{STEP[n]} <small>· {COLOR[n]}</small></li>'
-                   for n, done in spec)
-    return f"<ol>{rows}</ol>"
+    """spec: (n, state) with state "done", "now" or "next"."""
+    rows = []
+    for n, state in spec:
+        c = COLOR[n]
+        tag = f" <small>{c}</small>" if state != "done" else ""
+        rows.append(f'<li class="{state}" style="--c: var(--{c}); --c-text: var(--{c}-text)"><i>{n}</i>{STEP[n]}{tag}</li>')
+    return f"<ol>{''.join(rows)}</ol>"
 
 
-def status(color, icon, title, body):
-    return (f'<div class="card status" style="--c: var(--{color})"><b><svg viewBox="0 0 24 24" aria-hidden="true">'
-            f'{ICON[icon]}</svg>{title}</b>{body}</div>\n')
+def svg(name):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICON[name]}</svg>'
+
+
+def status(color, icon, mode, title, body, footer):
+    # A dry run gets a neutral chip: green, orange and red mean only a step's status.
+    tint = f' style="--c-text: var(--{color}-text)"' if color else ""
+    card = f' style="--c: var(--{color})"' if color else ""
+    head = (f'<header><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{ICON["wind"]}</svg>Updraft</span>'
+            f'<span class="chip"{tint}>{svg(icon)}{mode}</span></header>')
+    return (f'<div class="card status"{card}>{head}<h1>{title}</h1>{body}'
+            f'<footer>{footer}</footer></div>\n')
 
 
 TASK = "<p>Task: open Notes and send today's checklist to the team</p>"
 KEY = ('<div class="card key"><span style="--c: var(--safe)"><i></i>Safe: low risk</span>'
-       '<span style="--c: var(--review)"><i></i>Review: always waits for your yes</span>'
+       '<span style="--c: var(--review)"><i></i>Review: waits for your yes</span>'
        '<span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>\n')
-STOP = "<p>Esc Esc, or a mouse move, takes back control.</p>"
+STOP = ('<div class="keys"><span><kbd>Esc</kbd><kbd>Esc</kbd> Take back control</span></div>'
+        '<p>A mouse move also takes back control.</p>')
+ANSWER = ('<p>Answer in the terminal</p><div class="keys"><span><kbd>y</kbd> Run</span><span><kbd>n</kbd> Stop</span>'
+          '<span><kbd>Esc</kbd><kbd>Esc</kbd> Take back control</span></div>')
 
 STATE = {"confirm": "-typed"}   # the confirm backdrop shows the new note with the typed text
 SCREENS = {
     "main": ("Plan marked, dry run",
-             marks([(1, {}), (2, {}), (3, {})])
-             + status("accent", "eye", "Dry run: no clicks",
-                      TASK + steps([(1, False), (2, False), (3, False)])
-                      + "<p>Next: add <code>--live</code>. Each step then waits for your yes.</p>" + STOP)),
+             marks([1, 2, 3])
+             + status(None, "eye", "Dry run", "Plan ready: 3 steps",
+                      TASK + steps([(1, "next"), (2, "next"), (3, "next")])
+                      + "<p>Nothing was clicked. Add <code>--live</code> to run it; each step then waits for your yes.</p>",
+                      STOP)),
     "empty": ("Waiting for a task",
-              status("accent", "keyboard", "Dry run: waiting",
-                     "<p>No task yet. Say it, or type it in the terminal.</p>"
-                     '<ol class="modes"><li><code>updraft run</code> dry run, clicks nothing</li>'
+              status(None, "keyboard", "Dry run", "Waiting for a task",
+                     "<p>Say the task, or type it in the terminal.</p>"
+                     '<ol class="modes"><li><code>updraft run</code> plans and clicks nothing</li>'
                      '<li><code>--live</code> asks before each step</li>'
-                     '<li><code>--confirm risky</code> asks only for review steps</li></ol>' + STOP)),
+                     '<li><code>--confirm risky</code> asks for review steps</li></ol>',
+                     STOP)),
     "busy": ("Planning the next step",
-             marks([(1, {})])
-             + status("accent", "loader", "Dry run: planning",
-                      TASK + steps([(1, False)])
-                      + "<p>Asking anthropic:claude-sonnet-5-5 for step 2…</p>" + STOP)),
+             marks([1])
+             + status(None, "loader", "Dry run", "Planning step 2",
+                      TASK + steps([(1, "next")])
+                      + "<p>Asking the model<br><code>anthropic:claude-sonnet-5-5</code></p>",
+                      STOP)),
     "error": ("Stopped with an error",
-              status("blocked", "alert", "Stopped: nothing was clicked",
-                     "<p>Missing ANTHROPIC_API_KEY.</p>"
-                     "<p>Set the key, or use a local model:<br><code>--model ollama:llava</code></p>"
-                     "<p>Check setup: <code>updraft doctor</code></p>")),
+              status("blocked", "alert", "Stopped", "Nothing was clicked",
+                     '<p class="reason">The model key is missing: <code>ANTHROPIC_API_KEY</code></p>'
+                     "<p>Set the key, or use a local model<br><code>--model ollama:llava</code></p>",
+                     "<p>Check the setup with <code>updraft doctor</code></p>")),
     "confirm": ("Waiting for your yes",
-                marks([(1, {"done": True}), (2, {"done": True}), (3, {})])
-                + status("review", "shield", "Live: step 3 waits",
-                         TASK + steps([(1, True), (2, True), (3, False)])
-                         + "<p>Answer in the terminal:<br><kbd>y</kbd> run · <kbd>n</kbd> skip<br>"
-                           "<kbd>Esc</kbd> <kbd>Esc</kbd> stop</p>")),
+                marks([3])
+                + status("review", "shield", "Live", "Step 3 waits for your yes",
+                         TASK + steps([(1, "done"), (2, "done"), (3, "now")])
+                         + '<p class="reason">The label has the word send.</p>',
+                         ANSWER)),
 }
 
 if __name__ == "__main__":

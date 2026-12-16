@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="app-screen.css">
 </head><body>
 <img class="desk" src="../backdrop-light.png" alt="">
-<div class="card sample">Sample desktop, fake data</div>
-<div class="card status" style="--c: var(--blocked)"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Stopped: nothing was clicked</b><p>Missing ANTHROPIC_API_KEY.</p><p>Set the key, or use a local model:<br><code>--model ollama:llava</code></p><p>Check setup: <code>updraft doctor</code></p></div>
-<div class="card key"><span style="--c: var(--safe)"><i></i>Safe: low risk</span><span style="--c: var(--review)"><i></i>Review: always waits for your yes</span><span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>
+<div class="card sample">Sample desktop · fake data</div>
+<div class="card status" style="--c: var(--blocked)"><header><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>Updraft</span><span class="chip" style="--c-text: var(--blocked-text)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Stopped</span></header><h1>Nothing was clicked</h1><p class="reason">The model key is missing: <code>ANTHROPIC_API_KEY</code></p><p>Set the key, or use a local model<br><code>--model ollama:llava</code></p><footer><p>Check the setup with <code>updraft doctor</code></p></footer></div>
+<div class="card key"><span style="--c: var(--safe)"><i></i>Safe: low risk</span><span style="--c: var(--review)"><i></i>Review: waits for your yes</span><span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>
 </body></html>

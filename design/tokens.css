@@ -1,45 +1,46 @@
-/* Updraft launch tokens: "Cartoon cursor buddy".
-   Thick ink outlines, hard offset shadows, warm paper. Status colours are product semantics. */
-@font-face { font-family: "Baloo 2"; font-weight: 400 800; font-display: block;
-  src: url("fonts/baloo-2-latin.woff2") format("woff2"); }
-@font-face { font-family: "Nunito"; font-weight: 200 1000; font-display: block;
-  src: url("fonts/nunito-latin.woff2") format("woff2"); }
+/* Updraft tokens: "Quiet desk".
+   Warm neutral surfaces, a serif voice for titles, a clean sans for the work, one clay accent.
+   Status colours are product semantics: they mark rings and steps, nothing else. */
+@font-face { font-family: "Source Serif 4"; font-weight: 200 900; font-display: block;
+  src: url("fonts/source-serif-4-latin.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: block;
+  src: url("fonts/hanken-grotesk-latin.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
 
 :root {
-  /* status: the three ring colours */
-  --safe: #1fbf6b; --review: #ff9f1c; --blocked: #ff4d6d;
-  /* brand: the buddy's sky blue, the only non-status colour */
-  --accent: #3d7bff; --accent-ink: #ffffff;
-  --safe-text: var(--safe); --review-text: var(--review); --blocked-text: #ff6f8a;   /* status as text */
+  /* status: the three ring colours, tuned to read on any wallpaper behind a dark halo */
+  --safe: #5bb98b; --review: #e8a948; --blocked: #e8695c;
+  --safe-text: #7ccaa2; --review-text: #f0bf73; --blocked-text: #f08a7f;
+  /* brand: clay, used for the product mark and focus only, never on a ring */
+  --accent: #d97757; --accent-ink: #1f1e1c;
 
-  /* dark (default): night-sky ink */
-  --bg: #1d1a33; --surface: #2a2647; --surface-2: #363159;
-  --fg: #fff8ec; --fg-muted: #c9c2e6; --line: #fff8ec;   /* outlines are the ink colour */
-  --ink: #15122a;                 /* text on bright fills */
-  --halo: rgba(255, 248, 236, .22);
+  /* dark (default): warm charcoal */
+  --bg: #1f1e1c; --surface: #2a2926; --surface-2: #353430;
+  --fg: #f3f0e8; --fg-muted: #a9a49a; --line: #3f3d38;
+  --ink: #1f1e1c;                  /* text on status fills, and the ring halo */
+  --halo: rgba(20, 19, 17, .85);
 
-  --display: "Baloo 2", "Nunito", sans-serif;
-  --font: "Nunito", sans-serif;
-  --mono: "JetBrains Mono", monospace;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Hanken Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --t-xs: 16px; --t-s: 18px; --t-m: 22px; --t-l: 30px; --t-xl: 48px; --t-xxl: 112px;
+  /* the overlay is drawn at 1440 x 900 and shown at about 800 px, so text stays 20 px or more */
+  --t-xs: 20px; --t-s: 21px; --t-m: 22px; --t-l: 30px; --t-xl: 46px; --t-xxl: 84px;
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
-  --radius: 18px;
-  --stroke: 4px;
-  --on-ink: #fff8ec;              /* text on ink fills */
-  --shadow: 6px 6px 0 #000;       /* cartoon: hard offset, no blur */
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 12px 32px rgba(0, 0, 0, .32);
   /* the sample desktop that the demo acts on (not Updraft's own UI) */
   --sample-editor: #0d0f1a; --sample-text: #e8e9f0;
 }
 :root[data-theme="light"] {
-  --bg: #fff4df; --surface: #ffffff; --surface-2: #ffe9c2;
-  --fg: #15122a; --fg-muted: #57507a; --line: #15122a;
-  --safe: #12a85a; --review: #f08c00; --blocked: #f0365a; --accent: #2f6bf0;
-  --safe-text: #0b7f43; --review-text: #b35f00; --blocked-text: #c2183f;   /* 4.2:1 or more on paper and card */
-  --halo: rgba(21, 18, 42, .16);
-  --shadow: 6px 6px 0 var(--ink);
+  --bg: #efeeeb; --surface: #fdfcfa; --surface-2: #f0eee9;
+  --fg: #1f1e1c; --fg-muted: #6c685f; --line: #e2ded3;
+  --safe: #2f8f5f; --review: #c98a1e; --blocked: #c9483a;
+  --safe-text: #24774e; --review-text: #8f5f0e; --blocked-text: #a8392d;   /* 4.5:1 or more on the card */
+  --accent: #c15f3c; --accent-ink: #fffdf8;
+  --halo: rgba(255, 253, 248, .9);
+  --shadow: 0 1px 2px rgba(31, 30, 28, .08), 0 12px 32px rgba(31, 30, 28, .14);
   --sample-editor: #f6f7fb; --sample-text: #1d1f2b;
 }
 html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); }
-.icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

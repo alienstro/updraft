@@ -6,5 +6,35 @@
       "maxChars": 8000
     }
   },
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "source serif 4",
+        "createdAt": "2026-12-16T04:10:16.666Z",
+        "reason": "u4 redesign: new type system; DESIGN.md is rewritten by document at the end"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "createdAt": "2026-12-16T04:10:16.678Z",
+        "reason": "u4 redesign: new type system; DESIGN.md is rewritten by document at the end"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "jetbrains mono",
+        "createdAt": "2026-12-16T04:10:16.689Z",
+        "reason": "u4 redesign: new type system; DESIGN.md is rewritten by document at the end"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk",
+        "createdAt": "2026-12-16T04:13:08.094Z",
+        "reason": "u4 redesign: new type system; DESIGN.md is rewritten at the end"
+      }
+    ]
+  }
 }

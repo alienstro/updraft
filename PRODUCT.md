@@ -59,3 +59,12 @@ Decisions made during the ship-fast run that the owner did not make (2026-12-16)
 - The README shows two real `make demo` frames as app screenshots, and links the launch video.
 - `DESIGN.md` is kept as impeccable's compact map; the full text is in `.impeccable/design-full.md`.
 - impeccable's build path is code-first, because no image generation runs in this setup.
+
+Run u4, the professional redesign (2026-12-16). The owner asked for a professional look "like the Claude UI". I decided the rest:
+
+- Look "Quiet desk": warm charcoal and warm off-white surfaces, a serif title voice (Source Serif 4), a clean grotesk for the work (Hanken Grotesk), and one clay accent (#d97757) for the product mark only. It follows the style of the Claude apps; it copies no Claude logo, name or asset.
+- The cartoon cursor buddy, the speech bubbles, the hard offset shadows and the hand font are removed from the app and the launch kit.
+- Green, orange and red stay the ring status colours, muted to sit with the warm neutrals. A dry run shows a neutral chip, because green means only "runs".
+- The status card has a header (product mark and mode chip), a serif title, the task, the steps, the policy reason, and a footer with real keycaps (y Run, n Stop, Esc Esc Take back control).
+- Steps that already ran get no ring in the mocks either, because the screen changed after them. This matches the app.
+- The sample desktop wallpaper is a muted slate-to-sand gradient, so the overlay, not the wallpaper, holds the eye.

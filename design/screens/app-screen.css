@@ -1,35 +1,50 @@
 /* One overlay frame of the real Updraft UI on the sample desktop:
    a ring around each planned target, the status card at the top right and the colour key at the bottom left.
-   Text is 22 px or more, so it stays 12 px or more when the README shows the frame at 800 px. */
-html, body { background: var(--surface); }   /* the desktop image covers it */
+   Text is 20 px or more, so it stays 11 px or more when the README shows the frame at 800 px. */
+html, body { background: var(--bg); }   /* the desktop image covers it */
 body { width: 1440px; height: 900px; position: relative; overflow: hidden; margin: 0; }
 .desk { position: absolute; inset: 0; width: 1440px; height: 900px; }
 svg.marks { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; }
-.halo { fill: none; stroke: var(--ink); stroke-width: 9; }
-:root[data-theme="light"] .halo { stroke: var(--surface); }
-.ring { fill: none; stroke: var(--c); stroke-width: 4; }
-.badge { fill: var(--c); stroke: var(--ink); stroke-width: 3; }
-.num { fill: var(--ink); font: 800 var(--t-m) var(--display); text-anchor: middle; dominant-baseline: central; }
-.done { --c: var(--fg-muted); }
-.done .num { fill: var(--surface); }
-.card { position: absolute; box-sizing: border-box; background: var(--surface); color: var(--fg); border: var(--stroke) solid var(--line);
-        border-radius: var(--radius); box-shadow: var(--shadow); }
-.sample { left: 40px; top: 44px; padding: 6px 16px; border-radius: 999px; font: 700 var(--t-m)/1.2 var(--font); }
-.status { right: 40px; top: 110px; width: 400px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px;
-          font: 600 var(--t-m)/1.35 var(--font); }
-.status b { display: flex; align-items: center; gap: 10px; font: 800 var(--t-l)/1.1 var(--display); }
-.status svg { width: 28px; height: 28px; flex: none; fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.halo { fill: none; stroke: var(--halo); stroke-width: 8; }
+.ring { fill: none; stroke: var(--c); stroke-width: 3; }
+.badge { fill: var(--c); stroke: var(--halo); stroke-width: 3; }
+.num { fill: var(--ink); font: 700 18px var(--font); text-anchor: middle; dominant-baseline: central; }
+
+.card { position: absolute; box-sizing: border-box; background: var(--surface); color: var(--fg);
+        border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.sample { left: 40px; top: 44px; padding: 6px 14px; border-radius: 999px; color: var(--fg-muted);
+          font: 500 var(--t-xs)/1.2 var(--font); }
+
+.status { right: 40px; top: 104px; width: 408px; padding: 20px 24px 18px; display: flex; flex-direction: column; gap: 14px;
+          font: 400 var(--t-s)/1.4 var(--font); }
+.status header { display: flex; align-items: center; justify-content: space-between; }
+.mark { display: flex; align-items: center; gap: 8px; font: 600 var(--t-xs)/1 var(--font); color: var(--fg); }
+.mark svg { width: 20px; height: 20px; color: var(--accent); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px;
+        background: var(--surface-2); color: var(--c-text, var(--fg-muted)); font: 500 var(--t-xs)/1.2 var(--font); }
+.chip svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.status h1 { margin: 0; font: 600 var(--t-l)/1.2 var(--serif); letter-spacing: -0.01em; color: var(--fg); }
 .status p { margin: 0; color: var(--fg-muted); }
-.status ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
-.status li { display: flex; align-items: center; gap: 10px; }
-.status li i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: var(--ink); font: 800 var(--t-m)/34px var(--display);
-               text-align: center; font-style: normal; }
-.status li.done i { background: var(--fg-muted); color: var(--surface); }
-.status li small { font-size: var(--t-m); color: var(--fg-muted); }
-.status code { font: 600 var(--t-m) var(--mono); color: var(--fg); white-space: nowrap; }
-.status kbd { display: inline-block; min-width: 22px; padding: 0 8px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface-2);
-              font: 700 var(--t-m)/32px var(--mono); color: var(--fg); text-align: center; }
-.key { left: 40px; bottom: 32px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; font: 700 var(--t-m)/1.2 var(--font); }
+.status p.reason { color: var(--fg); }
+.status ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.status li { display: flex; align-items: center; gap: 12px; color: var(--fg); font-weight: 500; }
+.status li i { flex: none; box-sizing: border-box; width: 30px; height: 30px; border-radius: 50%; font: 600 17px/28px var(--font);
+               text-align: center; font-style: normal; border: 1px solid var(--line); color: var(--fg-muted); }
+.status li.now i { background: var(--c); border-color: var(--c); color: var(--ink); }
+.status li.done { color: var(--fg-muted); }
+.status li.done i { background: var(--surface-2); border-color: var(--surface-2); }
+.status li small { font: 500 var(--t-xs) var(--font); color: var(--c-text); }
+.status code { font: 500 var(--t-xs) var(--mono); color: var(--fg); white-space: nowrap; }
+.status footer { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px;
+                 color: var(--fg-muted); }
+.keys { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: var(--fg); }
+.keys span { display: inline-flex; align-items: center; gap: 6px; }
+kbd { display: inline-block; min-width: 30px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--line);
+      border-bottom-width: 2px; border-radius: 7px; background: var(--surface-2); color: var(--fg);
+      font: 600 var(--t-xs)/30px var(--font); text-align: center; }
+.status ol.modes { gap: 6px; } .status ol.modes li { display: block; color: var(--fg-muted); font-weight: 400; }
+
+.key { left: 40px; bottom: 32px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px;
+       font: 500 var(--t-xs)/1.2 var(--font); }
 .key span { display: flex; align-items: center; gap: 12px; }
-.key i { width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; border: 5px solid var(--c); }
-.status ol.modes { gap: 4px; } .status ol.modes li { display: block; color: var(--fg-muted); }
+.key i { width: 18px; height: 18px; border-radius: 6px; box-sizing: border-box; border: 3px solid var(--c); }
