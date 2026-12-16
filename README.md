@@ -16,7 +16,7 @@
 
 <p align="center">
   <img src="assets/updraft-hook-talk-small.gif" width="720"
-       alt="A user says 'open Notes and send today's checklist to the team'; Updraft draws a numbered ring on each place it would click, pauses in orange (review) before Send, and stops when the user presses Esc twice.">
+       alt="Simulated run on a sample desktop with fake data. A user says 'open Notes and send today's checklist to the team'; Updraft draws a numbered ring on each place it would click, pauses in orange (review) before Send, and stops when the user presses Esc twice.">
 </p>
 
 Updraft is a macOS agent that works with any model. You speak or type a task. It looks at the
