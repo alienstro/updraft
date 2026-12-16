@@ -43,9 +43,9 @@
       <div id="s2" class="scene clip" data-start="4" data-duration="8" data-track-index="0">
         <h2>It plans. It points. You decide.</h2>
         <img id="step" class="shot" src="assets/step-01.png" alt="Step 1" style="height:680px" />
-        <p class="cap">Sample desktop with fake data. Dry run: nothing is clicked.</p>
+        <p class="cap">Sample desktop, fake data. A dry run marks the plan; a live run waits for your yes.</p>
         <img id="b2" class="buddy" src="assets/buddy.svg" alt="" style="left: 1620px; top: 520px; width: 150px" />
-        <div id="q2" class="bubble" style="left: 1420px; top: 330px">This one?</div>
+        <div id="q2" class="bubble" style="left: 1530px; top: 300px">This one?</div>
       </div>
 
       <div id="s3" class="scene clip" data-start="12" data-duration="5" data-track-index="0">
@@ -70,12 +70,13 @@
       [["#s1", 0, 4], ["#s2", 4, 12], ["#s3", 12, 17], ["#s4", 17, 22], ["#s5", 22, 26]].forEach(([id, a, b]) => {
         popIn(id, a); if (b < 26) fadeOut(id, b - 0.4);
       });
-      // Scene 2: the buddy hops in and asks, while the five real frames from `updraft demo` play.
+      // Scene 2: the buddy hops in and asks, while real frames from `updraft demo` play: the three
+      // marked steps, then the live confirm card.
       tl.fromTo("#b2", { x: 300, rotation: 20 }, { x: 0, rotation: -8, duration: 0.7, ease: "back.out(2)" }, 4.4);
       tl.fromTo("#q2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 5.0);
-      [0, 1, 2, 3].forEach((i) => tl.to("#b2", { y: -24, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.6 + i * 1.6));
-      [2, 3, 4, 5].forEach((n, i) => {
-        tl.call(() => { document.getElementById("step").src = "assets/step-0" + n + ".png"; }, null, 5.6 + i * 1.6);
+      [0, 1, 2].forEach((i) => tl.to("#b2", { y: -24, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.8 + i * 2.0));
+      ["step-02", "step-03", "confirm"].forEach((f, i) => {
+        tl.call(() => { document.getElementById("step").src = "assets/" + f + ".png"; }, null, 5.8 + i * 2.0);
       });
       tl.call(() => { document.getElementById("step").src = "assets/step-01.png"; }, null, 4.0);
       // Scene 5: the sticker lands.

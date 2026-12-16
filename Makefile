@@ -35,7 +35,7 @@ assets: .venv/.stamp ## Render the launch images and the hook GIF into assets/ (
 	@ls -l assets/updraft-hook-talk-small.gif
 	.venv/bin/updraft demo --out runs >/dev/null
 	cp runs/demo.png assets/updraft-app-plan-dark.png
-	cp runs/steps/step-03.png assets/updraft-app-confirm-dark.png
+	cp runs/states/confirm.png assets/updraft-app-confirm-dark.png
 
 clean: ## Remove .venv, runs, build output and caches
 	rm -rf .venv runs build dist *.egg-info src/*.egg-info .pytest_cache
