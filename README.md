@@ -71,7 +71,7 @@ flowchart LR
   <img src="assets/updraft-readme-hero-light.png" alt="It points. You say yes. The Updraft cursor buddy rings the New Note button, the note field and the Send button on a sample desktop.">
 </picture>
 
-- **Shows before it acts.** Every step gets a numbered ring on the screen with a short label, in green (safe), orange (review) or red (blocked).
+- **Shows before it acts.** Every step gets a numbered ring on the screen, in green (safe), orange (review) or red (blocked). A card lists the task and the steps.
 - **Dry run by default.** Without `--live`, Updraft plans and marks each step and saves the marked frames to `runs/steps/`; it never touches the mouse or keyboard.
 - **Confirms every step.** In live mode it asks before each action; with `--confirm risky` it runs safe steps and still pauses for each step that it sees as a send, delete, buy or post.
 - **You win, always.** Press Esc twice, or just move the mouse, and the run stops before its next action.
@@ -83,9 +83,9 @@ flowchart LR
 
 Real output of `make demo` on the sample desktop (fake data). Nothing was clicked.
 
-<img src="assets/updraft-app-plan-dark.png" alt="The overlay marks four planned steps: two green safe clicks and two orange steps that wait for a yes." width="720">
+<img src="assets/updraft-app-plan-dark.png" alt="The overlay marks three planned steps on a sample desktop: one green safe click and two orange steps that wait for a yes. A card lists the task and the steps." width="720">
 
-<img src="assets/updraft-app-confirm-dark.png" alt="Step 4, click Send, waits for your yes." width="720">
+<img src="assets/updraft-app-confirm-dark.png" alt="In a live run, step 3, click Send, waits for your yes. Steps 1 and 2 are done." width="720">
 
 The 26-second launch video: [assets/updraft-launch.mp4](assets/updraft-launch.mp4).
 
@@ -187,7 +187,7 @@ Details for other products as of December 2026. Check each vendor's own page for
 The model answers with exactly one JSON object per step:
 
 ```json
-{"kind": "click", "x": 572, "y": 858, "label": "Notes icon", "reason": "open Notes first"}
+{"kind": "click", "x": 214, "y": 181, "label": "New Note button", "reason": "a new note gives the checklist a clean page"}
 ```
 
 | `kind` | Fields | Notes |
