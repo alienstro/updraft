@@ -17,7 +17,7 @@ def test_stage_size_and_targets(theme):
 
 def test_targets_are_the_centres_of_the_boxes():
     assert DEMO_BOXES["new_note"] == (191, 163, 46, 37)
-    assert DEMO_BOXES["note_body"] == (321, 217, 621, 395)
+    assert DEMO_BOXES["note_body"] == (321, 233, 621, 379)
     assert DEMO_BOXES["send"] == (845, 163, 103, 37)
     for name, (x, y, w, h) in DEMO_BOXES.items():
         assert (DEMO_TARGETS[name].x, DEMO_TARGETS[name].y) == (x + w // 2, y + h // 2)

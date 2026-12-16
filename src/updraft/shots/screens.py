@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from PIL import Image, ImageDraw
 
+from updraft.overlay.card import paint_sample
+from updraft.overlay.style import palette_for
 from updraft.shots.stage import STAGE_H, STAGE_W, THEMES, font, render_desktop
 
 RISK_COLORS = {"safe": (52, 199, 89), "review": (255, 159, 10), "blocked": (255, 69, 58)}
@@ -135,4 +137,6 @@ def render_screen(name: str, theme: str = "dark") -> Image.Image:
     img = render_desktop(STAGE_W, STAGE_H, theme)
     if _DRAW[name]:
         _DRAW[name](img, theme)
-    return img
+    marked = img.convert("RGBA")
+    paint_sample(marked, palette_for(theme))
+    return marked.convert("RGB")

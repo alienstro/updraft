@@ -48,7 +48,7 @@ class FakeScreen:
 
 
 class FakeOverlay:
-    def __init__(self, out_dir=None, theme="dark", task=""):
+    def __init__(self, out_dir=None, theme="dark", task="", sample=False):
         self.out_dir = out_dir
         self.calls = []
 

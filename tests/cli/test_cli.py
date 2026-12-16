@@ -27,7 +27,7 @@ def test_demo_actions_has_send_step():
 def test_demo_plan_is_three_boxed_steps_then_done():
     *steps, done = demo_actions()
     assert [a.kind for a in steps] == [ActionKind.CLICK, ActionKind.TYPE, ActionKind.CLICK]
-    assert [a.box for a in steps] == [(191, 163, 46, 37), (321, 217, 621, 395), (845, 163, 103, 37)]
+    assert [a.box for a in steps] == [(191, 163, 46, 37), (321, 233, 621, 379), (845, 163, 103, 37)]
     for a in steps:
         x, y, w, h = a.box
         assert (a.target.x, a.target.y) == (x + w // 2, y + h // 2)

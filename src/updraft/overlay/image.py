@@ -22,10 +22,12 @@ class ImageOverlay:
     This overlay serves dry runs: call number N is plan step N.
     """
 
-    def __init__(self, out_dir: pathlib.Path, theme: str = "dark", task: str = ""):
+    def __init__(self, out_dir: pathlib.Path, theme: str = "dark", task: str = "",
+                 sample: bool = False):
         self.out_dir = pathlib.Path(out_dir)
         self.theme = theme
         self.task = task
+        self.sample = sample          # True for frames with fake data
         self.last_path: pathlib.Path | None = None
         self._count = 0
         self._history: list[SafetyDecision] = []
@@ -35,10 +37,12 @@ class ImageOverlay:
         self._count += 1
         path = self.out_dir / f"step-{self._count:02d}.png"
         steps, state = step_view(decisions)
-        done = len(self._history)     # the earlier steps: listed in grey, without a ring
+        done = len(self._history)     # the earlier steps: listed, without a ring
         self._history.extend(steps)
+        planning = all(d.action.kind != ActionKind.DONE for d in decisions)
         render_marks(frame, self._history, self.theme, mode=Mode.DRY_RUN, task=self.task,
-                     state=state, done=done).save(path, format="PNG")
+                     state=state, done=done, sample=self.sample,
+                     planning=planning).save(path, format="PNG")
         self.last_path = path
 
     def clear(self) -> None:
