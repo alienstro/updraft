@@ -23,7 +23,7 @@ LIST_W = 260
 # (x, y, w, h), measured on the backdrop PNGs (tools/backdrop/desktop.html).
 NEW_BTN = (191, 163, 46, 37)
 SEND_BTN = (845, 163, 103, 37)
-BODY = (321, 217, 621, 395)
+BODY = (321, 233, 621, 379)
 
 FAKE_NOTES = [
     ("Team checklist", "Today"),

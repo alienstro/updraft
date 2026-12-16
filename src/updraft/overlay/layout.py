@@ -3,21 +3,22 @@
 from __future__ import annotations
 
 BOX_PAD = 8          # the gap between an action box and its ring
-BOX_RADIUS = 12
+BOX_RADIUS = 10
 RING_RADIUS = 38     # the ring around a point without a box
-RING_WIDTH = 4
-HALO_WIDTH = 9
-BADGE_RADIUS = 18
+RING_WIDTH = 3
+HALO_WIDTH = 8
+BADGE_RADIUS = 17
 BADGE_STROKE = 3
-FONT_SIZE = 22       # the smallest text on the overlay
+FONT_SIZE = 20       # the smallest text on the overlay
+TEXT_SIZE = 21       # the body text of the card
 TITLE_SIZE = 30
 
-CARD_W = 400
+CARD_W = 408
 CARD_TOP = 110
 CARD_RIGHT = 40
-CARD_BORDER = 4
-CARD_RADIUS = 18
-CARD_SHADOW = 6
+CARD_BORDER = 1
+CARD_RADIUS = 14
+CARD_SHADOW = 6      # the room that the placement keeps for the shadow
 KEY_LEFT = 40
 KEY_BOTTOM = 32
 RING_MARGIN = 24     # the free space that the card and the key keep around a ring

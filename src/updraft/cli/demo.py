@@ -9,6 +9,7 @@ from updraft.cli.confirm import TerminalConfirmer
 from updraft.types import Action, ActionKind, Mode, Risk
 
 DEMO_TASK = "open Notes and send today's checklist to the team"
+MODEL_NAME = "anthropic:claude-sonnet-5-5"    # on the sample "busy" card
 CHECKLIST = "Team checklist: 1) standup at 10  2) review the draft  3) send the recap"
 
 
@@ -52,14 +53,15 @@ def save_states(frame, plan, out_dir: pathlib.Path) -> None:
     states = {
         "main": (plan, {"mode": dry, "task": task}),
         "empty": ([], {"mode": dry}),
-        "busy": (plan[:1], {"mode": dry, "task": task}),
+        "busy": (plan[:1], {"mode": dry, "task": task, "model": MODEL_NAME}),
         "error": ([], {"mode": dry, "error": "Missing ANTHROPIC_API_KEY."}),
         "confirm": (plan, {"mode": Mode.LIVE, "task": task, "done": 2}),
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     for state, (decisions, options) in states.items():
         screen = typed if state == "confirm" else frame
-        render_marks(screen, decisions, state=state, **options).save(out_dir / f"{state}.png")
+        render_marks(screen, decisions, state=state, sample=True,
+                     **options).save(out_dir / f"{state}.png")
 
 
 def run_demo(out_dir: pathlib.Path) -> int:
@@ -83,7 +85,7 @@ def run_demo(out_dir: pathlib.Path) -> int:
         actuator=FakeActuator(),
         monitor=FakeInputMonitor(),
         confirmer=TerminalConfirmer(),
-        overlay=ImageOverlay(out_dir / "steps", task=DEMO_TASK),
+        overlay=ImageOverlay(out_dir / "steps", task=DEMO_TASK, sample=True),
         mode=Mode.DRY_RUN,
     )
     result = agent.run(DEMO_TASK)
@@ -106,7 +108,8 @@ def run_demo(out_dir: pathlib.Path) -> int:
     print("")
 
     plan = [s.decision for s in result.steps if s.action.kind != ActionKind.DONE]
-    marks = render_marks(frame, plan, mode=Mode.DRY_RUN, task=DEMO_TASK, state="main")
+    marks = render_marks(frame, plan, mode=Mode.DRY_RUN, task=DEMO_TASK, state="main",
+                         sample=True)
     marks.save(out_dir / "demo.png")
     saved = out_dir / "demo.png"
     print("Saved %s" % saved)
