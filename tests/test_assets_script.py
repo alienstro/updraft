@@ -30,7 +30,10 @@ def test_pages_link_only_design_and_local_files():
         assert "http://" not in text.replace("http://www.w3.org", "") and "https://" not in text, page.name
         assert "../../design/tokens.css" in text, page.name
         for ref in re.findall(r'(?:src|href)="([^"#]+)"', text):
-            assert (page.parent / ref).resolve().exists(), (page.name, ref)
+            if ref.startswith("../../runs/"):     # made by `updraft demo`, not kept in git
+                assert ref.removeprefix("../../runs/") in load_script().DEMO_FRAMES, (page.name, ref)
+            else:
+                assert (page.parent / ref).resolve().exists(), (page.name, ref)
         assert not EMOJI.search(text), page.name
 
 
@@ -66,3 +69,10 @@ def test_makefile_calls_the_script():
     text = (ROOT / "Makefile").read_text()
     assert "tools/render_assets.py" in text
     assert "make_assets" not in text
+
+
+def test_demo_writes_every_frame_that_the_pages_link(tmp_path):
+    from updraft.cli.main import main
+    assert main(["demo", "--out", str(tmp_path)]) == 0
+    for name in load_script().DEMO_FRAMES:
+        assert (tmp_path / name).is_file(), name

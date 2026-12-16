@@ -12,6 +12,19 @@ import argparse
 from pathlib import Path
 
 PAGES_DIR = Path(__file__).resolve().parent / "assets"
+ROOT = PAGES_DIR.parents[1]
+# The hero and the GIF frame real app frames, which `updraft demo` writes to runs/.
+DEMO_FRAMES = ["states/empty.png", "states/confirm.png",
+               "steps/step-01.png", "steps/step-02.png", "steps/step-03.png"]
+
+
+def ensure_demo_frames() -> None:
+    """Run the offline demo once when runs/ lacks a frame that a page links to."""
+    runs = ROOT / "runs"
+    if all((runs / name).is_file() for name in DEMO_FRAMES):
+        return
+    from updraft.cli.main import main as updraft_main
+    updraft_main(["demo", "--out", str(runs)])
 SCALE = 2
 GIF_STEPS = 5
 # Repeat count of each step. Review and stop frames hold longer: 40 frames at 10 fps run 4 s.
@@ -65,6 +78,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     frames.mkdir(parents=True, exist_ok=True)
 
+    ensure_demo_frames()
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
