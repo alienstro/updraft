@@ -1,85 +1,286 @@
 import sys
+from unittest.mock import MagicMock
 
 import pytest
-from PIL import Image, ImageDraw
+from PIL import Image
 
 from updraft.imaging import frame_from_image
 from updraft.overlay import ImageOverlay, NullOverlay, make_live_overlay, render_marks
-from updraft.overlay.layout import corner_layout, pill_box, to_screen_points
-from updraft.overlay.render import PILL_ALPHA, RING_RADIUS
-from updraft.overlay.style import DARK
-from updraft.types import Action, ActionKind, Point, Risk, SafetyDecision
+from updraft.overlay import card, macos
+from updraft.overlay.card import STATES, key_box, step_text
+from updraft.overlay.layout import card_origin, to_screen_points
+from updraft.overlay.macos import MacOverlay, live_layer
+from updraft.overlay.render import ring_rect
+from updraft.overlay.style import DARK, LIGHT
+from updraft.types import Action, ActionKind, Mode, Point, Risk, SafetyDecision
 
-W, H = 800, 500
+W, H = 1000, 700
+PLAIN = (200, 200, 200)
 
 
 def make_frame():
-    img = Image.new("RGB", (W, H), (200, 200, 200))
+    img = Image.new("RGB", (W, H), PLAIN)
     return frame_from_image(img, timestamp=1.0)
 
 
-def dec(kind=ActionKind.CLICK, target=None, risk=Risk.SAFE, label="Button"):
-    return SafetyDecision(Action(kind, target=target, label=label), risk, "ok")
+def dec(kind=ActionKind.CLICK, target=None, risk=Risk.SAFE, label="Button", box=None):
+    return SafetyDecision(Action(kind, target=target, label=label, box=box), risk, "ok")
 
 
 def close(a, b, tol=40):
     return all(abs(x - y) <= tol for x, y in zip(a, b))
 
 
+def has_color(img, box, color):
+    return any(close(px, color, 6) for px in img.crop(box).get_flattened_data())
+
+
 def test_size_and_input_unchanged():
     frame = make_frame()
     before = bytes(frame.png)
-    out = render_marks(frame, [dec(target=Point(300, 250))])
+    out = render_marks(frame, [dec(target=Point(300, 350))])
     assert out.size == (W, H) and out.mode == "RGB"
     assert frame.png == before
 
 
-@pytest.mark.parametrize("risk,color", [(Risk.SAFE, DARK.safe), (Risk.REVIEW, DARK.review),
-                                        (Risk.BLOCKED, DARK.blocked)])
-def test_ring_color(risk, color):
-    out = render_marks(make_frame(), [dec(target=Point(300, 250), risk=risk)])
-    for dx, dy in [(RING_RADIUS, 0), (-RING_RADIUS, 0), (0, RING_RADIUS), (0, -RING_RADIUS)]:
-        assert close(out.getpixel((300 + dx, 250 + dy)), color)
-    assert out.getpixel((700, 450)) == (200, 200, 200)
-    assert out.getpixel((300, 250)) == (200, 200, 200)
+def test_status_colors_match_tokens():
+    # The ring colours of design/tokens.css, dark and light.
+    assert (DARK.safe, DARK.review, DARK.blocked) == ((0x1F, 0xBF, 0x6B), (0xFF, 0x9F, 0x1C), (0xFF, 0x4D, 0x6D))
+    assert (LIGHT.safe, LIGHT.review, LIGHT.blocked) == ((0x12, 0xA8, 0x5A), (0xF0, 0x8C, 0x00), (0xF0, 0x36, 0x5A))
 
 
-@pytest.mark.parametrize("pt", [Point(0, 0), Point(W - 1, 0), Point(0, H - 1),
-                                Point(W - 1, H - 1)])
-def test_pill_inside_frame_at_corners(pt):
-    text_size = (260, 18)
-    box = pill_box((W, H), (pt.x, pt.y), text_size)
-    assert box[0] >= 0 and box[1] >= 0 and box[2] <= W and box[3] <= H
-    out = render_marks(make_frame(), [dec(target=pt, label="A fairly long label here")])
-    assert out.size == (W, H)
+@pytest.mark.parametrize("risk", list(Risk))
+def test_point_gets_a_circle_of_radius_38_with_halo(risk):
+    out = render_marks(make_frame(), [dec(target=Point(300, 350), risk=risk)])
+    color = DARK.risk_color(risk)
+    for dx, dy in [(38, 0), (-38, 0), (0, 38)]:
+        assert close(out.getpixel((300 + dx, 350 + dy)), color)
+    assert close(out.getpixel((300 + 41, 350)), DARK.halo)
+    assert out.getpixel((300, 350)) == PLAIN
 
 
-def test_no_target_draws_corner_pill():
-    out = render_marks(make_frame(), [dec(kind=ActionKind.TYPE, label="")])
-    box = pill_box((W, H), None, (60, 18))
-    assert box[2] > W - 100 and box[1] < 20
-    assert out.getpixel((W - 6 - 2, 6 + 12)) != (200, 200, 200)
-    assert out.getpixel((10, H - 10)) == (200, 200, 200)
+def test_box_gets_a_ring_8px_outside_with_the_badge_on_its_corner():
+    decision = dec(target=Point(350, 320), box=(300, 300, 100, 40), risk=Risk.REVIEW)
+    box, radius, badge = ring_rect(decision.action)
+    assert box == (292, 292, 408, 348) and radius == 12 and badge == (292, 292)
+    out = render_marks(make_frame(), [decision])
+    for point in [(292, 320), (408, 320), (350, 348)]:
+        assert close(out.getpixel(point), DARK.review)
+    assert close(out.getpixel((292 - 13, 292)), DARK.review)     # badge fill, left of the number
+    assert out.getpixel((350, 320)) == PLAIN
 
 
-def test_review_adds_word():
-    from updraft.overlay.render import mark_text
+def test_only_the_current_step_gets_a_ring():
+    decs = [dec(target=Point(200, 350)), dec(target=Point(400, 350), risk=Risk.REVIEW)]
+    out = render_marks(make_frame(), decs, mode=Mode.LIVE, state="confirm", done=1)
+    assert out.getpixel((200 + 38, 350)) == PLAIN
+    assert close(out.getpixel((400 + 38, 350)), DARK.review)
 
-    assert mark_text(1, dec(risk=Risk.REVIEW)).endswith("Review")
-    assert "Review" not in mark_text(1, dec())
+
+def test_mark_numbers_start_at_the_plan_step(monkeypatch):
+    texts = spy_text(monkeypatch)
+    render_marks(make_frame(), [dec(target=Point(300, 350))], start=3)
+    assert texts.count("3") == 2      # the mark badge and the step list
+    assert "1" not in texts
+
+
+def test_card_sits_top_right_and_key_bottom_left():
+    out = render_marks(make_frame(), [])
+    x, y = card_origin(W)
+    assert (x, y) == (W - 440, 110)
+    assert close(out.getpixel((x + 1, y + 60)), DARK.fg)        # ink line border
+    assert close(out.getpixel((x + 10, y + 60)), DARK.surface)
+    kb = key_box((W, H))
+    assert kb[0] == 40 and kb[3] == H - 32
+    for risk in Risk:                                           # all three key lines
+        assert has_color(out, kb, DARK.risk_color(risk))
+
+
+STOP = "Esc Esc, or a mouse move, takes back control."
+NEXT = "Next: add --live. Each step then waits for your yes."
+CARD_TEXT = {
+    "main": ("Dry run: no clicks", [NEXT, STOP]),
+    "empty": ("Dry run: waiting",
+              ["No task yet. Say it, or type it in the terminal.",
+               "updraft run: dry run, clicks nothing", "--live asks before each step",
+               "--confirm risky asks only for review steps", STOP]),
+    "busy": ("Dry run: planning", ["Asking the model for step 2…", STOP]),
+    "error": ("Stopped: step 1 is blocked", ["This step never runs."]),
+    "confirm": ("Dry run: step 1 waits",
+                ["Answer in the terminal:", "y run · n stop", "Esc Esc stop"]),
+    "done": ("Done: 0 steps ran", [NEXT, STOP]),
+}
+
+
+def spy_text(monkeypatch):
+    texts = []
+    real = card.ImageDraw.ImageDraw.text
+
+    def spy(self, xy, text, *args, **kwargs):
+        texts.append(text)
+        return real(self, xy, text, *args, **kwargs)
+
+    monkeypatch.setattr(card.ImageDraw.ImageDraw, "text", spy)
+    return texts
+
+
+@pytest.mark.parametrize("state", STATES)
+@pytest.mark.parametrize("theme", ["dark", "light"])
+def test_each_state_draws_a_card(state, theme, monkeypatch):
+    texts = spy_text(monkeypatch)
+    render_marks(make_frame(), [dec(target=Point(100, 350))], theme, state=state,
+                 task="open Notes " + "x" * 80)
+    drawn = " ".join(texts)       # the card wraps long lines
+    title, hints = CARD_TEXT[state]
+    assert title in drawn
+    for hint in hints:
+        assert hint in drawn
+
+
+def test_unknown_state_is_an_error():
+    with pytest.raises(ValueError):
+        render_marks(make_frame(), [], state="nope")
+
+
+def test_titles_and_hints_match_the_design():
+    assert card.title_for("main", Mode.DRY_RUN, 1) == "Dry run: no clicks"
+    assert card.title_for("confirm", Mode.LIVE, 3) == "Live: step 3 waits"
+    assert card.hints_for("confirm", Mode.LIVE, 3)[1] == "y run · n stop"
+    assert list(card.KEY_TEXT.values()) == [
+        "Safe: low risk", "Review: always waits for your yes", "Blocked: never runs"]
+
+
+def test_step_text():
+    assert step_text(Action(ActionKind.CLICK, label="Send button")) == "Click Send"
+    assert step_text(Action(ActionKind.TYPE, label="the checklist")) == "Type the checklist"
+    assert step_text(Action(ActionKind.KEY, keys=("cmd", "n"))) == "Press cmd+n"
+
+
+def test_live_layer_is_transparent_and_scales_to_screen_points():
+    frame = frame_from_image(Image.new("RGB", (2000, 1400), PLAIN))
+    layer = live_layer(frame, [dec(target=Point(600, 700))], (1000, 700))
+    assert layer.mode == "RGBA" and layer.size == (2000, 1400)
+    assert layer.getpixel((600, 700))[3] == 0
+    assert close(layer.getpixel((600 + 76, 700))[:3], DARK.safe)     # radius 38 points at 2x
 
 
 def test_image_overlay_writes_numbered_files(tmp_path):
     out_dir = tmp_path / "nested" / "marks"
-    ov = ImageOverlay(out_dir)
+    ov = ImageOverlay(out_dir, task="open Notes")
     frame = make_frame()
-    ov.show(frame, [dec(target=Point(100, 100))])
-    ov.show(frame, [dec(target=Point(200, 200))])
+    ov.show(frame, [dec(target=Point(100, 350))])
+    ov.show(frame, [dec(target=Point(200, 350), risk=Risk.BLOCKED)])
+    ov.show(frame, [dec(kind=ActionKind.DONE, label="")])
     ov.clear()
-    assert (out_dir / "step-01.png").exists()
-    assert (out_dir / "step-02.png").exists()
-    assert ov.last_path == out_dir / "step-02.png"
+    assert sorted(p.name for p in out_dir.iterdir()) == ["step-01.png", "step-02.png", "step-03.png"]
+    assert ov.last_path == out_dir / "step-03.png"
     assert Image.open(ov.last_path).size == (W, H)
+
+
+def mock_appkit(monkeypatch):
+    class NSView:
+        @classmethod
+        def alloc(cls):
+            return MagicMock()
+
+    appkit = MagicMock()
+    appkit.NSView = NSView
+    monkeypatch.setitem(sys.modules, "AppKit", appkit)
+    monkeypatch.setitem(sys.modules, "Foundation", MagicMock())
+    return appkit
+
+
+def test_live_window_is_not_in_screen_captures(monkeypatch):
+    appkit = mock_appkit(monkeypatch)
+    ov = MacOverlay()
+    ov._ensure_window()
+    ov._window.setSharingType_.assert_called_once_with(appkit.NSWindowSharingNone)
+
+
+def test_live_done_card_counts_the_steps_that_ran(monkeypatch):
+    mock_appkit(monkeypatch)
+    calls = []
+
+    def layer(frame, decisions, screen_size, theme, **options):
+        calls.append(options)
+        return Image.new("RGBA", (1, 1))
+
+    monkeypatch.setattr(macos, "live_layer", layer)
+    ov = MacOverlay(task="open Notes")
+    ov.show(make_frame(), [dec(target=Point(100, 350))])
+    ov.task = "send the list"
+    ov.show(make_frame(), [dec(kind=ActionKind.DONE, label="")])
+    assert (calls[-1]["state"], calls[-1]["done"]) == ("done", 1)
+    assert calls[-1]["task"] == "send the list"
+    assert card.title_for("done", Mode.LIVE, 1) == "Done: 1 step ran"
+    assert card.title_for("done", Mode.LIVE, 3) == "Done: 3 steps ran"
+
+
+def record_layers(monkeypatch):
+    mock_appkit(monkeypatch)
+    calls = []
+
+    def layer(frame, decisions, screen_size, theme, **options):
+        calls.append(dict(options, size=(frame.width, frame.height), steps=list(decisions)))
+        return Image.new("RGBA", (1, 1))
+
+    monkeypatch.setattr(macos, "live_layer", layer)
+    return calls
+
+
+def test_live_shows_empty_then_busy_and_redraws_after_a_step(monkeypatch):
+    calls = record_layers(monkeypatch)
+    ov = MacOverlay(task="open Notes")
+    ov.waiting()
+    ov.busy()
+    ov.show(make_frame(), [dec(target=Point(100, 350))])
+    ov.busy()
+    assert [c["state"] for c in calls] == ["empty", "busy", "confirm", "busy"]
+    assert (calls[-1]["done"], len(calls[-1]["steps"])) == (1, 1)    # no ring is left
+    assert calls[-1]["size"] == (W, H)
+    texts = spy_text(monkeypatch)
+    render_marks(make_frame(), calls[-1]["steps"], mode=Mode.LIVE, state="busy", done=1)
+    assert "Asking the model for step 2…" in " ".join(texts)
+
+
+def test_live_error_card_does_not_count_an_unfinished_step(monkeypatch):
+    calls = record_layers(monkeypatch)
+    ov = MacOverlay()
+    ov.show(make_frame(), [dec(target=Point(100, 350))])
+    ov.fail("OSError: no screen")
+    assert (calls[-1]["state"], calls[-1]["done"]) == ("error", 0)
+    assert calls[-1]["error"] == "OSError: no screen"
+
+
+def test_live_hold_keeps_the_card_for_3_seconds(monkeypatch):
+    record_layers(monkeypatch)
+    ov = MacOverlay()
+    waits = []
+    monkeypatch.setattr(ov, "_pump", lambda seconds=0.05: waits.append(seconds))
+    ov.waiting()
+    ov.hold()
+    assert waits[-1] == 3.0
+
+
+def test_error_card_says_what_to_do_for_a_missing_key(monkeypatch):
+    texts = spy_text(monkeypatch)
+    render_marks(make_frame(), [], state="error", error="Missing ANTHROPIC_API_KEY.")
+    drawn = " ".join(texts)
+    for line in ["Stopped: nothing was clicked", "Missing ANTHROPIC_API_KEY.",
+                 "--model ollama:llava", "Check setup: updraft doctor"]:
+        assert line in drawn
+    assert card.title_for("error", Mode.LIVE, 2, "boom", clean=False) == "Stopped: an error"
+
+
+def test_image_overlay_lists_the_earlier_steps(tmp_path, monkeypatch):
+    ov = ImageOverlay(tmp_path)
+    frame = make_frame()
+    ov.show(frame, [dec(target=Point(100, 350), label="New Note button")])
+    texts = spy_text(monkeypatch)
+    ov.show(frame, [dec(target=Point(200, 350), label="Send button")])
+    drawn = " ".join(texts)
+    assert "Click New Note" in drawn and "Click Send" in drawn
+    assert texts.count("2") == 2 and texts.count("1") == 1    # one ring: the current step
 
 
 def test_null_overlay():
@@ -99,31 +300,7 @@ def test_to_screen_points_2x_frame():
     assert to_screen_points(2880, 1800, (2880, 1800), (1440, 900)) == (1440.0, 900.0)
 
 
-def test_corner_pill_fill_color_over_several_pixels():
-    out = render_marks(make_frame(), [dec(kind=ActionKind.TYPE, label="")])
-    y = 6 + 12
-    a = PILL_ALPHA / 255
-    expected = tuple(round(f * a + 200 * (1 - a)) for f in DARK.pill_fill)
-    samples = [out.getpixel((W - 6 - 6 - dx, y)) for dx in range(4)]
-    assert sum(close(p, expected, 10) for p in samples) >= 3
-
-
 @pytest.mark.parametrize("pt", [Point(0, 0), Point(W - 1, 0), Point(0, H - 1),
-                                Point(W - 1, H - 1)])
-def test_rendered_pill_pixels_inside_frame(pt):
-    out = render_marks(make_frame(), [dec(target=pt, label="A fairly long label here")])
-    fill = [(x, y) for y in range(H) for x in range(W)
-            if close(out.getpixel((x, y)), DARK.pill_fill, 6)]
-    assert fill
-    xs, ys = [p[0] for p in fill], [p[1] for p in fill]
-    assert min(xs) >= 6 and max(xs) <= W - 6 and min(ys) >= 6 and max(ys) <= H - 6
-
-
-def test_more_pill_when_corner_pills_overflow():
-    boxes, more, hidden = corner_layout((W, H), [(60, 18)] * 40, (60, 18))
-    assert hidden > 0 and more is not None and len(boxes) + hidden == 40
-    assert more[3] <= H - 6
-    out = render_marks(make_frame(), [dec(kind=ActionKind.TYPE, label="")] * 40)
-    assert out.size == (W, H)
-    boxes, more, hidden = corner_layout((W, H), [(60, 18)] * 2, (60, 18))
-    assert more is None and hidden == 0 and len(boxes) == 2
+                                Point(W - 1, H - 1), Point(5000, 10)])
+def test_marks_at_or_past_the_edges_do_not_fail(pt):
+    assert render_marks(make_frame(), [dec(target=pt)]).size == (W, H)

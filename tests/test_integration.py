@@ -13,6 +13,7 @@ from updraft.cli.main import main
 from updraft.core import Agent, SafetyPolicy, ScriptedModel
 from updraft.imaging import frame_from_image
 from updraft.overlay import NullOverlay
+from updraft.overlay.style import palette_for
 from updraft.shots.stage import render_desktop
 from updraft.types import ActionKind, EventKind, Mode, Risk, StopReason
 from updraft.voice import TextEvents
@@ -28,9 +29,15 @@ def test_real_policy_marks_the_demo_send_step_for_review():
 def test_demo_end_to_end_prints_plan_and_writes_ring(tmp_path, capsys):
     assert run_demo(tmp_path) == 0
     out = capsys.readouterr().out
-    assert "REVIEW" in out and "dry run" in out.lower()
+    assert "review" in out and "dry run" in out.lower()
     img = Image.open(tmp_path / "demo.png")
     assert img.size == (1440, 900)
+    # The left edge of each of the three rings: safe, review, review.
+    for point, risk in [((183, 181), Risk.SAFE), ((313, 414), Risk.REVIEW), ((837, 181), Risk.REVIEW)]:
+        want = palette_for("dark").risk_color(risk)
+        assert all(abs(a - b) <= 40 for a, b in zip(img.getpixel(point), want))
+    assert sorted(p.name for p in (tmp_path / "steps").iterdir())[:3] == [
+        "step-01.png", "step-02.png", "step-03.png"]
 
 
 def test_text_events_hand_prompt_answers_to_the_confirmer():

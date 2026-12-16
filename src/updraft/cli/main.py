@@ -7,7 +7,7 @@ import pathlib
 import sys
 from typing import Sequence
 
-from updraft.types import ConfirmPolicy, Mode, StopReason
+from updraft.types import ConfirmPolicy, EventKind, Mode, StopReason, is_missing_key
 
 EXIT_DONE, EXIT_STOPPED, EXIT_ERROR = 0, 1, 2
 
@@ -63,6 +63,27 @@ def _exit_code(reason: StopReason) -> int:
     return EXIT_STOPPED
 
 
+def _print_key_help(message: str) -> None:
+    """Tell the user what to do next when the error is a missing model key."""
+    if is_missing_key(message):
+        print("Set the key, or use a local model: --model ollama:llava", file=sys.stderr)
+        print("Check setup: updraft doctor", file=sys.stderr)
+
+
+def _show_final_card(overlay, result) -> None:
+    """Keep the DONE, BLOCKED or error card on screen for a moment before the exit."""
+    if result.stop_reason not in (StopReason.DONE, StopReason.BLOCKED, StopReason.ERROR):
+        return
+    try:
+        if result.stop_reason == StopReason.ERROR:
+            overlay.fail(result.error or "Unknown error")
+        overlay.hold()
+    except KeyboardInterrupt:
+        pass
+    except Exception as e:  # the run is over: an overlay failure must not change its result
+        print("Overlay error: %s" % e, file=sys.stderr)
+
+
 def _cmd_run(args) -> int:
     from updraft.cli.confirm import TerminalConfirmer
     from updraft.cli.doctor import model_spec
@@ -81,7 +102,8 @@ def _cmd_run(args) -> int:
             screen, actuator, monitor, _probe = make_live_backend()
             model = make_model(model_spec(args.model))
             print("\n".join(WARNING_BOX))
-            overlay = make_live_overlay()
+            overlay = make_live_overlay(task=args.task, confirm_policy=policy)
+            overlay.waiting()
             if args.voice:
                 events = make_live_voice()
             else:
@@ -108,22 +130,36 @@ def _cmd_run(args) -> int:
                 frame = frame_from_image(render_desktop())
                 screen = FakeScreen(lambda: frame)
             actuator, monitor = FakeActuator(), FakeInputMonitor()
-            overlay = ImageOverlay(pathlib.Path("runs") / "steps")
+            overlay = ImageOverlay(pathlib.Path("runs") / "steps", task=args.task)
             events = None
             mode = Mode.DRY_RUN
             print("Dry run: nothing will be clicked. Add --live to act.")
 
+        def on_event(ev):
+            # The user can change the task during a run. The card shows the new task.
+            if ev.kind != EventKind.STOP and ev.text:
+                overlay.task = ev.text
+
+        def on_step(step):
+            _print_step(step)
+            # The screen changed: clear the old ring while the model plans the next step.
+            if mode == Mode.LIVE and step.executed:
+                overlay.busy()
+
         agent = Agent(model=model, screen=screen, actuator=actuator, monitor=monitor,
                       confirmer=confirmer, overlay=overlay, events=events,
                       mode=mode, confirm_policy=policy, max_steps=args.max_steps,
-                      on_step=_print_step)
+                      on_step=on_step, on_event=on_event)
         print("Task: %s" % args.task)
+        if mode == Mode.LIVE:
+            overlay.busy()
         result = agent.run(args.task)
     except KeyboardInterrupt:
         print("\nStopped: interrupted", file=sys.stderr)
         return EXIT_STOPPED
     except RuntimeError as e:
         print(str(e), file=sys.stderr)
+        _print_key_help(str(e))
         return EXIT_ERROR
     except Exception as e:
         print("Error: %s" % e, file=sys.stderr)
@@ -132,6 +168,9 @@ def _cmd_run(args) -> int:
     print("Stopped: %s" % result.stop_reason.value)
     if result.error:
         print("Error: %s" % result.error, file=sys.stderr)
+        _print_key_help(result.error)
+    if mode == Mode.LIVE:
+        _show_final_card(overlay, result)
     return _exit_code(result.stop_reason)
 
 

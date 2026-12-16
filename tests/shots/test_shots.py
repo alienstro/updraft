@@ -3,7 +3,7 @@ from PIL import Image
 
 from updraft.cli.main import main
 from updraft.shots.screens import SCREENS, render_screen
-from updraft.shots.stage import DEMO_TARGETS, render_desktop
+from updraft.shots.stage import DEMO_BOXES, DEMO_TARGETS, render_desktop
 
 
 @pytest.mark.parametrize("theme", ["dark", "light"])
@@ -13,6 +13,14 @@ def test_stage_size_and_targets(theme):
     assert {"dock_notes", "new_note", "note_body", "send"} <= set(DEMO_TARGETS)
     for p in DEMO_TARGETS.values():
         assert 0 <= p.x < img.width and 0 <= p.y < img.height
+
+
+def test_targets_are_the_centres_of_the_boxes():
+    assert DEMO_BOXES["new_note"] == (191, 163, 46, 37)
+    assert DEMO_BOXES["note_body"] == (321, 217, 621, 395)
+    assert DEMO_BOXES["send"] == (845, 163, 103, 37)
+    for name, (x, y, w, h) in DEMO_BOXES.items():
+        assert (DEMO_TARGETS[name].x, DEMO_TARGETS[name].y) == (x + w // 2, y + h // 2)
 
 
 def test_stage_custom_size():
