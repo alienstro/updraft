@@ -9,31 +9,27 @@ svg.marks { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; }
 :root[data-theme="light"] .halo { stroke: var(--surface); }
 .ring { fill: none; stroke: var(--c); stroke-width: 4; }
 .badge { fill: var(--c); stroke: var(--ink); stroke-width: 3; }
-.num { fill: var(--ink); font: 800 22px var(--display); text-anchor: middle; dominant-baseline: central; }
+.num { fill: var(--ink); font: 800 var(--t-m) var(--display); text-anchor: middle; dominant-baseline: central; }
 .done { --c: var(--fg-muted); }
 .done .num { fill: var(--surface); }
 .card { position: absolute; box-sizing: border-box; background: var(--surface); color: var(--fg); border: var(--stroke) solid var(--line);
         border-radius: var(--radius); box-shadow: var(--shadow); }
 .sample { left: 40px; top: 44px; padding: 6px 16px; border-radius: 999px; font: 700 var(--t-m)/1.2 var(--font); }
 .status { right: 40px; top: 110px; width: 400px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px;
-          border-color: var(--c); font: 600 var(--t-m)/1.35 var(--font); }
+          font: 600 var(--t-m)/1.35 var(--font); }
 .status b { display: flex; align-items: center; gap: 10px; font: 800 var(--t-l)/1.1 var(--display); }
 .status svg { width: 28px; height: 28px; flex: none; fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .status p { margin: 0; color: var(--fg-muted); }
 .status ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .status li { display: flex; align-items: center; gap: 10px; }
-.status li i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: var(--ink); font: 800 18px/30px var(--display);
+.status li i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: var(--ink); font: 800 var(--t-m)/34px var(--display);
                text-align: center; font-style: normal; }
 .status li.done i { background: var(--fg-muted); color: var(--surface); }
 .status li small { font-size: var(--t-m); color: var(--fg-muted); }
 .status code { font: 600 var(--t-m) var(--mono); color: var(--fg); white-space: nowrap; }
 .status kbd { display: inline-block; min-width: 22px; padding: 0 8px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface-2);
-              font: 700 var(--t-s)/28px var(--mono); color: var(--fg); text-align: center; }
+              font: 700 var(--t-m)/32px var(--mono); color: var(--fg); text-align: center; }
 .key { left: 40px; bottom: 32px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; font: 700 var(--t-m)/1.2 var(--font); }
 .key span { display: flex; align-items: center; gap: 12px; }
 .key i { width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; border: 5px solid var(--c); }
-.typed { position: absolute; left: 321px; top: 217px; width: 621px; height: 395px; box-sizing: border-box; padding: 16px; border-radius: 10px;
-         background: var(--sample-editor); color: var(--sample-text); font: 500 18px/1.7 var(--font); }
-.newrow { position: absolute; left: 49px; top: 215px; width: 245px; height: 56px; box-sizing: border-box; padding: 9px 14px; border-radius: 8px;
-          background: var(--sample-editor); color: var(--sample-text); font: 600 14px/1.35 var(--font); }
-.newrow span { display: block; font-weight: 500; opacity: .75; }
+.status ol.modes { gap: 4px; } .status ol.modes li { display: block; color: var(--fg-muted); }

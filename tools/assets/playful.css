@@ -1,4 +1,8 @@
 /* Shared parts of the launch pages: brand, chips, sticker, rings, badges, pills, buddy, bubble. */
+/* Two launch-only additions to design/tokens.css: the sticker colour and the buddy's speech font. */
+@font-face { font-family: "Gaegu"; font-weight: 700; font-display: block;
+  src: url("../../design/fonts/gaegu-700-latin.woff2") format("woff2"); }
+:root { --sun: #ffd23f; --hand: "Gaegu", "Baloo 2", cursive; }
 .brand { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-weight: 800; font-size: 40px; }
 .brand img { width: 44px; height: 56px; }
 

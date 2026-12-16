@@ -4,8 +4,6 @@
   src: url("fonts/baloo-2-latin.woff2") format("woff2"); }
 @font-face { font-family: "Nunito"; font-weight: 200 1000; font-display: block;
   src: url("fonts/nunito-latin.woff2") format("woff2"); }
-@font-face { font-family: "Gaegu"; font-weight: 700; font-display: block;
-  src: url("fonts/gaegu-700-latin.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
 
 :root {
@@ -14,7 +12,6 @@
   /* brand: the buddy's sky blue, the only non-status colour */
   --accent: #3d7bff; --accent-ink: #ffffff;
   --safe-text: var(--safe); --review-text: var(--review); --blocked-text: #ff6f8a;   /* status as text */
-  --sun: #ffd23f;                 /* the make-demo sticker */
 
   /* dark (default): night-sky ink */
   --bg: #1d1a33; --surface: #2a2647; --surface-2: #363159;
@@ -24,7 +21,6 @@
 
   --display: "Baloo 2", "Nunito", sans-serif;
   --font: "Nunito", sans-serif;
-  --hand: "Gaegu", "Baloo 2", cursive;   /* the buddy's speech only */
   --mono: "JetBrains Mono", monospace;
 
   --t-xs: 16px; --t-s: 18px; --t-m: 22px; --t-l: 30px; --t-xl: 48px; --t-xxl: 112px;
