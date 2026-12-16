@@ -76,7 +76,7 @@ flowchart LR
 
 - **Shows before it acts.** Every step gets a numbered ring on the screen, in green (safe), orange (review) or red (blocked). A card lists the task and the steps.
 - **Dry run by default.** Without `--live`, Updraft plans and marks each step and saves the marked frames to `runs/steps/`; it never touches the mouse or keyboard.
-- **Confirms every step.** In live mode it asks before each action; with `--confirm risky` it runs safe steps and still pauses for each step that it sees as a send, delete, buy or post.
+- **Confirms every step.** In live mode it asks before each action; with `--confirm risky` it runs only the steps that its rules know as low risk (such as New Note or a scroll) and pauses for all other steps: typing, a send, delete, buy or post, and each click that it does not know.
 - **You win, always.** Press Esc twice, or just move the mouse, and the run stops before its next action.
 - **Talk and change your mind.** It starts while you still talk. Say or type "stop", or "actually, open Mail instead", and it follows the new task.
 - **Any model.** One `vendor:model` string picks the backend: hosted, OpenAI-compatible or local.
@@ -140,7 +140,7 @@ Exit codes: `0` done, `1` stopped (Esc twice, mouse moved, declined, or "stop"),
 |---|---|---|
 | Dry run (default) | Plans, marks and saves each step; never clicks | See what a model would do before you trust it |
 | `--live` | Asks before every action | Full control while you learn how it behaves |
-| `--live --confirm risky` | Runs safe steps; pauses for send, delete, buy, post | Fewer prompts, the same guard on steps you cannot undo |
+| `--live --confirm risky` | Runs known low-risk steps; pauses for typing, send, delete, buy, post and unknown clicks | Fewer prompts, the same guard on steps you cannot undo |
 
 ## Permissions
 
@@ -212,7 +212,7 @@ The model answers with exactly one JSON object per step:
 - **Dry run is the default.** Live mode needs `--live` on every run.
 - **Kill switch.** Esc twice stops the run before its next action.
 - **Your input wins.** A mouse move that Updraft did not make ends the run at once.
-- **Confirmations.** Every live step asks first, unless you choose `--confirm risky`; a step that it sees as a send, delete, buy or post always pauses.
+- **Confirmations.** Every live step asks first, unless you choose `--confirm risky`. Then only known low-risk steps run without a question; typing, a send, delete, buy or post, and each unknown click pause.
 - **Blocked steps.** Clicks outside the screen, odd app names and unknown keys never run.
 - **No telemetry.** Updraft sends nothing anywhere except to the model you chose.
 - **Local only.** No server, no open port.
