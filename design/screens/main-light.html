@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<title>Updraft: Plan marked, dry run</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="app-screen.css">
+</head><body>
+<img class="desk" src="../../src/updraft/shots/backdrop-light.png" alt="">
+<div class="sample">Sample desktop, fake data</div>
+<svg class="marks" viewBox="0 0 1440 900" aria-hidden="true"><polyline class="path" points="574,856 337,180 647,246 1126,181"/><rect class="mark-halo" x="537" y="819" width="74" height="74" rx="14"/><rect class="mark" style="--c: var(--safe)" x="537" y="819" width="74" height="74" rx="14"/><rect class="mark-halo" x="269" y="155" width="137" height="51" rx="14"/><rect class="mark" style="--c: var(--safe)" x="269" y="155" width="137" height="51" rx="14"/><rect class="mark-halo" x="549" y="230" width="196" height="32" rx="14"/><rect class="mark" style="--c: var(--review)" x="549" y="230" width="196" height="32" rx="14"/><rect class="mark-halo" x="1078" y="155" width="97" height="52" rx="14"/><rect class="mark" style="--c: var(--review)" x="1078" y="155" width="97" height="52" rx="14"/></svg>
+<span class="badge" style="--c: var(--safe); left:537px; top:819px">1</span>
+<div class="tag" style="--c: var(--safe); left:537px; top:769px"><i>1</i>click Notes icon</div>
+<span class="badge" style="--c: var(--safe); left:269px; top:155px">2</span>
+<div class="tag" style="--c: var(--safe); left:269px; top:105px"><i>2</i>click New Note button</div>
+<span class="badge" style="--c: var(--review); left:549px; top:230px">3</span>
+<div class="tag" style="--c: var(--review); left:549px; top:180px"><i>3</i>type note body · review</div>
+<span class="badge" style="--c: var(--review); left:1078px; top:155px">4</span>
+<div class="tag" style="--c: var(--review); left:1078px; top:105px"><i>4</i>click Send button · review</div>
+<div class="status" style="--c: var(--accent)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Dry run: nothing is clicked</div>
+<div class="term"><div class="bar">Terminal · updraft</div><pre>$ updraft run "open Notes and send today's checklist to the team"
+<span class="ok">Step 1  safe    click Notes icon</span>
+<span class="ok">Step 2  safe    click New Note button</span>
+<span class="ask">Step 3  review  type note body</span>
+<span class="ask">Step 4  review  click Send button</span>
+<span class="dim">Nothing was clicked: dry run.</span></pre></div>
+</body></html>

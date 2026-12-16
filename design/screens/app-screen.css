@@ -1,20 +1,28 @@
 /* The real Updraft UI: the overlay marks on the screen, and the terminal that asks for a yes. */
 body { width: 1440px; height: 900px; position: relative; overflow: hidden; }
 .desk { position: absolute; inset: 0; width: 1440px; height: 900px; }
-.ring { position: absolute; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; border: 5px solid var(--c);
-        box-shadow: 0 0 0 3px var(--ink); box-sizing: border-box; }
-.ring b { position: absolute; left: -16px; top: -16px; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: var(--ink);
-          border: 2.5px solid var(--ink); font: 800 15px/21px var(--display); text-align: center; }
-.tag { position: absolute; padding: 6px 14px; border-radius: 999px; background: var(--ink); color: #fff8ec; border: 3px solid var(--c);
-       font: 700 17px/1.2 var(--font); white-space: nowrap; }
+svg.marks { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; }
+.mark { fill: none; stroke: var(--c); stroke-width: 5; }
+.mark-halo { fill: none; stroke: var(--ink); stroke-width: 10; }
+.mark.done { stroke-opacity: .55; stroke-dasharray: 8 6; }
+.path { fill: none; stroke: var(--fg-muted); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; }
+.badge { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--c); color: var(--ink);
+         border: 3px solid var(--ink); box-sizing: border-box; font: 800 var(--t-xs)/22px var(--display); text-align: center; }
+.tag { position: absolute; padding: 6px 14px; border-radius: 999px; background: var(--ink); color: var(--cream, #fff8ec); border: 3px solid var(--c);
+       font: 700 var(--t-s)/1.2 var(--font); white-space: nowrap; }
 .tag i { font-style: normal; color: var(--c); margin-right: 8px; font-weight: 800; }
-.term { position: absolute; right: 64px; bottom: 64px; width: 600px; box-sizing: border-box; border-radius: var(--radius);
-        background: #15122a; border: var(--stroke) solid #fff8ec; box-shadow: 6px 6px 0 #000; color: #fff8ec; overflow: hidden; }
-.term .bar { padding: 8px 16px; background: #2a2647; font: 800 15px/1.2 var(--font); color: #c9c2e6; }
-.term pre { margin: 0; padding: 14px 18px 18px; font: 500 16px/1.55 var(--mono); white-space: pre-wrap; }
-.term .ok { color: #1fbf6b; } .term .ask { color: #ff9f1c; } .term .bad { color: #ff4d6d; } .term .dim { color: #c9c2e6; }
-.cursor { display: inline-block; width: 9px; height: 18px; background: #fff8ec; vertical-align: -3px; }
+.term { position: absolute; left: 40px; bottom: 120px; width: 470px; box-sizing: border-box; border-radius: var(--radius);
+        background: var(--surface); border: var(--stroke) solid var(--line); box-shadow: var(--shadow); color: var(--fg); overflow: hidden; }
+.term .bar { padding: 8px 16px; background: var(--surface-2); font: 800 var(--t-xs)/1.2 var(--font); color: var(--fg-muted); }
+.term pre { margin: 0; padding: 14px 18px 18px; font: 500 var(--t-xs)/1.55 var(--mono); white-space: pre-wrap; }
+.term .ok { color: var(--safe-text); } .term .ask { color: var(--review-text); } .term .bad { color: var(--blocked); } .term .dim { color: var(--fg-muted); }
+.cursor { display: inline-block; width: 9px; height: 18px; background: var(--fg); vertical-align: -3px; }
 .status { position: absolute; right: 64px; top: 48px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px;
-          background: #15122a; color: #fff8ec; border: 3px solid var(--c, #3d7bff); font: 800 17px/1.2 var(--font); }
-.status svg { width: 20px; height: 20px; fill: none; stroke: var(--c, #3d7bff); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.sample { position: absolute; left: 64px; bottom: 30px; font: 600 14px var(--font); color: #fff8ec; opacity: .85; }
+          background: var(--surface); color: var(--fg); border: 3px solid var(--c, var(--accent)); box-shadow: var(--shadow); font: 800 var(--t-s)/1.2 var(--font); }
+.status svg { width: 20px; height: 20px; fill: none; stroke: var(--c, var(--accent)); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.status small { font-weight: 700; color: var(--fg-muted); font-size: var(--t-xs); }
+.sample { position: absolute; left: 64px; top: 48px; padding: 6px 14px; border-radius: 999px; background: var(--surface); color: var(--fg);
+          border: 3px solid var(--line); font: 800 var(--t-xs)/1.2 var(--font); }
+.typed { position: absolute; left: 545px; top: 226px; width: 586px; line-height: 1.75 !important; padding: 8px 12px; background: #0c0d14; font: 500 15px/1.6 "Inter", sans-serif; color: #e8e9f0; }
+:root[data-theme="dark"] .term, :root[data-theme="dark"] .status { box-shadow: 6px 6px 0 #000; }
+:root[data-theme="light"] .typed { color: #1d1f2b; background: #f7f8fb; }
