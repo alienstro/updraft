@@ -83,10 +83,9 @@ def test_fallback_returns_least_overlapping_candidate():
 
 
 def test_status_colors_match_tokens():
-    for pal in (DARK, LIGHT):
-        assert pal.safe == (0x1F, 0x9D, 0x6B)
-        assert pal.review == (0xE0, 0x8A, 0x00)
-        assert pal.blocked == (0xD6, 0x40, 0x3A)
+    # The ring colours of design/tokens.css, dark and light.
+    assert (DARK.safe, DARK.review, DARK.blocked) == ((0x1F, 0xBF, 0x6B), (0xFF, 0x9F, 0x1C), (0xFF, 0x4D, 0x6D))
+    assert (LIGHT.safe, LIGHT.review, LIGHT.blocked) == ((0x12, 0xA8, 0x5A), (0xF0, 0x8C, 0x00), (0xF0, 0x36, 0x5A))
 
 
 def test_demo_render_draws_key_and_rings():

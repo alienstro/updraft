@@ -26,19 +26,20 @@ class Palette:
         return self.safe
 
 
+# The ring colours and ink of DESIGN.md ("The One Meaning Rule").
 DARK = Palette(
-    safe=(31, 157, 107),
-    review=(224, 138, 0),
-    blocked=(214, 64, 58),
+    safe=(31, 191, 107),
+    review=(255, 159, 28),
+    blocked=(255, 77, 109),
     pill_fill=(13, 15, 26),
     pill_text=(244, 245, 250),
     badge_text=(255, 255, 255),
 )
 
 LIGHT = Palette(
-    safe=(31, 157, 107),
-    review=(224, 138, 0),
-    blocked=(214, 64, 58),
+    safe=(18, 168, 90),
+    review=(240, 140, 0),
+    blocked=(240, 54, 90),
     pill_fill=(13, 15, 26),
     pill_text=(244, 245, 250),
     badge_text=(255, 255, 255),
