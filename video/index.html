@@ -42,7 +42,12 @@
 
       <div id="s2" class="scene clip" data-start="4" data-duration="8" data-track-index="0">
         <h2>It plans. It points. You decide.</h2>
-        <img id="step" class="shot" src="assets/step-01.png" alt="Step 1" style="height:680px" />
+        <div style="position: relative; height: 690px">
+          <img class="shot" src="assets/step-01.png" alt="Step 1" style="height:680px; display: block" />
+          <img id="f1" class="shot" src="assets/step-02.png" alt="Step 2" style="height:680px; position: absolute; left: 0; top: 0; opacity: 0" />
+          <img id="f2" class="shot" src="assets/step-03.png" alt="Step 3" style="height:680px; position: absolute; left: 0; top: 0; opacity: 0" />
+          <img id="f3" class="shot" src="assets/confirm.png" alt="The live card waits at step 3" style="height:680px; position: absolute; left: 0; top: 0; opacity: 0" />
+        </div>
         <p class="cap">Sample desktop, fake data. A dry run marks the plan; a live run waits for your yes.</p>
         <img id="b2" class="buddy" src="assets/buddy.svg" alt="" style="left: 1620px; top: 520px; width: 150px" />
         <div id="q2" class="bubble" style="left: 1530px; top: 300px">This one?</div>
@@ -75,10 +80,8 @@
       tl.fromTo("#b2", { x: 300, rotation: 20 }, { x: 0, rotation: -8, duration: 0.7, ease: "back.out(2)" }, 4.4);
       tl.fromTo("#q2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 5.0);
       [0, 1, 2].forEach((i) => tl.to("#b2", { y: -24, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.8 + i * 2.0));
-      ["step-02", "step-03", "confirm"].forEach((f, i) => {
-        tl.call(() => { document.getElementById("step").src = "assets/" + f + ".png"; }, null, 5.8 + i * 2.0);
-      });
-      tl.call(() => { document.getElementById("step").src = "assets/step-01.png"; }, null, 4.0);
+      // tl.set keeps the state when the renderer seeks; a tl.call does not run on a seek.
+      ["#f1", "#f2", "#f3"].forEach((f, i) => tl.set(f, { opacity: 1 }, 5.8 + i * 2.0));
       // Scene 5: the sticker lands.
       tl.fromTo("#stk", { scale: 1.4, rotation: 8, opacity: 0 }, { scale: 1, rotation: -2.5, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 22.6);
       window.__timelines = window.__timelines || {};
