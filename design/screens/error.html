@@ -4,8 +4,8 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="app-screen.css">
 </head><body>
-<img class="desk" src="../../src/updraft/shots/backdrop-dark.png" alt="">
-<div class="sample">Sample desktop, fake data</div>
-<div class="status" style="--c: var(--blocked)"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Updraft · Stopped</b><span>Missing ANTHROPIC_API_KEY. Nothing was clicked.<br>Set the key, or use a local model:<br><code>--model ollama:llama3.2-vision</code><br>Check setup: <code>updraft doctor</code></span></div>
-<div class="key"><span style="--c: var(--safe)"><i></i>Safe: runs without a question when live</span><span style="--c: var(--review)"><i></i>Review: waits for your yes</span><span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>
+<img class="desk" src="../backdrop-dark.png" alt="">
+<div class="card sample">Sample desktop, fake data</div>
+<div class="card status" style="--c: var(--blocked)"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Stopped: nothing was clicked</b><p>Missing ANTHROPIC_API_KEY.</p><p>Set the key, or use a local model:<br><code>--model ollama:llama3.2-vision</code></p><p>Check setup: <code>updraft doctor</code></p></div>
+<div class="card key"><span style="--c: var(--safe)"><i></i>Safe: low risk</span><span style="--c: var(--review)"><i></i>Review: always waits for your yes</span><span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>
 </body></html>

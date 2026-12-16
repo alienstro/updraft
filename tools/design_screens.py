@@ -12,8 +12,8 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="app-screen.css">
 </head><body>
-<img class="desk" src="../../src/updraft/shots/backdrop-{theme}.png" alt="">
-<div class="sample">Sample desktop, fake data</div>
+<img class="desk" src="../backdrop-{theme}.png" alt="">
+<div class="card sample">Sample desktop, fake data</div>
 """
 # Lucide icons: eye, loader, circle-alert, shield, keyboard.
 ICON = {
@@ -27,19 +27,21 @@ ICON = {
                 '<path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/>'
                 '<rect width="20" height="16" x="2" y="4" rx="2"/>',
 }
-# Target boxes of the demo plan (x, y, w, h), from src/updraft/shots/stage.py. A mark rings the box 8 px outside.
-BOX = {1: (315, 162, 44, 34), 2: (540, 216, 620, 474), 3: (1064, 162, 100, 34)}
+# Target boxes (x, y, w, h), measured on tools/backdrop/desktop.html. A ring is the box plus 8 px on every side.
+BOX = {1: (96, 163, 46, 37), 2: (321, 217, 621, 395), 3: (845, 163, 103, 37)}
 COLOR = {1: "safe", 2: "review", 3: "review"}
-GAP = 8
+STEP = {1: "Click New Note", 2: "Type the checklist", 3: "Click Send"}
+PAD, R = 8, 18
 
 
 def mark(n, done=False):
     x, y, w, h = BOX[n]
-    x, y, w, h = x - GAP, y - GAP, w + 2 * GAP, h + 2 * GAP
+    x, y, w, h = x - PAD, y - PAD, w + 2 * PAD, h + 2 * PAD
     attr = ' class="done"' if done else f' style="--c: var(--{COLOR[n]})"'
     box = f'x="{x}" y="{y}" width="{w}" height="{h}" rx="12"'
+    bx, by = x - R - 8, y + h // 2   # the badge sits outside the ring, at the middle of its left side
     return (f'<g{attr}><rect class="halo" {box}/><rect class="ring" {box}/>'
-            f'<circle class="badge" cx="{x}" cy="{y}" r="15"/><text class="num" x="{x}" y="{y}">{n}</text></g>')
+            f'<circle class="badge" cx="{bx}" cy="{by}" r="{R}"/><text class="num" x="{bx}" y="{by}">{n}</text></g>')
 
 
 def marks(spec):
@@ -47,36 +49,50 @@ def marks(spec):
     return f'<svg class="marks" viewBox="0 0 1440 900" aria-hidden="true">{body}</svg>\n'
 
 
-def status(color, icon, title, line):
-    return (f'<div class="status" style="--c: var(--{color})"><b><svg viewBox="0 0 24 24" aria-hidden="true">'
-            f'{ICON[icon]}</svg>Updraft · {title}</b><span>{line}</span></div>\n')
+def steps(spec):
+    rows = "".join(f'<li class="done"><i>{n}</i>{STEP[n]}</li>' if done else
+                   f'<li style="--c: var(--{COLOR[n]})"><i>{n}</i>{STEP[n]} <small>· {COLOR[n]}</small></li>'
+                   for n, done in spec)
+    return f"<ol>{rows}</ol>"
 
 
-KEY = ('<div class="key"><span style="--c: var(--safe)"><i></i>Safe: runs without a question when live</span>'
-       '<span style="--c: var(--review)"><i></i>Review: waits for your yes</span>'
+def status(color, icon, title, body):
+    return (f'<div class="card status" style="--c: var(--{color})"><b><svg viewBox="0 0 24 24" aria-hidden="true">'
+            f'{ICON[icon]}</svg>{title}</b>{body}</div>\n')
+
+
+TASK = "<p>Task: open Notes and send today's checklist to the team</p>"
+KEY = ('<div class="card key"><span style="--c: var(--safe)"><i></i>Safe: low risk</span>'
+       '<span style="--c: var(--review)"><i></i>Review: always waits for your yes</span>'
        '<span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>\n')
-TYPED = ('<div class="typed">Team checklist: 1) standup at 10&nbsp; 2) review the draft&nbsp; '
-         '3) send the recap</div>\n')
+TYPED = ('<div class="newrow">Team checklist<span>Now</span></div>\n'
+         '<div class="typed">Team checklist: 1) standup at 10&nbsp; 2) review the draft&nbsp; 3) send the recap</div>\n')
 
 SCREENS = {
     "main": ("Plan marked, dry run",
              marks([(1, {}), (2, {}), (3, {})])
-             + status("accent", "eye", "Dry run", "3 steps planned. Nothing is clicked.<br>"
-                      'Next: add <code>--live</code> to run them, one yes at a time.')),
+             + status("accent", "eye", "Dry run: no clicks",
+                      TASK + steps([(1, False), (2, False), (3, False)])
+                      + "<p>Next: add <code>--live</code>. Each step then waits for your yes.</p>")),
     "empty": ("Waiting for a task",
-              status("accent", "keyboard", "Dry run", "Waiting for a task.<br>"
-                     "Say it, or type it in the terminal.")),
+              status("accent", "keyboard", "Dry run: waiting",
+                     "<p>No task yet. Say it, or type it in the terminal.</p>"
+                     "<p>Try: <code>make demo</code></p>")),
     "busy": ("Planning the next step",
              marks([(1, {})])
-             + status("accent", "loader", "Dry run", "Step 1 is marked.<br>Planning step 2…")),
+             + status("accent", "loader", "Dry run: planning",
+                      TASK + steps([(1, False)]) + "<p>Planning step 2…</p>")),
     "error": ("Stopped with an error",
-              status("blocked", "alert", "Stopped", "Missing ANTHROPIC_API_KEY. Nothing was clicked.<br>"
-                     "Set the key, or use a local model:<br><code>--model ollama:llama3.2-vision</code><br>"
-                     "Check setup: <code>updraft doctor</code>")),
+              status("blocked", "alert", "Stopped: nothing was clicked",
+                     "<p>Missing ANTHROPIC_API_KEY.</p>"
+                     "<p>Set the key, or use a local model:<br><code>--model ollama:llama3.2-vision</code></p>"
+                     "<p>Check setup: <code>updraft doctor</code></p>")),
     "confirm": ("Waiting for your yes",
                 TYPED + marks([(1, {"done": True}), (2, {"done": True}), (3, {})])
-                + status("review", "shield", "Live", "Step 3 (click Send button) waits for your yes.<br>"
-                         "Type y in the terminal. Esc twice stops.")),
+                + status("review", "shield", "Live: step 3 waits",
+                         TASK + steps([(1, True), (2, True), (3, False)])
+                         + "<p>Answer in the terminal:<br><kbd>y</kbd> run · <kbd>n</kbd> skip<br>"
+                           "<kbd>Esc</kbd> <kbd>Esc</kbd> stop</p>")),
 }
 
 if __name__ == "__main__":

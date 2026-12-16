@@ -10,23 +10,24 @@ drawn by `src/updraft/overlay/render.py` (`render_marks`), called from `src/updr
 `src/updraft/cli/`, `src/updraft/types.py`, `src/updraft/shots/stage.py` and their tests.
 
 ## Tasks (keep to these)
-1. Add `box: tuple[int, int, int, int] | None = None` (x, y, w, h) to `Action`. In `stage.py`, set
-   `NEW_BTN = (WIN_X + 55, WIN_Y + TITLE_H + 12, 44, 34)` (an icon button, as in the backdrop PNG) and
-   add `DEMO_BOXES` for "new_note", "note_body" and "send". Keep `DEMO_TARGETS`.
+1. Add `box: tuple[int, int, int, int] | None = None` (x, y, w, h) to `Action`. In `stage.py`, match
+   the backdrop PNGs (`tools/backdrop/desktop.html`): `WIN_X = 40`, `WIN_H = 520`, and the boxes in
+   `BOX` of `tools/design_screens.py` (New Note icon button 96,163,46,37; note body 321,217,621,395;
+   Send 845,163,103,37). Add `DEMO_BOXES` and derive `DEMO_TARGETS` from their centres.
 2. Make the demo plan 3 steps, because Notes is already open: click New Note button (box), type the
    note (box = the note body), click Send button (box), then done. Update the CLI and demo tests.
 3. Draw each mark as `design/png/main.png` does. With a box: a rounded box 8 px outside it, rx 12.
    Without a box: a circle of radius 38 around the point. Stroke 4 px in the status colour over a
-   9 px ink halo. A number badge (radius 15, status fill, ink number) sits on the top-left corner.
+   9 px halo (ink in dark, white in light). A number badge (radius 18, status fill, ink number)
+   sits 8 px outside the ring, at the middle of its left side.
    Steps that already ran in live mode use the muted grey. Remove the label tag pills. Number marks
    by plan step, so the per-step frame for step 3 shows "3"; pass the step index from `image.py`.
-4. Move the key to the bottom left as a card (`design/png/main.png`). Draw a status card at the
-   bottom right (40 px from the right, 32 px from the bottom, at most 460 px wide): an icon, the
-   title "Updraft · Dry run", "Updraft · Live" or "Updraft · Stopped", and the lines of
-   `tools/design_screens.py` for that state. Pass the mode and state from the caller.
+4. Move the key to the bottom left as a card, and draw the status card at the top right (40 px
+   from the right, top 110, 400 px wide), as `design/png/*.png` show: an icon, the title, the task,
+   the numbered step list and the hint lines of `tools/design_screens.py` for that state. Text is
+   22 px or more. Pass the mode, the task and the state from the caller.
 5. Use one name per status in the overlay and the demo output: "safe", "review", "blocked". Key
-   lines: "Safe: runs without a question when live", "Review: waits for your yes", "Blocked: never
-   runs". In `demo.py`, replace "Would pause for you at step N" with "Review at step N: waits for
+   lines: "Safe: low risk", "Review: always waits for your yes", "Blocked: never runs". In `demo.py`, replace "Would pause for you at step N" with "Review at step N: waits for
    your yes". After "Saved runs/demo.png", print "Open it: open runs/demo.png (macOS) or xdg-open
    runs/demo.png (Linux)".
 6. When a model key is missing, the CLI prints the error, then "Set the key, or use a local model:
