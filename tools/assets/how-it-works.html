@@ -2,45 +2,38 @@
 <html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <title>How Updraft works</title>
 <link rel="stylesheet" href="../../design/tokens.css">
-<link rel="stylesheet" href="playful.css">
+<link rel="stylesheet" href="quiet.css">
 <style>
-  body { position: relative; width: 1600px; height: 900px; box-sizing: border-box; padding: 64px; overflow: hidden; }
-  h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 72px; line-height: 1; }
-  .steps { position: absolute; left: 64px; right: 64px; top: 230px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
-  .card { position: relative; box-sizing: border-box; height: 214px; padding: 54px 20px 20px; background: var(--surface);
-          border: var(--stroke) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-  :root[data-theme="dark"] .card { box-shadow: 6px 6px 0 #000; }
-  .card:nth-child(odd) { transform: rotate(-1.5deg); } .card:nth-child(even) { transform: rotate(1.2deg) translateY(14px); }
-  .card .badge { left: 18px; top: -24px; width: 52px; height: 52px; font-size: 30px; }
-  .card h2 { margin: 0 0 10px; font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; color: var(--c, var(--fg)); }
-  .card p { margin: 0; font-size: 20px; line-height: 1.4; color: var(--fg-muted); }
-  .card code { font-family: var(--mono); font-size: 18px; color: var(--fg); }
-  svg.loop { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
-  svg.loop path { fill: none; stroke: var(--fg-muted); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 14; }
-  .looptext { position: absolute; left: 600px; top: 592px; font-family: var(--hand); font-weight: 700; font-size: 32px; color: var(--fg); }
-  .stop { position: absolute; left: 64px; right: 64px; bottom: 64px; display: flex; align-items: center; gap: 24px;
-          padding: 18px 26px; border-radius: var(--radius); background: var(--sun); color: var(--ink); border: var(--stroke) solid var(--ink); }
-  .stop b { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; white-space: nowrap; padding-top: 4px; }
-  .stop span { font-size: 21px; font-weight: 700; }
-  .buddy.peek { right: 96px; top: 64px; width: 74px; transform: rotate(14deg); }
-  .bubble.peek { right: 190px; top: 56px; font-size: 28px; }
-  .bubble.peek::after { left: auto; right: -16px; transform: rotate(-135deg); }
+  body { position: relative; width: 1600px; height: 900px; box-sizing: border-box; padding: 72px 80px; overflow: hidden; }
+  h1 { margin: 28px 0 0; font: 600 64px/1.1 var(--serif); letter-spacing: -0.015em; }
+  .lede { margin: 14px 0 0; font: 400 24px/1.4 var(--font); color: var(--fg-muted); }
+  ol { position: absolute; left: 80px; right: 80px; top: 360px; margin: 0; padding: 0; list-style: none;
+       display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; }
+  ol::before { content: ""; position: absolute; left: 22px; right: 22px; top: 22px; height: 1px; background: var(--line); }
+  li { position: relative; }
+  li i { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; box-sizing: border-box;
+         background: var(--surface); border: 1px solid var(--line); font: 600 20px/1 var(--font); font-style: normal; color: var(--fg); }
+  li.ask i { background: var(--review); border-color: var(--review); color: var(--ink); }
+  li h2 { margin: 22px 0 8px; font: 600 30px/1.15 var(--serif); }
+  li p { margin: 0; font: 400 21px/1.45 var(--font); color: var(--fg-muted); }
+  li code { font: 500 19px var(--mono); color: var(--fg); }
+  .loop { position: absolute; left: 80px; top: 590px; font: 400 21px/1.4 var(--font); color: var(--fg-muted); }
+  .stop { position: absolute; left: 80px; right: 80px; bottom: 72px; display: flex; align-items: center; gap: 20px; padding: 20px 26px;
+          background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .stop b { font: 600 26px/1.2 var(--serif); white-space: nowrap; }
+  .stop span { font: 400 21px/1.4 var(--font); color: var(--fg-muted); }
 </style></head><body>
-<h1>How Updraft works</h1>
-<img class="buddy peek" src="buddy.svg" alt="">
-<div class="bubble peek">First, I show you the plan.</div>
-<svg class="loop" viewBox="0 0 1600 900" aria-hidden="true">
-  <path d="M1440 486 C1440 596, 1300 566, 900 566 S 340 596, 330 496"/>
-  <path d="M312 512 L330 484 L350 510" style="stroke-dasharray: none"/>
-</svg>
-<div class="looptext">...then I look again, until the task is done</div>
-<div class="steps">
-  <div class="card"><span class="badge" style="--c: var(--accent)">1</span><h2>Listen</h2><p>You speak or type the task.</p></div>
-  <div class="card"><span class="badge" style="--c: var(--accent)">2</span><h2>Look</h2><p>It takes a picture of the screen.</p></div>
-  <div class="card"><span class="badge" style="--c: var(--accent)">3</span><h2>Plan</h2><p>Your model picks the next action.</p></div>
-  <div class="card"><span class="badge" style="--c: var(--accent)">4</span><h2>Point</h2><p>A numbered ring shows the spot.</p></div>
-  <div class="card" style="--c: var(--review-text)"><span class="badge" style="--c: var(--review)">5</span><h2>Ask</h2><p>In live mode, each step waits for your yes.</p></div>
-  <div class="card"><span class="badge" style="--c: var(--accent)">6</span><h2>Act</h2><p>Only with <code>--live</code>.</p></div>
-</div>
-<div class="stop"><b>You can stop it</b><span>Press Esc twice or move the mouse to take over. Say "stop" or "actually..." to change course.</span></div>
+<div class="brand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>Updraft</div>
+<h1>How it works</h1>
+<p class="lede">One step at a time. You see each step on your screen before anything moves.</p>
+<ol>
+  <li><i>1</i><h2>Listen</h2><p>You speak or type the task.</p></li>
+  <li><i>2</i><h2>Look</h2><p>It takes one screenshot of the screen.</p></li>
+  <li><i>3</i><h2>Plan</h2><p>Your model picks the next action.</p></li>
+  <li><i>4</i><h2>Point</h2><p>A numbered ring marks the spot.</p></li>
+  <li class="ask"><i>5</i><h2>Ask</h2><p>In live mode, the step waits for your yes.</p></li>
+  <li><i>6</i><h2>Act</h2><p>Only with <code>--live</code>.</p></li>
+</ol>
+<p class="loop">Then it looks again, until the task is done. A dry run marks each step and clicks nothing.</p>
+<div class="stop"><b>You can stop it</b><span><kbd>Esc</kbd> <kbd>Esc</kbd> or a mouse move takes back control. Say "stop" to change course.</span></div>
 </body></html>

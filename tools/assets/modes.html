@@ -1,36 +1,29 @@
 <!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8">
-<title>Three ways to run</title>
+<title>Updraft modes</title>
 <link rel="stylesheet" href="../../design/tokens.css">
-<link rel="stylesheet" href="playful.css">
+<link rel="stylesheet" href="quiet.css">
 <style>
-  body { width: 1600px; height: 720px; box-sizing: border-box; padding: 64px; overflow: hidden; display: flex; flex-direction: column; gap: 44px; position: relative; }
-  h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 64px; line-height: 1; }
-  .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; padding-right: 6px; }
-  .col { min-width: 0; box-sizing: border-box; padding: 28px 30px; border-radius: var(--radius); background: var(--surface);
-         border: var(--stroke) solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; position: relative; }
-  :root[data-theme="dark"] .col { box-shadow: 6px 6px 0 #000; }
-  .tab { align-self: flex-start; padding: 6px 16px; border-radius: 999px; background: var(--c); color: var(--ink); border: 3px solid var(--ink);
-         font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.1; }
-  .col ul { margin: 6px 0 0; padding: 0 0 0 26px; display: flex; flex-direction: column; gap: 12px; font-size: 24px; line-height: 1.35; color: var(--fg-muted); }
-  .col li::marker { color: var(--c); font-size: 30px; }
-  .say { font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--fg); }
-  code { margin-top: auto; display: block; padding: 12px 16px; border-radius: 12px; background: var(--surface-2); color: var(--fg);
-         border: 3px solid var(--line); font-family: var(--mono); font-size: 19px; }
+  body { width: 1600px; height: 560px; box-sizing: border-box; padding: 64px 80px; overflow: hidden; display: flex; flex-direction: column; gap: 40px; }
+  h1 { margin: 0; font: 600 56px/1.1 var(--serif); letter-spacing: -0.015em; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; flex: 1; }
+  .col { display: flex; flex-direction: column; gap: 14px; padding: 26px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .col.default { border-color: var(--fg-muted); }
+  .col h2 { margin: 0; font: 600 30px/1.2 var(--serif); }
+  .col small { font: 500 18px/1 var(--font); color: var(--fg-muted); }
+  ul { margin: 0; padding: 0 0 0 22px; font: 400 21px/1.45 var(--font); color: var(--fg-muted); flex: 1; }
+  li + li { margin-top: 6px; }
+  code { align-self: flex-start; padding: 8px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); font: 500 20px var(--mono); color: var(--fg); }
 </style></head><body>
 <h1>Three ways to run</h1>
-<img class="buddy" src="buddy.svg" alt="" style="right: 84px; top: 52px; width: 64px; transform: rotate(12deg)">
 <div class="cols">
-  <div class="col" style="--c: var(--accent)"><span class="tab">Dry run (default)</span>
-    <div class="say">"Dry run: I point, you watch."</div>
+  <div class="col default"><small>Default</small><h2>Dry run</h2>
     <ul><li>Plans and marks every step.</li><li>Saves the marked frames.</li><li>Never clicks or types.</li></ul>
     <code>updraft run "..."</code></div>
-  <div class="col" style="--c: var(--accent)"><span class="tab">Live, ask each time</span>
-    <div class="say">"This one? Say yes."</div>
+  <div class="col"><small>Live</small><h2>Ask each time</h2>
     <ul><li>Shows the ring first.</li><li>Asks before every action.</li><li>Esc twice stops it.</li></ul>
     <code>updraft run --live "..."</code></div>
-  <div class="col" style="--c: var(--accent)"><span class="tab">Live, ask when risky</span>
-    <div class="say">"Safe steps run. Risky ones wait."</div>
+  <div class="col"><small>Live</small><h2>Ask when risky</h2>
     <ul><li>Runs only known low-risk steps on its own.</li><li>Stops for typing, a send, delete, buy or post, and each unknown click.</li></ul>
     <code>--live --confirm risky</code></div>
 </div>

@@ -13,11 +13,11 @@ from pathlib import Path
 
 PAGES_DIR = Path(__file__).resolve().parent / "assets"
 SCALE = 2
-GIF_STEPS = 16
+GIF_STEPS = 5
 # Repeat count of each step. Review and stop frames hold longer: 40 frames at 10 fps run 4 s.
-GIF_HOLD = [2] * 6 + [2] * 4 + [3] * 4 + [4] * 2
+GIF_HOLD = [8, 8, 8, 10, 14]   # empty, steps 1 to 3 of the dry run, then the live confirm card
 GIF_FRAMES = sum(GIF_HOLD)
-GIF_SIZE = (960, 600)
+GIF_SIZE = (960, 656)
 
 # (page file, output name, theme or None, viewport width, viewport height, transparent)
 IMAGES = [
@@ -26,8 +26,8 @@ IMAGES = [
     ("hero.html", "updraft-readme-hero-light.png", "light", 1600, 840, False),
     ("hero.html", "updraft-readme-hero-dark.png", "dark", 1600, 840, False),
     ("how-it-works.html", "updraft-feature-how-it-works.png", None, 1600, 900, False),
-    ("modes.html", "updraft-feature-modes.png", None, 1600, 720, False),
-    ("compare.html", "updraft-feature-compare.png", None, 1600, 900, False),
+    ("modes.html", "updraft-feature-modes.png", None, 1600, 560, False),
+    ("compare.html", "updraft-feature-compare.png", None, 1600, 780, False),
 ]
 
 

@@ -1,0 +1,17 @@
+/* Shared parts of the launch pages in the "Quiet desk" look: the brand, the frame of a real app shot,
+   keycaps and the command box. All values come from design/tokens.css. */
+.brand { display: flex; align-items: center; gap: 12px; font: 600 34px/1 var(--serif); color: var(--fg); }
+.brand svg { width: 34px; height: 34px; color: var(--accent); }
+.frame { position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.frame img { display: block; }
+.cmd { display: inline-flex; flex-direction: column; gap: 6px; padding: 16px 22px; border-radius: var(--radius);
+       background: var(--surface); border: 1px solid var(--line); }
+.cmd small { font: 500 18px/1.2 var(--font); color: var(--fg-muted); }
+.cmd code { font: 500 34px/1.2 var(--mono); color: var(--fg); }
+kbd { display: inline-block; min-width: 30px; box-sizing: border-box; padding: 0 9px; border: 1px solid var(--line);
+      border-bottom-width: 2px; border-radius: 7px; background: var(--surface-2); color: var(--fg);
+      font: 600 20px/32px var(--font); text-align: center; }
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--surface);
+       border: 1px solid var(--line); color: var(--fg-muted); font: 500 18px/1.2 var(--font); }
+.swatch { display: inline-flex; align-items: center; gap: 10px; font: 500 20px/1.2 var(--font); color: var(--fg); }
+.swatch i { width: 18px; height: 18px; border-radius: 6px; box-sizing: border-box; border: 3px solid var(--c); }

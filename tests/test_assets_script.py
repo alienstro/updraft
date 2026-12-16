@@ -45,16 +45,16 @@ def test_every_readme_image_is_produced_by_the_script():
 
 def test_scale_and_gif_frames():
     m = load_script()
-    assert m.SCALE == 2 and m.GIF_STEPS == 16 and len(m.GIF_HOLD) == 16
-    assert m.GIF_FRAMES == sum(m.GIF_HOLD) == 40  # 4 s at the 10 fps of the Makefile
+    assert m.SCALE == 2 and m.GIF_STEPS == 5 and len(m.GIF_HOLD) == 5
+    assert m.GIF_FRAMES == sum(m.GIF_HOLD) == 48  # 4.8 s at the 10 fps of the Makefile
 
 
 def test_hero_headline_and_six_steps():
     hero = (PAGES / "hero.html").read_text()
-    assert "It points.<br>" in hero and "You say yes." in hero
+    assert "See every click before it happens." in hero
     how = (PAGES / "how-it-works.html").read_text()
     for n, name in enumerate(["Listen", "Look", "Plan", "Point", "Ask", "Act"], 1):
-        assert re.search(rf'class="badge"[^>]*>{n}</span><h2>{name}</h2>', how), name
+        assert re.search(rf'<i>{n}</i><h2>{name}</h2>', how), name
 
 
 def test_no_literal_white_in_pages():

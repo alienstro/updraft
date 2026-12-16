@@ -2,11 +2,12 @@
 <html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <title>Updraft logo</title>
 <link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="quiet.css">
 <style>
+  html, body { background: transparent; }
   body { width: 720px; height: 200px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .logo { display: flex; align-items: center; gap: 22px; }
-  .logo img { width: 84px; height: 107px; filter: drop-shadow(4px 4px 0 rgba(0,0,0,.3)); transform: rotate(-6deg); }
-  .word { font-family: var(--display); font-weight: 800; font-size: 104px; line-height: 1; padding-top: 14px; letter-spacing: -.01em; }
+  .brand { font-size: 84px; gap: 22px; }
+  .brand svg { width: 76px; height: 76px; stroke-width: 2.2; }
 </style></head><body>
-<div class="logo"><img src="buddy.svg" alt=""><span class="word">Updraft</span></div>
+<div class="brand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg><span>Updraft</span></div>
 </body></html>

@@ -71,7 +71,7 @@ flowchart LR
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/updraft-readme-hero-dark.png">
-  <img src="assets/updraft-readme-hero-light.png" alt="It points. You say yes. The Updraft cursor buddy rings the New Note button, the note field and the Send button on a sample desktop.">
+  <img src="assets/updraft-readme-hero-light.png" alt="See every click before it happens. A real Updraft frame on a sample desktop: numbered rings mark each planned step, and the card shows that step 3, click Send, waits for your yes.">
 </picture>
 
 - **Shows before it acts.** Every step gets a numbered ring on the screen, in green (safe), orange (review) or red (blocked). A card lists the task and the steps.
@@ -87,8 +87,7 @@ flowchart LR
 Real frames from `make demo` on the sample desktop (fake data). Nothing was clicked. The first
 image is the dry-run plan. The second image is the confirm frame that `make demo` saves to
 `runs/states/confirm.png`: it shows the card of a live run at step 3, with the same renderer.
-The cursor character in the launch images is the project mascot; the app draws only the rings,
-the status card and the key.
+The launch images and the hook GIF use the same real frames.
 
 <img src="assets/updraft-app-plan-dark.png" alt="The overlay marks three planned steps on a sample desktop: one green safe click and two orange steps that wait for a yes. A card lists the task and the steps." width="720">
 
@@ -249,11 +248,13 @@ Read [SECURITY.md](SECURITY.md) for what leaves your machine and how to limit it
 - A key press without Return or Enter counts as safe, so a shortcut such as Cmd+Q also counts as safe.
 - One known low-risk word makes a click safe, so a label such as "Close without saving" counts as safe.
 - A dry run stops when the model proposes the same step twice, also for a real "scroll again" plan.
-- The real card shows commands and the y / n / Esc answers as plain text, without keycaps, and it has no "Sample desktop" label.
-- Steps that already ran get no muted ring on the live card frame.
+- A dry run that ends by a repeated step or the step limit keeps "Planning step N" on its last frame.
+- In the step-02 frame, the title says "Planning step 2" although step 2 is already listed.
+- The busy card of a live run does not show the model name.
+- The `updraft shot` screens (popover, onboarding) still use the old panel style.
+- The light-theme overlay frames are not yet checked by a reviewer.
 - When no screen corner is free, the rings are painted over the card, and they can cover its text.
-- The launch images and the hook GIF show the project mascot and speech bubbles; the app draws only the rings, the card and the key.
-- The launch images are dark only, and some small text is under 12 px at README width.
+- The feature cards and the app screenshots are dark only; the logo and the hero have a light version.
 - The live overlay is drawn on the main display only.
 - The `mac` extra (pyobjc, sounddevice) is not pinned yet.
 
