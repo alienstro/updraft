@@ -7,7 +7,7 @@
   body { width: 1600px; height: 840px; box-sizing: border-box; padding: 64px; display: grid; grid-template-columns: 1fr 860px; gap: 56px; align-items: center; overflow: hidden; position: relative; }
   .left { align-self: stretch; display: flex; flex-direction: column; }
   h1 { margin: 48px 0 0; font-family: var(--display); font-weight: 800; font-size: 100px; line-height: .95; letter-spacing: -.01em; }
-  h1 .yes { color: var(--safe-text); }
+  h1 .yes { color: var(--accent); }
   .sub { margin: 24px 0 0; font-size: 24px; line-height: 1.4; color: var(--fg-muted); max-width: 560px; }
   .sub b { color: var(--fg); font-weight: 800; }
   .legend { position: absolute; left: 0; bottom: -62px; display: flex; gap: 10px; white-space: nowrap; }
@@ -15,7 +15,8 @@
   .try { margin-top: 56px; }
   .shotwrap { position: relative; }
   .screen { position: relative; width: 860px; height: 561px; border-radius: var(--radius); overflow: hidden; border: var(--stroke) solid var(--line); box-shadow: var(--shadow); box-sizing: border-box; }
-  .screen img#backdrop { position: absolute; left: -246.8px; top: -106.7px; width: 1344.7px; height: 840.4px; }
+  .screen img#backdrop { position: absolute; left: -41.4px; top: -106.7px; width: 1344.7px; height: 840.4px; }
+  .halo { fill: none; stroke: var(--ink); stroke-width: 12; }
   .note { position: absolute; right: 0; bottom: -50px; font-size: 16px; color: var(--fg-muted); }
 </style></head><body>
 <div class="left">
@@ -28,22 +29,20 @@
   <div class="screen">
     <img id="backdrop" src="../../src/updraft/shots/backdrop-dark.png" alt="">
     <svg class="marks" viewBox="0 0 852 553" width="852" height="553" aria-hidden="true">
-      <rect class="ring" x="6" y="36" width="129" height="46" rx="14" style="--c: var(--safe)"/>
-      <rect class="ring" x="248" y="84" width="586" height="448" rx="18" style="--c: var(--review)"/>
-      <rect class="ring" x="738" y="36" width="106" height="46" rx="14" style="--c: var(--review)"/>
+      <rect class="halo" x="129.5" y="38.0" width="57.9" height="49.5" rx="11"/><rect class="ring" x="129.5" y="38.0" width="57.9" height="49.5" rx="11" style="--c: var(--safe)"/>
+      <rect class="halo" x="250.9" y="88.5" width="594.8" height="383.8" rx="11"/><rect class="ring" x="250.9" y="88.5" width="594.8" height="383.8" rx="11" style="--c: var(--review)"/>
+      <rect class="halo" x="740.2" y="38.0" width="111.1" height="49.5" rx="11"/><rect class="ring" x="740.2" y="38.0" width="111.1" height="49.5" rx="11" style="--c: var(--review)"/>
     </svg>
-    <span class="badge" style="--c: var(--safe); left: 116px; top: 18px">1</span>
-    <span class="badge" style="--c: var(--review); left: 230px; top: 66px">2</span>
-    <span class="badge" style="--c: var(--review); left: 718px; top: 18px">3</span>
-    <span class="pill" style="--c: var(--safe); left: 18px; top: 100px">Click New Note</span>
-    <span class="pill" style="--c: var(--review); right: 18px; top: 100px">Click Send · asks you</span>
+    <span class="badge" style="--c: var(--safe); left: 110px; top: 18px">1</span>
+    <span class="badge" style="--c: var(--review); left: 231px; top: 68px">2</span>
+    <span class="badge" style="--c: var(--review); left: 720px; top: 18px">3</span>
   </div>
-  <img class="buddy" src="buddy.svg" alt="" style="left: 452px; top: 262px; width: 104px; transform: rotate(-10deg)">
-  <div class="bubble" style="left: 548px; top: 176px">Type the note here?<br><span>I'll wait for your yes.</span></div>
+  <img class="buddy" src="buddy.svg" alt="" style="left: 574px; top: 344px; width: 104px; transform: rotate(-10deg)">
+  <div class="bubble" style="left: 300px; top: 236px">Type the note here?<br><span>I'll wait for your yes.</span></div>
   <div class="legend">
-    <span class="chip" style="--c: var(--safe)">Green: runs when live</span>
-    <span class="chip" style="--c: var(--review)">Orange: asks first</span>
-    <span class="chip" style="--c: var(--blocked)">Red: never</span>
+    <span class="chip" style="--c: var(--safe)">Green: safe</span>
+    <span class="chip" style="--c: var(--review)">Orange: review</span>
+    <span class="chip" style="--c: var(--blocked)">Red: blocked</span>
   </div>
   <div class="note">Sample desktop, fake data</div>
 </div>
