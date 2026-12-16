@@ -8,14 +8,14 @@ svg.marks { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; }
 .halo { fill: none; stroke: var(--halo); stroke-width: 8; }
 .ring { fill: none; stroke: var(--c); stroke-width: 3; }
 .badge { fill: var(--c); stroke: var(--halo); stroke-width: 3; }
-.num { fill: var(--ink); font: 700 18px var(--font); text-anchor: middle; dominant-baseline: central; }
+.num { fill: var(--ink); font: 700 20px var(--font); text-anchor: middle; dominant-baseline: central; }
 
 .card { position: absolute; box-sizing: border-box; background: var(--surface); color: var(--fg);
         border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .sample { left: 40px; top: 44px; padding: 6px 14px; border-radius: 999px; color: var(--fg-muted);
           font: 500 var(--t-xs)/1.2 var(--font); }
 
-.status { right: 40px; top: 104px; width: 408px; padding: 20px 24px 18px; display: flex; flex-direction: column; gap: 14px;
+.status { right: 40px; top: 110px; width: 408px; padding: 20px 24px 18px; display: flex; flex-direction: column; gap: 14px;
           font: 400 var(--t-s)/1.4 var(--font); }
 .status header { display: flex; align-items: center; justify-content: space-between; }
 .mark { display: flex; align-items: center; gap: 8px; font: 600 var(--t-xs)/1 var(--font); color: var(--fg); }
@@ -28,11 +28,12 @@ svg.marks { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; }
 .status p.reason { color: var(--fg); }
 .status ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .status li { display: flex; align-items: center; gap: 12px; color: var(--fg); font-weight: 500; }
-.status li i { flex: none; box-sizing: border-box; width: 30px; height: 30px; border-radius: 50%; font: 600 17px/28px var(--font);
+.status li i { flex: none; box-sizing: border-box; width: 30px; height: 30px; border-radius: 50%; font: 600 20px/28px var(--font);
                text-align: center; font-style: normal; border: 1px solid var(--line); color: var(--fg-muted); }
 .status li.now i { background: var(--c); border-color: var(--c); color: var(--ink); }
 .status li.done { color: var(--fg-muted); }
-.status li.done i { background: var(--surface-2); border-color: var(--surface-2); }
+.status li.done i { background: var(--surface-2); border-color: var(--surface-2); display: flex; align-items: center; justify-content: center; }
+.status li.done i svg { width: 18px; height: 18px; fill: none; stroke: var(--fg-muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .status li small { font: 500 var(--t-xs) var(--font); color: var(--c-text); }
 .status code { font: 500 var(--t-xs) var(--mono); color: var(--fg); white-space: nowrap; }
 .status footer { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px;

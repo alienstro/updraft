@@ -17,6 +17,7 @@ HEAD = """<!doctype html>
 """
 # Lucide icons: eye, loader, circle-alert, shield, keyboard, wind (the product mark).
 ICON = {
+    "check": '<path d="M20 6 9 17l-5-5"/>',
     "wind": '<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
     "eye": '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
     "loader": '<path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/>'
@@ -29,10 +30,10 @@ ICON = {
                 '<rect width="20" height="16" x="2" y="4" rx="2"/>',
 }
 # Target boxes (x, y, w, h), measured on tools/backdrop/desktop.html. A ring is the box plus 8 px on every side.
-BOX = {1: (191, 163, 46, 37), 2: (321, 217, 621, 395), 3: (845, 163, 103, 37)}
+BOX = {1: (191, 163, 46, 37), 2: (321, 233, 621, 379), 3: (845, 163, 103, 37)}
 COLOR = {1: "safe", 2: "review", 3: "review"}
 STEP = {1: "Click New Note", 2: "Type the checklist", 3: "Click Send"}
-PAD, R = 8, 15
+PAD, R = 8, 17
 
 
 def mark(n):
@@ -55,7 +56,8 @@ def steps(spec):
     for n, state in spec:
         c = COLOR[n]
         tag = f" <small>{c}</small>" if state != "done" else ""
-        rows.append(f'<li class="{state}" style="--c: var(--{c}); --c-text: var(--{c}-text)"><i>{n}</i>{STEP[n]}{tag}</li>')
+        num = svg("check") if state == "done" else n   # a step that ran shows a check, not its number
+        rows.append(f'<li class="{state}" style="--c: var(--{c}); --c-text: var(--{c}-text)"><i>{num}</i>{STEP[n]}{tag}</li>')
     return f"<ol>{''.join(rows)}</ol>"
 
 
@@ -75,7 +77,7 @@ def status(color, icon, mode, title, body, footer):
 
 TASK = "<p>Task: open Notes and send today's checklist to the team</p>"
 KEY = ('<div class="card key"><span style="--c: var(--safe)"><i></i>Safe: low risk</span>'
-       '<span style="--c: var(--review)"><i></i>Review: waits for your yes</span>'
+       '<span style="--c: var(--review)"><i></i>Review: always waits for your yes</span>'
        '<span style="--c: var(--blocked)"><i></i>Blocked: never runs</span></div>\n')
 STOP = ('<div class="keys"><span><kbd>Esc</kbd><kbd>Esc</kbd> Take back control</span></div>'
         '<p>A mouse move also takes back control.</p>')
@@ -91,15 +93,15 @@ SCREENS = {
                       + "<p>Nothing was clicked. Add <code>--live</code> to run it; each step then waits for your yes.</p>",
                       STOP)),
     "empty": ("Waiting for a task",
-              status(None, "keyboard", "Dry run", "Waiting for a task",
+              status(None, "eye", "Dry run", "Waiting for a task",
                      "<p>Say the task, or type it in the terminal.</p>"
                      '<ol class="modes"><li><code>updraft run</code> plans and clicks nothing</li>'
                      '<li><code>--live</code> asks before each step</li>'
-                     '<li><code>--confirm risky</code> asks for review steps</li></ol>',
+                     '<li><code>--live --confirm risky</code> pauses only on review steps</li></ol>',
                      STOP)),
     "busy": ("Planning the next step",
              marks([1])
-             + status(None, "loader", "Dry run", "Planning step 2",
+             + status(None, "eye", "Dry run", "Planning step 2",
                       TASK + steps([(1, "next")])
                       + "<p>Asking the model<br><code>anthropic:claude-sonnet-5-5</code></p>",
                       STOP)),
