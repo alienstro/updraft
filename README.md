@@ -35,10 +35,13 @@ make demo      # a scripted fake model plans a task; writes runs/demo.png. No ke
 make doctor    # checks permissions, keys and the model, and says how to fix each
 ```
 
-Then try a real task. It is a dry run: it plans and marks, and clicks nothing:
+Then try a real task. It is a dry run: it plans and marks, and clicks nothing. It needs a model:
+set `ANTHROPIC_API_KEY` for the default model, or use a local model with Ollama and no key.
+Each step sends one screenshot of your screen to the model that you choose.
 
 ```bash
-make app
+make app       # sets up .venv and installs the updraft command
+export ANTHROPIC_API_KEY=sk-...                        # or: --model ollama:llava
 .venv/bin/updraft run "open Notes"
 ```
 
@@ -81,7 +84,11 @@ flowchart LR
 
 ### Screenshots
 
-Real output of `make demo` on the sample desktop (fake data). Nothing was clicked.
+Real frames from `make demo` on the sample desktop (fake data). Nothing was clicked. The first
+image is the dry-run plan. The second image is the confirm frame that `make demo` saves to
+`runs/states/confirm.png`: it shows the card of a live run at step 3, with the same renderer.
+The cursor character in the launch images is the project mascot; the app draws only the rings,
+the status card and the key.
 
 <img src="assets/updraft-app-plan-dark.png" alt="The overlay marks three planned steps on a sample desktop: one green safe click and two orange steps that wait for a yes. A card lists the task and the steps." width="720">
 
