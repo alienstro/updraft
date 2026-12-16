@@ -17,9 +17,12 @@
   .ask .icon { width: 22px; height: 22px; color: var(--accent); }
   .buddy { width: 58px; transition: none; }
   .bubble { font-size: 26px; }
+  .tag { position: absolute; right: 20px; bottom: 22px; padding: 5px 12px; border-radius: 999px; background: var(--surface);
+         border: 2px solid var(--line); color: var(--fg); font-size: 14px; font-weight: 700; }
   .bubble.r::after { left: -16px; } .bubble.l::after { left: auto; right: -16px; transform: rotate(-135deg); }
 </style></head><body>
-<div class="screen"><img src="../../src/updraft/shots/backdrop-dark.png" alt=""></div>
+<div class="screen"><img id="desk" src="../../src/updraft/shots/backdrop-dark.png" alt=""></div>
+<div class="tag">Simulated run · sample desktop, fake data</div>
 <div class="ring" style="--c: var(--safe); left:122px; top:103px; width:41px; height:35px"><span class="badge" style="--c: var(--safe)">1</span></div>
 <div class="ring" style="--c: var(--review); left:209px; top:139px; width:425px; height:274px"><span class="badge" style="--c: var(--review)">2</span></div>
 <div class="ring" style="--c: var(--review); left:558px; top:103px; width:79px; height:35px"><span class="badge" style="--c: var(--review)">3</span></div>
@@ -40,6 +43,8 @@
   function show(f) {
     const shown = f < 6 ? 0 : f < 7 ? 1 : f < 8 ? 2 : 3;
     document.querySelectorAll(".ring").forEach((r, i) => { r.style.display = i < shown ? "block" : "none"; });
+    // From frame 8 the sample desktop shows the result of steps 1 and 2: the new note and the typed list.
+    document.getElementById("desk").src = "../../src/updraft/shots/backdrop" + (f >= 8 ? "-typed" : "") + "-dark.png";
     const s = f < 6 ? SCENES[0] : f < 14 ? SCENES[shown] : SCENES[4];
     document.getElementById("say").textContent = SAY.slice(0, Math.min(SAY.length, (f + 1) * 9));
     const b = document.getElementById("buddy");
