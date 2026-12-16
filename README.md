@@ -15,16 +15,15 @@
 <p align="center"><b>An open-source computer-use agent for your Mac. You see every click first.</b></p>
 
 <p align="center">
-  <img src="assets/updraft-hook-talk-small.gif" width="420"
-       alt="A user says 'open Notes and send today's checklist to the team'; Updraft draws a numbered ring on each place it would click, pauses in amber before Send, and stops when the user presses Esc twice.">
+  <img src="assets/updraft-hook-talk-small.gif" width="720"
+       alt="A user says 'open Notes and send today's checklist to the team'; Updraft draws a numbered ring on each place it would click, pauses in orange (review) before Send, and stops when the user presses Esc twice.">
 </p>
 
 Updraft is a macOS agent that works with any model. You speak or type a task. It looks at the
 screen, asks your model for the next step, draws a ring where it will click, and acts only
 after you confirm. It runs on Anthropic, OpenAI-compatible APIs, or a local model through
-Ollama. **Dry run is the default**: nothing is clicked until you add `--live`. It is an
-open-source alternative to OpenAI Skydive, built so that you keep control of the model, the
-keys and the mouse.
+Ollama. **Dry run is the default**: nothing is clicked until you add `--live`. It is open
+source, built so that you keep control of the model, the keys and the mouse.
 
 ## Try it in 60 seconds
 
@@ -32,15 +31,15 @@ Requires macOS 14+ and Python 3.11+ for live runs; the demo and the tests run on
 
 ```bash
 git clone https://github.com/alienstro/updraft.git && cd updraft
-make app
-.venv/bin/updraft run "open Notes"          # a dry run: plans and marks, clicks nothing
+make demo      # a scripted fake model plans a task; writes runs/demo.png. No key, no network
+make doctor    # checks permissions, keys and the model, and says how to fix each
 ```
 
-Terminal only, no key and no network:
+Then try a real task. It is a dry run: it plans and marks, and clicks nothing:
 
 ```bash
-make demo      # a scripted fake model plans a task; writes runs/demo.png
-make doctor    # checks permissions, keys and the model, and says how to fix each
+make app
+.venv/bin/updraft run "open Notes"
 ```
 
 ## How it works
@@ -72,13 +71,23 @@ flowchart LR
   <img src="assets/updraft-readme-hero-light.png" alt="It points. You say yes. The Updraft cursor buddy rings the New Note button, the note field and the Send button on a sample desktop.">
 </picture>
 
-- **Shows before it acts.** Every step gets a numbered ring on the screen with a short label, in blue (safe), amber (needs review) or red (blocked).
+- **Shows before it acts.** Every step gets a numbered ring on the screen with a short label, in green (safe), orange (review) or red (blocked).
 - **Dry run by default.** Without `--live`, Updraft plans and marks each step and saves the marked frames to `runs/steps/`; it never touches the mouse or keyboard.
-- **Confirms every step.** In live mode it asks before each action; with `--confirm risky` it runs safe steps and still pauses for send, delete, buy, post and similar steps.
+- **Confirms every step.** In live mode it asks before each action; with `--confirm risky` it runs safe steps and still pauses for each step that it sees as a send, delete, buy or post.
 - **You win, always.** Press Esc twice, or just move the mouse, and the run stops before its next action.
 - **Talk and change your mind.** It starts while you still talk. Say or type "stop", or "actually, open Mail instead", and it follows the new task.
 - **Any model.** One `vendor:model` string picks the backend: hosted, OpenAI-compatible or local.
 - **No SDKs, no telemetry.** Model calls are plain HTTPS from the standard library; keys are read at call time and never written to disk.
+
+### Screenshots
+
+Real output of `make demo` on the sample desktop (fake data). Nothing was clicked.
+
+<img src="assets/updraft-app-plan-dark.png" alt="The overlay marks four planned steps: two green safe clicks and two orange steps that wait for a yes." width="720">
+
+<img src="assets/updraft-app-confirm-dark.png" alt="Step 4, click Send, waits for your yes." width="720">
+
+The 26-second launch video: [assets/updraft-launch.mp4](assets/updraft-launch.mp4).
 
 ## Command line
 
@@ -196,7 +205,7 @@ The model answers with exactly one JSON object per step:
 - **Dry run is the default.** Live mode needs `--live` on every run.
 - **Kill switch.** Esc twice stops the run before its next action.
 - **Your input wins.** A mouse move that Updraft did not make ends the run at once.
-- **Confirmations.** Every live step asks first, unless you choose `--confirm risky`; send, delete, buy, post and similar steps always pause.
+- **Confirmations.** Every live step asks first, unless you choose `--confirm risky`; a step that it sees as a send, delete, buy or post always pauses.
 - **Blocked steps.** Clicks outside the screen, odd app names and unknown keys never run.
 - **No telemetry.** Updraft sends nothing anywhere except to the model you chose.
 - **Local only.** No server, no open port.

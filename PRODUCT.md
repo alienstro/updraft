@@ -48,3 +48,14 @@ Dry run is the default: Updraft plans and marks every step on the real screen an
 2. The human always wins: stop and take-back are one gesture away.
 3. Bring your own model and keys; nothing phones home.
 4. Honest preview: label sample data, never imply a capability that is not built.
+
+## Assumptions
+
+Decisions made during the ship-fast run that the owner did not make (2026-12-16):
+
+- The app's own UI is the overlay marks on the screen and the terminal prompt. The five app screens (main, empty, busy, error, confirm) mock those two parts.
+- The overlay uses the ring colours of DESIGN.md, so the real screenshots match the launch images.
+- The sample desktop that the demo acts on is a stage, not Updraft's design. Its source lives in `tools/backdrop/`.
+- The README shows two real `make demo` frames as app screenshots, and links the launch video.
+- `DESIGN.md` is kept as impeccable's compact map; the full text is in `.impeccable/design-full.md`.
+- impeccable's build path is code-first, because no image generation runs in this setup.
