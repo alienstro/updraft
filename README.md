@@ -1,12 +1,9 @@
 <h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/updraft-logo-dark.png">
-    <img src="assets/updraft-logo-light.png" alt="Updraft" width="360">
-  </picture>
+  <img src="assets/updraft-logo-card.png" alt="Updraft" width="360">
 </h1>
 
 <p align="center">
-  <a href="../../actions/workflows/ci.yml"><img src="../../actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/alienstro/updraft/actions/workflows/ci.yml"><img src="https://github.com/alienstro/updraft/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
   <img src="https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey" alt="macOS 14+">
   <img src="https://img.shields.io/badge/status-preview-orange" alt="Preview">
@@ -81,10 +78,7 @@ flowchart LR
 
 ## Features
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/updraft-readme-hero-dark.png">
-  <img src="assets/updraft-readme-hero-light.png" alt="See every click before it happens. A real Updraft frame on a sample desktop: numbered rings mark each planned step, and the card shows that step 3, click Send, waits for your yes.">
-</picture>
+<img src="assets/updraft-readme-hero-dark.png" alt="See every click before it happens. A real Updraft frame on a sample desktop: numbered rings mark each planned step, and the card shows that step 3, click Send, waits for your yes." width="800">
 
 - **Shows before it acts.** Every step gets a numbered ring on the screen, in green (safe), orange (review) or red (blocked). A card lists the task and the steps.
 - **Dry run by default.** Without `--live`, Updraft plans and marks each step and saves the marked frames to `runs/steps/`; it never touches the mouse or keyboard.

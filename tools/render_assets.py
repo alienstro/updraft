@@ -36,6 +36,9 @@ GIF_SIZE = (960, 656)
 IMAGES = [
     ("logo.html", "updraft-logo-light.png", "light", 720, 200, True),
     ("logo.html", "updraft-logo-dark.png", "dark", 720, 200, True),
+    # Opaque logo for the README: it reads on light and dark pages, and needs no <picture> tag,
+    # which the GitHub mobile app does not render.
+    ("logo.html", "updraft-logo-card.png", "dark", 720, 200, False),
     ("hero.html", "updraft-readme-hero-light.png", "light", 1600, 840, False),
     ("hero.html", "updraft-readme-hero-dark.png", "dark", 1600, 840, False),
     ("how-it-works.html", "updraft-feature-how-it-works.png", None, 1600, 900, False),
@@ -93,6 +96,8 @@ def main() -> int:
             page.goto((PAGES_DIR / page_file).as_uri())
             if theme:
                 set_theme(page, theme)
+            if transparent:
+                page.evaluate("document.documentElement.classList.add('transparent')")
             settle(page)
             page.screenshot(path=str(out / name), omit_background=transparent)
             ctx.close()
