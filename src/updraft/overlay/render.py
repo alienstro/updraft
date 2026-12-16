@@ -9,7 +9,8 @@ from PIL import Image, ImageDraw
 from updraft.imaging import image_from_frame
 from updraft.overlay.card import font, paint_card, paint_key, shape
 from updraft.overlay.layout import (BADGE_RADIUS, BADGE_STROKE, BOX_PAD, BOX_RADIUS, FONT_SIZE,
-                                    HALO_WIDTH, RING_RADIUS, RING_WIDTH)
+                                    HALO_WIDTH, RING_MARGIN, RING_RADIUS, RING_WIDTH, Box,
+                                    touches)
 from updraft.overlay.style import RGB, Palette, palette_for
 from updraft.types import Action, Frame, Mode, SafetyDecision
 
@@ -27,6 +28,17 @@ def ring_rect(action: Action, scale: float = 1.0):
     cx, cy, r = action.target.x, action.target.y, RING_RADIUS * s
     corner = r * 0.7071      # the top-left point of the circle
     return (cx - r, cy - r, cx + r, cy + r), r, (cx - corner, cy - corner)
+
+
+def _keep_clear(action: Action, s: float) -> Box | None:
+    """The area of the ring and its badge, with the margin, or None without a mark."""
+    found = ring_rect(action, s)
+    if found is None:
+        return None
+    (x0, y0, x1, y1), _, (bx, by) = found
+    br, m = BADGE_RADIUS * s, RING_MARGIN * s
+    return (min(x0, bx - br) - m, min(y0, by - br) - m,
+            max(x1, bx + br) + m, max(y1, by + br) + m)
 
 
 def _stroke(base: Image.Image, box, radius: float, width: float, color: RGB) -> None:
@@ -68,11 +80,19 @@ def draw_overlay(base: Image.Image, decisions: Sequence[SafetyDecision], theme: 
     step. The card list keeps them.
     """
     pal = palette_for(theme)
-    for i, d in enumerate(decisions[done:], done):
-        _paint_mark(base, d.action, start + i, pal.risk_color(d.risk), pal, scale)
-    paint_card(base, pal, decisions, mode=mode, task=task, state=state, start=start, done=done,
-               scale=scale, error=error)
-    paint_key(base, pal, scale)
+    pending = list(enumerate(decisions))[done:]
+    rings = [box for _, d in pending if (box := _keep_clear(d.action, scale)) is not None]
+
+    def paint_marks() -> None:
+        for i, d in pending:
+            _paint_mark(base, d.action, start + i, pal.risk_color(d.risk), pal, scale)
+
+    paint_marks()
+    card = paint_card(base, pal, decisions, mode=mode, task=task, state=state, start=start,
+                      done=done, scale=scale, error=error, avoid=rings)
+    key = paint_key(base, pal, scale, avoid=rings, card=card)
+    if touches(card, rings, scale) or touches(key, rings, scale):    # no corner was free
+        paint_marks()
 
 
 def render_marks(frame: Frame, decisions: Sequence[SafetyDecision], theme: str = "dark",

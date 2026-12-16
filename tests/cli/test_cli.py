@@ -8,6 +8,7 @@ from updraft.cli.confirm import TerminalConfirmer
 from updraft.cli.demo import demo_actions, run_demo
 from updraft.cli.main import main
 from updraft.imaging import frame_from_image
+from updraft.shots.stage import render_desktop
 from updraft.types import (ActionKind, EventKind, Risk, RunResult, SafetyDecision, Step, StopReason,
                            UserEvent)
 
@@ -122,6 +123,15 @@ def test_demo_saves_one_frame_per_state(tmp_path):
     assert run_demo(tmp_path) == 0
     names = sorted(p.name for p in (tmp_path / "states").iterdir())
     assert names == ["busy.png", "confirm.png", "empty.png", "error.png", "main.png"]
+
+
+def test_demo_confirm_frame_uses_the_typed_backdrop(tmp_path):
+    assert run_demo(tmp_path) == 0
+    note = (340, 240, 700, 560)     # inside the note body, clear of the card, key and ring
+    typed = render_desktop(variant="typed").crop(note).tobytes()
+    assert typed != render_desktop().crop(note).tobytes()
+    with Image.open(tmp_path / "states" / "confirm.png") as image:
+        assert image.crop(note).tobytes() == typed
 
 
 @pytest.mark.parametrize("live", [False, True])

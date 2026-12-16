@@ -107,9 +107,10 @@ def _text_center(d: ImageDraw.ImageDraw, box: tuple[int, int, int, int], s: str,
     d.text((x + w / 2, y + h / 2), s, font=f, fill=fill, anchor="mm")
 
 
-def _backdrop(theme: str) -> Image.Image | None:
+def _backdrop(theme: str, variant: str = "") -> Image.Image | None:
     """The committed real-font backdrop for the theme, or None when the file is missing."""
-    path = pathlib.Path(__file__).parent / f"backdrop-{theme}.png"
+    name = f"backdrop-{variant}-{theme}.png" if variant else f"backdrop-{theme}.png"
+    path = pathlib.Path(__file__).parent / name
     try:
         with Image.open(path) as im:
             img = im.convert("RGB")
@@ -118,9 +119,14 @@ def _backdrop(theme: str) -> Image.Image | None:
     return img if img.size == (STAGE_W, STAGE_H) else img.resize((STAGE_W, STAGE_H), Image.LANCZOS)
 
 
-def render_desktop(width: int = STAGE_W, height: int = STAGE_H, theme: str = "dark") -> Image.Image:
-    """Draw the fake desktop. The layout is drawn at 1440x900 and scaled to the size asked."""
-    backdrop = _backdrop(theme if theme in THEMES else "dark")
+def render_desktop(width: int = STAGE_W, height: int = STAGE_H, theme: str = "dark",
+                   variant: str = "") -> Image.Image:
+    """Draw the fake desktop. The layout is drawn at 1440x900 and scaled to the size asked.
+
+    `variant` "typed" shows the note after the demo typed it. A missing file gives the plain one.
+    """
+    name = theme if theme in THEMES else "dark"
+    backdrop = (_backdrop(name, variant) if variant else None) or _backdrop(name)
     if backdrop is not None:
         if (width, height) != (STAGE_W, STAGE_H):
             backdrop = backdrop.resize((width, height), Image.LANCZOS)

@@ -324,3 +324,17 @@ def test_card_shows_the_reason_of_the_current_review_step(monkeypatch, state, do
     d = SafetyDecision(Action(ActionKind.CLICK, Point(100, 350)), risk, "Zebra reason.")
     render_marks(make_frame(), [d], state=state, done=done)
     assert ("Zebra reason." in texts) is shown
+
+
+def test_a_target_under_the_default_card_place_moves_the_card():
+    out = render_marks(make_frame(), [dec(target=Point(760, 300))])
+    x, y = card_origin(W)
+    assert out.getpixel((x + 1, y + 60)) == PLAIN              # the card left the top right
+    assert close(out.getpixel((41, y + 60)), DARK.fg)          # and went to the top left
+    assert close(out.getpixel((760 + 38, 300)), DARK.safe)
+
+
+def test_a_ring_that_fills_the_screen_is_painted_over_the_card_and_the_key():
+    out = render_marks(make_frame(), [dec(box=(20, 200, W - 250, H - 260))])
+    assert close(out.getpixel((600, 192)), DARK.safe)          # inside the card area
+    assert close(out.getpixel((100, H - 52)), DARK.safe)       # inside the key area

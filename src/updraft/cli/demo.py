@@ -42,8 +42,12 @@ def _describe(a: Action) -> str:
 
 def save_states(frame, plan, out_dir: pathlib.Path) -> None:
     """One frame per card state with the sample data, drawn like the live overlay."""
+    from updraft.imaging import frame_from_image
     from updraft.overlay import render_marks
+    from updraft.shots.stage import render_desktop
 
+    # The confirm card is at step 3, so its screen shows the result of steps 1 and 2.
+    typed = frame_from_image(render_desktop(variant="typed"))
     dry, task = Mode.DRY_RUN, DEMO_TASK
     states = {
         "main": (plan, {"mode": dry, "task": task}),
@@ -54,7 +58,8 @@ def save_states(frame, plan, out_dir: pathlib.Path) -> None:
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     for state, (decisions, options) in states.items():
-        render_marks(frame, decisions, state=state, **options).save(out_dir / f"{state}.png")
+        screen = typed if state == "confirm" else frame
+        render_marks(screen, decisions, state=state, **options).save(out_dir / f"{state}.png")
 
 
 def run_demo(out_dir: pathlib.Path) -> int:
