@@ -1,206 +1,163 @@
 OPEN CRITICAL/HIGH: 0
 
-Run u3. Tool: impeccable `critique` (Assessment A by an agent, Assessment B by `impeccable detect`: 0 findings). First run: 0 P0 and 3 P1 findings (F1 to F3), and 18 P2 and P3 findings.
-The fixes are in the u3 safety and placement parts and in the launch assets. A second run checked each earlier Critical and High finding again.
+## Re-review (after commits 4589b1a and 60717d7)
 
-## Second run
+Scope: check F1 and look for any new P0 or P1. Read-only.
 
-F1 FIXED — src/updraft/overlay/layout.py:27-37 gives the card and the key a corner order (CARD_CORNERS, KEY_CORNERS). paint_card and paint_key take avoid=rings (render.py:91-93). render.py:94-95 paints the rings again on top when no corner is free. In the fresh demo.png and in assets/updraft-app-plan-dark.png, the card (top right) and the key (bottom left) touch no ring.
-F2 FIXED — assets/updraft-app-confirm-dark.png shows the typed checklist in the note, the new "Team checklist / Now" item, steps 1-2 done, step 3 Send in review with the policy reason. README.md:86-89 caption and README.md:95 alt text match the image. The asset is pixel-identical to a fresh `demo` states/confirm.png.
-F3 FIXED — runs/gif/f-000.png, f-025.png and f-039.png each show "Simulated run · sample desktop, fake data" at the bottom right. f-025.png shows the typed checklist in the note before the Send prompt. The shipped GIF assets/updraft-hook-talk-small.gif (40 frames, middle frame checked) also has the label and the typed note.
+- **F1: fixed.** `_chip` in src/updraft/overlay/card.py now returns `pal.muted` for "Stopped", "Dry run" and "Live".
+  - runs/states/confirm.png: the "Live" chip is neutral grey.
+  - runs/states/error.png: the "Stopped" chip is neutral grey. It no longer matches the red "Blocked" key.
+  - assets/updraft-feature-how-it-works.png: the step 5 "Ask" disc is neutral, like the other five discs.
+  - assets/updraft-readme-hero-dark.png: the "Live" chip is neutral. Amber now marks only ring 3, the "3" step disc and the word "review".
+- **F4: fixed in source.** tools/assets/modes.html shows `updraft run --live --confirm risky "..."`. I did not open the re-rendered modes PNG again.
+- **New P0 or P1: none.**
+- **New P3 (F16):** the confirm footer now says "Cmd Tab: Go to the terminal". Cmd+Tab goes to the last app that the user used. That app is not always the terminal, for example after the user looks at Notes. Fix: write "Cmd Tab to your terminal", or show the terminal app name.
+- Still open: F3 (reason line "The label has the word send."), F5 (hero crop still starts at "3) send the recap"), F8 ("Answer in the terminal" is still muted). F2 is next in the coordinator's plan.
 
-Minor notes
-- runs/gif/ is git-ignored. The shipped GIF is the only committed proof, and it has the label (commit d7fd872).
-- The mascot in f-025 sits on the top-right edge of the step 2 ring and near the Send ring. It does not hide a number badge. This is cosmetic.
-- The GIF alt text (README.md:19) does not say "simulated run".
 
-## First run
+⚠️ DEGRADED: single-context (delegated read-only run)
 
-# Updraft critique: Assessment A (design review)
+# Updraft overlay and launch kit: design critique (branch ship/u4)
 
-Method: design review only, from images and source. The detector did not run (Assessment B does it).
-Branch: `ship/u3`. Context: PRODUCT.md, DESIGN.md, design/tokens.css, .impeccable/design-full.md.
-Known limits not reported: no live macOS run, Inter in the real overlay, "n skip" in the mocks.
+The earlier review follows. Earlier totals (30/40) are from the first pass and are not re-scored.
 
-## Design specificity verdict
+Mode: Operate (the overlay). The launch assets are judged against the same brief.
+Pinned look (warm neutrals, Source Serif 4, Hanken Grotesk, one clay accent) is accepted as given.
+README "Preview: known issues" items are not reported again.
 
-Specific. The numbered status rings, the status card, the cursor buddy and the "It points. You say yes." line come from this product. An unrelated product could not use them unchanged. The launch images have a clear, playful world. The real overlay is plainer than the mocks, but it keeps the ring language.
+## Evidence read
 
-## Heuristic scores
+- design/tokens.css, design/screens/app-screen.css (also grep of design/screens/*.html for chip colours)
+- runs/states: main.png, confirm.png, busy.png, error.png, empty.png
+- runs/steps: step-01.png, step-02.png, step-03.png
+- assets: updraft-readme-hero-dark.png, updraft-feature-how-it-works.png, updraft-feature-modes.png
+- README.md lines 244-259 (known issues)
 
-| # | Heuristic | Score | Next point |
-|---|---|---|---|
-| 1 | Visibility of system status | 3 | F1, F2 -> 4 |
-| 2 | Match with the real world | 3 | F8, F18 -> 4 |
-| 3 | User control and freedom | 3 | F7 -> 4 |
-| 4 | Consistency and standards | 2 | F8, F6, F17, F15 -> 3 |
-| 5 | Error prevention | 3 | F1 -> 4 |
-| 6 | Recognition, not recall | 3 | F6, F7 -> 4 |
-| 7 | Flexibility and efficiency | 3 | F19 -> 4 |
-| 8 | Aesthetic and minimal design | 3 | F12, F13, F14 -> 4 |
-| 9 | Error recognition and recovery | 3 | F6 -> 4 |
-| 10 | Help and documentation | 3 | F2, F9 -> 4 |
-| **Total** | | **29/40** | Good |
+## Design Health Score
 
-## Cognitive load
+| # | Heuristic | Score | Key issue / next point |
+|---|-----------|-------|------------------------|
+| 1 | Visibility of System Status | 3 | Busy frame has no activity cue (F9) |
+| 2 | Match System / Real World | 3 | Reason line reads like a keyword rule (F3) |
+| 3 | User Control and Freedom | 3 | Esc Esc, mouse move and y/n are clear; the answer must go to the terminal (F8) |
+| 4 | Consistency and Standards | 2 | Status colours used off-ring (F1); command prefix missing (F4) -> 3 |
+| 5 | Error Prevention | 3 | Dry run default and review rings are strong |
+| 6 | Recognition Rather Than Recall | 3 | Legend always visible; red never shown in any frame (F12) |
+| 7 | Flexibility and Efficiency | 3 | Three modes, clear flags |
+| 8 | Aesthetic and Minimalist Design | 3 | Calm, on-brief; legend shows in states with no rings (F10) |
+| 9 | Error Recovery | 4 | error.png names the key, offers a local model and `updraft doctor` |
+| 10 | Help and Documentation | 3 | Feature cards explain flow; "Point" card shows no ring (F7) |
+| **Total** | | **30/40** | **Good** |
 
-Failures: 2 of 8 (moderate).
-- Visual hierarchy: in the real card, commands, keys and prose have the same face and weight (F6, F7).
-- Working memory: the confirm card says "Answer in the terminal", so the user must move between the screen and the terminal. This is a product decision. The keys must be very clear at that point (F7).
-No decision point shows more than four options.
+## Design Specificity Verdict
 
-## Emotional journey
+- **LLM assessment:** Authored for this product. The numbered ring with a halo, the step list that mirrors the rings, and the "Nothing was clicked" voice are specific to a confirm-first agent. The quiet charcoal card and serif titles meet the "like the Claude UI" brief without copying it. The weak spot is colour discipline: the product's one-meaning colour code leaks into chips and diagrams.
+- **Deterministic scan:** see Assessment B. No findings.
+- **Visual overlays:** not run (delegated read-only run; no browser injection).
 
-- Peak: the hero and the GIF. "It points. You say yes." lands in seconds.
-- Valley: the reader then sees a confirm screenshot that says steps 1 and 2 are done on a screen where nothing changed (F2). The GIF asks "Send it to the team?" over an empty note (F3). A careful developer starts to doubt the preview.
-- End: the compare image ends on a half-hidden buddy (F13). The end of the page is weaker than its start.
-- High-stakes moment (the confirm step): the real card gives the keys as plain text (F7).
+## Overall Impression
 
-## Strengths
+The overlay is calm, legible at README size, and the safety story reads in seconds: rings, a matching step list, a colour key and a clear way out. The biggest risk is that amber and red also mean "Live" and "Stopped", so the colour key stops being a key. The biggest opportunity is the hero: it shows one ring and no key, so it does not teach the core idea that the app frames teach well.
 
-1. One status language everywhere: green, orange and red rings mean the same in the overlay, the hero, the GIF and the legend.
-2. Each overlay state tells the user how to take back control ("Esc Esc, or a mouse move, takes back control.").
-3. The real `make demo` frames follow the approved mock layout closely: card top right, key bottom left, ring badges on the top-left corner of each target.
+## What's Working
 
-## Findings
+1. Ring and list echo: each ring number and colour repeats in the card list (main.png, step-03.png), so the eye links the screen to the plan with no recall.
+2. Reassurance copy at each state: "Nothing was clicked", "Step 3 waits for your yes", "Esc Esc Take back control" put the safety model in the user's words.
+3. Error state (error.png): names the missing variable, offers `--model ollama:llava`, and points to `updraft doctor`. It is the best recovery screen in the set.
 
-### F1. P1. Overlay: the card and the key can hide a ring
-- Heuristic: 1 Visibility of system status, 5 Error prevention.
-- Location: `src/updraft/overlay/render.py` `draw_overlay`; `src/updraft/overlay/card.py` `paint_card`, `key_box`.
-- Problem: `draw_overlay` paints the rings first, then the opaque card at a fixed top-right position, then the key at a fixed bottom-left position. On a real desktop, a target under these areas (a toolbar button at the top right of a full-screen window, a Dock-side button at the bottom left) gets a ring that the card covers. This breaks Product Principle 1, "the plan is visible before the mouse moves".
-- Fix: compute the ring boxes first. Place the card in the first corner (top right, top left, bottom right, bottom left) whose box does not intersect a ring box plus 24 px. Do the same for the key. If no corner is free, draw the rings after the card and the key. Add a test with a target under the default card box.
+## Priority Issues
 
-### F2. P1. README confirm screenshot: the screen contradicts the card
-- Heuristic: 1 Visibility of system status, 10 Help and documentation.
-- Location: `assets/updraft-app-confirm-dark.png` (same bytes as `runs/states/confirm.png`); README "Screenshots" section.
-- Problem: the card says "Live: step 3 waits", with steps 1 and 2 done. The screen shows no new note and an empty field ("Click here and start typing"). So the frame shows an agent about to send an empty note. The approved mock shows the new "Team checklist / Now" note and the typed text. The README caption also says "Real output of `make demo` ... Nothing was clicked", but the alt text says "In a live run ... Steps 1 and 2 are done".
-- Fix: in the demo, render the confirm state on a backdrop variant that shows the result of steps 1 and 2: the new note at the top of the sidebar and the checklist text in the field, as in `design/png/confirm.png`. Change the caption to: "Frames from `make demo` on the sample desktop (fake data). The second frame simulates a live run. Nothing was clicked."
+- **[F1 · P1 · FIXED in 4589b1a, 60717d7] Status colours are used off the rings.**
+  - Where: confirm.png and hero ("Live" chip uses `--review-text`), error.png ("Stopped" chip uses `--blocked-text`), updraft-feature-how-it-works.png (step 5 "Ask" disc filled amber). Source: design/screens/confirm*.html, error*.html.
+  - Why: tokens.css says the three colours "mark rings and steps, nothing else". In error.png a red "Stopped" chip sits above a legend that says "Blocked: never runs", so a missing-key error reads as a blocked action. In confirm.png the amber "Live" chip looks like a fourth review item.
+  - Fix: give mode and state chips neutral `--fg-muted` text on `--surface-2`, with the icon as the only cue (shield for Live, alert for Stopped). If "Live" needs emphasis, use `--fg` weight 600, not a status hue. In how-it-works, mark step 5 with a neutral filled disc or a ring outline in `--fg`.
+  - Command: /impeccable colorize
+- **[F2 · P2] DESIGN.md and the surface brief describe a design that no longer ships.**
+  - Where: DESIGN.md ("The Cursor Buddy", Baloo 2, Gaegu, buddy-blue #3d7bff, `tools/assets/buddy.svg`, which does not exist) and .impeccable/surfaces/tools-assets-hero-html.md ("playful", "Cartoon cursor buddy"). DESIGN.md was last changed in aef7bb2, before the "Quiet desk" tokens in acc91e3.
+  - Why: every later design pass reads these files first and will pull the work back to the cartoon look. It also hides the real rules (clay accent for the mark only).
+  - Fix: regenerate DESIGN.md from design/tokens.css and tools/assets/quiet.css, and rewrite the surface brief to the "Quiet desk" direction.
+  - Command: /impeccable document
+- **[F3 · P2] The reason line gives a keyword, not a reason, and it contradicts the modes card.**
+  - Where: step-02.png "The text has the word send." under "Type the checklist"; step-03.png and confirm.png "The label has the word send."
+  - Why: updraft-feature-modes.png says the tool "Stops for typing". The overlay instead says the typing step is review because of one word. A user infers that typing without "send" is safe. The second line reads as a string match, which lowers trust at the moment of the yes.
+  - Fix: state the rule in user terms and match the modes card: "Typing: review" and "Sends a message: review". Keep the matched word as a quoted detail only: `Button label "Send"`.
+  - Command: /impeccable clarify
+- **[F4 · P2 · FIXED in 4589b1a] The third mode command cannot be copied as shown.**
+  - Where: updraft-feature-modes.png, card "Ask when risky": `--live --confirm risky`.
+  - Why: the other two cards show a full `updraft run ... "..."` command. The third shows flags only, so a copy-paste fails.
+  - Fix: show `updraft run --live --confirm risky "..."`, and let the code chip wrap or shorten the card text.
+  - Command: /impeccable clarify
+- **[F5 · P2] The hero crop cuts text and hides the colour code.**
+  - Where: updraft-readme-hero-dark.png, right frame.
+  - Why: the crop starts mid-line at "3) send the recap" and cuts the Notes window at the left edge, so it reads as broken. It shows one amber ring and no colour key, so the hero does not teach "green runs, amber asks, red never" that main.png teaches.
+  - Fix: crop so the editor line starts at its left edge, or crop above the editor text. Add the three-swatch key, or use the main.png plan frame with all three rings.
+  - Command: /impeccable layout
 
-### F3. P1. Hook GIF: no sample label, and it shows a live run that has no recording
-- Heuristic: 1 Visibility of system status, 2 Match with the real world.
-- Location: `assets/updraft-hook-talk-small.gif` (first image in the README and the launch-post hook); source `tools/assets/gif.html`; frame `runs/gif/f-020.png`.
-- Problem: no frame has "Sample desktop, fake data". `gif.html` has no sample label. The GIF shows a live run (wait for yes, Esc Esc stop), but PRODUCT.md says that no live-run recording exists. On X or Hacker News the GIF travels without the README caption, so a visitor can take it as a real recording. This breaks Product Principle 4 and the DESIGN.md rule "label every sample screen". Frame f-020 also asks "Send it to the team?" over an empty note field.
-- Fix: add a fixed chip in `gif.html` on every frame, bottom-left above the Dock: "Simulated run · sample desktop, fake data" (label type, 18 px at 720 px output, full-contrast text). After step 2, show the typed checklist in the note field.
+## Persona Red Flags
 
-### F4. P2. Hero images and GIF: they draw a buddy and speech bubble that the app does not draw
-- Heuristic: 2 Match with the real world, 4 Consistency.
-- Location: `assets/updraft-readme-hero-dark.png`, `assets/updraft-readme-hero-light.png`, the hook GIF.
-- Problem: the buddy cursor and the Gaegu speech bubble appear inside the Notes window, next to real rings. The real overlay (`src/updraft/overlay/`) has no buddy and no bubble. It shows rings, a status card and a key. A developer who runs `make demo` gets a different picture. DESIGN.md says "Don't draw a screen that the app does not have."
-- Fix: keep the buddy as a mascot outside the window frame (for example at the frame's lower-right edge, pointing in). Inside the frame, show the real status card from `runs/states/main.png`. Or add "Illustration" to the existing "Sample desktop, fake data" note.
+- **Alex (power user):** copies the third command from the modes card and gets an error (F4). Must switch to the terminal to answer y/n while the prompt is on the overlay (F8).
+- **Sam (accessibility):** status words ("safe", "review") back the colours in the list, which is good. The legend swatches are 18 px outline squares with 3 px strokes, which carry colour alone; the words beside them save it. The "Live" and "Stopped" chips add colour meanings that a colour-blind user cannot separate from the key (F1).
+- **Project persona, "Dev on the README" (PRODUCT.md Users):** reads the hero at 850 px and sees one amber ring with no key (F5). Reads "The label has the word send" and asks whether Updraft only matches words (F3).
+- **Project persona, "Cautious first live run":** on error.png sees a red "Stopped" chip and the red "Blocked" legend, and thinks a step was blocked, not that a key is missing (F1).
 
-### F5. P2. Real overlay frames: no sample label
-- Heuristic: 2 Match with the real world.
-- Location: `runs/demo.png`, `runs/states/*.png`, `assets/updraft-app-plan-dark.png` (same bytes as `runs/demo.png`).
-- Problem: all five approved mocks have the "Sample desktop, fake data" sticker. The real frames have none. The README caption covers the README, but `runs/demo.png` and the asset are shared alone too.
-- Fix: draw the sticker in the stage, not in the overlay: `src/updraft/shots/stage.py` `render_desktop`, at the mock position (40, 44), sticker style from DESIGN.md. A live run on a real desktop then stays unlabelled, which is correct.
+## Minor Observations
 
-### F6. P2. Real card: commands look like prose
-- Heuristic: 4 Consistency, 6 Recognition, 9 Error recovery.
-- Location: `src/updraft/overlay/card.py` `hints_for`, `text_block`; frames `runs/states/empty.png`, `error.png`, `main.png`.
-- Problem: `updraft run`, `--live`, `--confirm risky`, `--model ollama:llava` and `updraft doctor` use the same Inter weight and muted colour as the prose. The error recovery command does not stand out from the error text. The mocks set them in mono, bold, full colour.
-- Fix: put JetBrains Mono 500 (OFL) in `src/updraft/overlay/fonts/`. Mark code spans in the hint strings (for example with backticks). Paint the spans in mono with the full foreground colour, not `fg-muted`. If you keep Inter only, paint the spans at weight 700 in the full foreground colour.
+- F6 · P3 · error.png, all frames: the clay product mark (#d97757) is close in hue to blocked coral (#e8695c). Next to the red "Stopped" chip they read as one colour. Fixing F1 removes most of the clash.
+- F7 · P3 · updraft-feature-how-it-works.png: "Point: A numbered ring marks the spot" shows no ring. The connector line also runs past step 6 to the right edge with no end. Draw a small ring glyph on step 4 and end the line at step 6.
+- F8 · P3 · confirm.png: "Answer in the terminal" is in muted grey, the weakest text in the card, but it is the action the user must take. Set it in `--fg`.
+- F9 · P3 · busy.png: "Asking the model" has no activity cue in the frame. Add a small static or animated progress mark next to the text, if the live overlay does not already animate.
+- F10 · P3 · empty.png, error.png: the colour key stays on screen when no ring exists. Hide it until the first ring draws.
+- F11 · P3 · busy.png, empty.png: the mono code lines (`anthropic:claude-sonnet-5-5`, `--live --confirm risky`) are the heaviest text in the card body and wrap so that "nothing" and "only on review steps" orphan. Use weight 400 for `.status code` and put each flag on its own line with its text after it.
+- F12 · P3 · all frames: the key teaches red, but no frame shows a red ring. Add one blocked step (for example a "Delete" target) to the demo plan, or show one in a feature card.
+- F13 · P3 · runs/states, runs/steps: the dock icons of the sample desktop (yellow Notes, green globe) sit near the ring hues. Desaturate the sample dock so only rings carry status colour.
+- F14 · P3 · updraft-feature-modes.png: the only launch asset without the Updraft mark. Add it for set consistency.
+- F15 · P3 · step-01.png: the title says "Planning step 1" while step 1 is already listed. This is the same defect as the known step-02 item; the known-issues line should name all step frames.
 
-### F7. P2. Real confirm card: the answer keys are plain text
-- Heuristic: 3 User control, 6 Recognition.
-- Location: `runs/states/confirm.png`, `assets/updraft-app-confirm-dark.png`; `card.py` confirm hints.
-- Problem: "y run · n stop" and "Esc Esc stop" are plain muted text. At the highest-stakes moment, the single letters `y` and `n` mix into the words. The mock draws keycaps.
-- Fix: draw a keycap for each key: 2 px outline in the foreground colour, 6 px radius, 6 px side padding, key letter at weight 700. Put `y run` and `n stop` on one line and `Esc Esc stop` on the next.
+## Questions to Consider
 
-### F8. P2. Two definitions of `--confirm risky`
-- Heuristic: 4 Consistency, 2 Match with the real world.
-- Location: empty-state card ("--confirm risky asks only for review steps"); `assets/updraft-feature-modes.png` and README ("pauses for each step that it sees as a send, delete, buy or post").
-- Problem: one surface says "review steps", the others say "send, delete, buy or post". The reader cannot tell if they are the same set.
-- Fix: use one sentence in all places, for example "--confirm risky asks only for orange (review) steps, such as send, delete, buy or post."
+- Should the card ever use a status hue, or should state live only in icons and words?
+- Would the hero teach more with the full plan frame (three rings plus key) than with the confirm close-up?
+- Can the y/n answer move into the overlay for live runs, so the decision sits next to the ring?
 
-### F9. P2. README: the hero image is in the wrong place
-- Heuristic: 10 Help and documentation, 8 Aesthetic design.
-- Location: README.md line 69, under `## Features`.
-- Problem: the hero has its own logo, headline and "Try it: make demo" sticker. It comes after the top logo, after "Try it in 60 seconds" and after "How it works". So the logo appears twice, and the call to action comes after the commands.
-- Fix: move the hero `<picture>` to directly after the tagline, above or in place of the GIF. Or render a Features variant without the logo and sticker.
+## Assessment B: detector
 
-### F10. P2. Logos have an opaque background
-- Heuristic: 8 Aesthetic design.
-- Location: `assets/updraft-logo-dark.png`, `assets/updraft-logo-light.png` (8-bit RGB, no alpha).
-- Problem: on the GitHub dark theme (#0d1117) the logo shows as a navy box. On the light theme (#ffffff) it shows as a cream box. The README title then looks like a pasted card.
-- Fix: render both logos with a transparent background (for example `omit_background=True` in the screenshot call of `tools/render_assets.py`) and save as RGBA.
+Command: `~/.claude/skills/impeccable/scripts/impeccable detect --no-advisory design tools/assets` (cwd: repo root)
 
-### F11. P2. Launch images: text too small at README width
-- Heuristic: 8 Aesthetic design (accessibility).
-- Location: `updraft-feature-how-it-works.png`, `updraft-readme-hero-*.png`, `updraft-feature-modes.png` (3200 px wide, shown at about 830 px, a scale of about 0.26).
-- Problem: at README width, the how-it-works card body is about 11 px, the "You can stop it" bar text about 10 px, and the hero "Sample desktop, fake data" note about 8 px in muted colour. The sample label is the honesty label, and it is the smallest text.
-- Fix: set body text to 56 px or more in the 3200 px source (14 px or more when shown). Set the sample note to 48 px or more in the full foreground colour. Check each image at 830 px before export.
+```
+3 files scanned with regex matching only (.css).
+Rules that need a parsed page (tiny-text, low-contrast and other element rules) did not run on them; findings are an undercount, not a clean bill of health.
+For the full check, scan the running dev server (npx impeccable detect http://localhost:PORT) or a static site's built .html.
+exit=0
+```
 
-### F12. P2. Hero: the Notes window is cut at the left edge
-- Heuristic: 8 Aesthetic design.
-- Location: both hero images, left edge of the window frame.
-- Problem: the frame cuts the red traffic light in half, and the sidebar text touches the frame. It looks like a crop mistake.
-- Fix: move the crop 60 px left (in source pixels) so that the whole window and a 24 px margin show.
+Extra checks: `detect --no-advisory --json tools/assets` returned `[]` (exit 0); `detect --no-advisory --json tools/assets/hero.html` returned `[]`.
+Result: zero deterministic findings. The detector does not judge layout or colour meaning, so it did not catch F1-F15. No false positives. No browser overlay run.
 
-### F13. P2. Compare image: the speech bubble hides the buddy
-- Heuristic: 8 Aesthetic design.
-- Location: `assets/updraft-feature-compare.png`, bottom right.
-- Problem: only the tail of the cursor shows below the bubble. The bubble also covers the bottom-right corner of the table border. It looks like a layout bug.
-- Fix: put the buddy to the right of the bubble, with its tip on the "Your keys, no telemetry" row. Turn the bubble tail 45 degrees toward the buddy. Keep 24 px between the bubble and the table border.
+## All Findings
 
-### F14. P2. GIF frame f-020: tip and tail do not point at their targets
-- Heuristic: 8 Aesthetic design.
-- Location: `runs/gif/f-020.png`; `tools/assets/gif.html` frame data.
-- Problem: the buddy tip sits on the corner between ring 2 and ring 3, not on the Send button. The bubble tail points right into the empty note field, not at the buddy. DESIGN.md says "put the buddy's tip exactly on the thing it points at."
-- Fix: set the frame `tip` to the center of the Send button (anchor at (12, 8) of `buddy.svg`). Put the bubble to the left of the buddy, with the tail toward it.
+| ID | P | H | Where | What | Fix |
+|----|---|---|-------|------|-----|
+| F1 (fixed) | P1 | 4 | confirm.png, error.png, hero, how-it-works; design/screens/confirm*.html, error*.html | "Live" amber, "Stopped" red, step 5 amber: status colours off-ring | Neutral chips; icon carries state |
+| F2 | P2 | 4 | DESIGN.md, .impeccable/surfaces/tools-assets-hero-html.md | Docs describe the old cartoon buddy design | Regenerate DESIGN.md and brief from Quiet desk |
+| F3 | P2 | 2 | step-02.png, step-03.png, confirm.png | Reason line is a keyword match and contradicts "Stops for typing" | Plain rule text: "Typing: review" |
+| F4 (fixed) | P2 | 4 | updraft-feature-modes.png | `--live --confirm risky` lacks `updraft run` | Show the full command |
+| F5 | P2 | 8 | updraft-readme-hero-dark.png | Crop cuts text mid-line; one ring, no key | Re-crop; add the three-colour key |
+| F6 | P3 | 4 | error.png, all frames | Clay mark near blocked coral hue | Resolved mostly by F1 |
+| F7 | P3 | 10 | updraft-feature-how-it-works.png | "Point" shows no ring; line runs past step 6 | Ring glyph; end line at step 6 |
+| F8 | P3 | 3 | confirm.png | "Answer in the terminal" is muted | Use `--fg` |
+| F9 | P3 | 1 | busy.png | No activity cue | Add progress mark |
+| F10 | P3 | 8 | empty.png, error.png | Key shown with no rings | Hide until first ring |
+| F11 | P3 | 8 | busy.png, empty.png | Heavy mono code, orphan wraps | Weight 400; one flag per line |
+| F12 | P3 | 6 | all frames | Red never shown | Add a blocked step to the demo |
+| F13 | P3 | 4 | runs/* | Sample dock icons near ring hues | Desaturate sample dock |
+| F14 | P3 | 4 | updraft-feature-modes.png | No product mark | Add mark |
+| F16 | P3 | 3 | confirm.png, hero | "Cmd Tab: Go to the terminal" is not always true | Name the terminal app |
+| F15 | P3 | 1 | step-01.png | "Planning step 1" with step 1 listed (extends known step-02 item) | Widen the known-issue line, or fix the title |
 
-### F15. P2. Modes image: the third command is not complete
-- Heuristic: 4 Consistency.
-- Location: `assets/updraft-feature-modes.png`, third card.
-- Problem: the first two cards show a full command (`updraft run "..."`, `updraft run --live "..."`). The third shows only `--live --confirm risky`, which the user cannot copy and run.
-- Fix: show `updraft run --live --confirm risky "..."`. Let the code box wrap to two lines, or reduce the mono size in all three boxes.
+## Run Notes
 
-### F16. P3. Feature images and screenshots are dark only
-- Heuristic: 4 Consistency.
-- Location: README lines 47, 86, 88, 130, 173.
-- Problem: the logo and the hero switch theme with `<picture>`. The other images do not. On the GitHub light theme, they show as large dark blocks between light content.
-- Fix: render light variants with the light tokens and wrap each image in `<picture>`, as for the hero.
+- Delegated read-only run: Assessment A ran inline; no sub-agents (user rule forbids them without consent).
+- No snapshot persisted to .impeccable/critique (read-only run). No browser or live-server step.
+- `impeccable context` reported DESIGN.md and the surface brief; they are stale (F2). No repair was run.
 
-### F17. P3. Speech font outside speech bubbles
-- Heuristic: 4 Consistency.
-- Location: how-it-works ("...then I look again, until the task is done"); modes card quotes ("Dry run: I point, you watch." and others).
-- Problem: DESIGN.md says "Don't use the speech font outside speech bubbles."
-- Fix: put these lines in speech bubbles from the buddy, or set them in Nunito 700.
-
-### F18. P3. The word "always" in safety copy
-- Heuristic: 2 Match with the real world.
-- Location: overlay key "Review: always waits for your yes" (all frames); README "You win, always."
-- Problem: DESIGN.md forbids "always" in safety claims. In a dry run, a review step does not wait, because nothing runs.
-- Fix: key: "Review: waits for your yes in a live run". README: "You stay in control."
-
-### F19. P3. Busy card does not name the model
-- Heuristic: 7 Flexibility, 1 Visibility.
-- Location: `card.py` line 179 ("Asking the model for step {number}…"); `runs/states/busy.png`.
-- Problem: the mock names the model ("Asking anthropic:claude-sonnet-5-5 for step 2…"). For a bring-your-own-model product, the model name confirms which backend and which keys are in use.
-- Fix: pass the model spec to `hints_for` and show it, cut to the card width with an ellipsis.
-
-### F20. P3. Compare image: dots without meaning, and a footer that points to itself
-- Heuristic: 8 Aesthetic design.
-- Location: `assets/updraft-feature-compare.png`.
-- Problem: each Updraft cell has the same blue dot, also "macOS 14+", which is a limit. The footer says "See the README for details", but the image is in the README.
-- Fix: remove the dots, or keep them only on rows where Updraft is better. Change the footer to "General categories, not a specific product."
-
-### F21. P3. Error card uses the blocked red
-- Heuristic: 4 Consistency.
-- Location: `runs/states/error.png` icon.
-- Problem: the One Meaning Rule keeps red for "never runs". The error icon uses the same red for "stopped: setup problem".
-- Fix: draw the error icon in the foreground colour or Buddy Blue. Keep red for blocked rings only.
-
-## Persona red flags
-
-- Jordan (first-timer, README): sees "Steps 1 and 2 are done" over an empty note (F2). Asks "did it work or not?"
-- Riley (stress tester): moves a target window to the top right. The card covers the ring (F1). Finds the empty-note "Send it to the team?" frame (F3) and posts it as proof that the preview is fake.
-- Casey (mobile, launch post): sees the GIF on X with no README caption. Nothing says "sample" or "simulated" (F3). The 3200 px images show 8 to 11 px text on a phone (F11).
-- Sam (accessibility): the honesty label is the smallest, lowest-contrast text in the hero (F11). The confirm keys rely on reading plain text (F7).
-- Alex (power user): wants to copy the risky-mode command from the image and cannot (F15). Wants to see which model is running (F19).
-- Project persona "Dev Dana", a developer who checks the safety model before `--live` (from PRODUCT.md Users): compares the hero with the `make demo` output and finds no buddy (F4). Reads two different meanings of `--confirm risky` (F8). Each gap lowers trust before the first live run.
-
-## Provocative questions
-
-1. If the card must never hide a ring, should the card move, or should it fold to a small pill while a ring is near it?
-2. Is the buddy a product feature or only a launch mascot? If only a mascot, should it ever appear inside a screen frame?
-3. Should the confirm prompt be on the screen at all, if the answer must go to the terminal?
+Questions skipped: delegated run

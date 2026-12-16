@@ -249,7 +249,12 @@ Read [SECURITY.md](SECURITY.md) for what leaves your machine and how to limit it
 - One known low-risk word makes a click safe, so a label such as "Close without saving" counts as safe.
 - A dry run stops when the model proposes the same step twice, also for a real "scroll again" plan.
 - A dry run that ends by a repeated step or the step limit keeps "Planning step N" on its last frame.
-- In the step-02 frame, the title says "Planning step 2" although step 2 is already listed.
+- In the dry-run step frames, the title says "Planning step N" although step N is already listed.
+- The reason line names the matched word ("The label has the word send."), not the risk itself.
+- Cmd Tab goes to the last app that you used, which is not always the terminal.
+- `y` and `n` need Return; the overlay does not show the text that a typing step will type.
+- The colour key also shows on the empty and error screens, and no demo frame shows a red (blocked) ring.
+- The busy card has no progress mark next to "Asking the model".
 - The busy card of a live run does not show the model name.
 - The `updraft shot` screens (popover, onboarding) still use the old panel style.
 - The light-theme overlay frames are not yet checked by a reviewer.

@@ -1,146 +1,181 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T01:41:11Z",
+  "generatedAt": "2026-12-16T04:38:02Z",
   "title": "Design System: Updraft",
   "extensions": {
     "colorMeta": {
       "ring-safe": {
         "role": "status",
         "displayName": "Ring Safe",
-        "canonical": "#1fbf6b"
+        "canonical": "#5bb98b"
       },
       "ring-review": {
         "role": "status",
         "displayName": "Ring Review",
-        "canonical": "#ff9f1c"
+        "canonical": "#e8a948"
       },
       "ring-blocked": {
         "role": "status",
         "displayName": "Ring Blocked",
-        "canonical": "#ff4d6d"
+        "canonical": "#e8695c"
       },
-      "buddy-blue": {
+      "safe-text": {
+        "role": "status",
+        "displayName": "Safe Text",
+        "canonical": "#7ccaa2"
+      },
+      "review-text": {
+        "role": "status",
+        "displayName": "Review Text",
+        "canonical": "#f0bf73"
+      },
+      "blocked-text": {
+        "role": "status",
+        "displayName": "Blocked Text",
+        "canonical": "#f08a7f"
+      },
+      "clay": {
         "role": "primary",
-        "displayName": "Buddy Blue",
-        "canonical": "#3d7bff"
+        "displayName": "Clay",
+        "canonical": "#d97757"
       },
-      "sticker-sun": {
-        "role": "primary",
-        "displayName": "Sticker Sun",
-        "canonical": "#ffd23f"
-      },
-      "night-ink": {
+      "charcoal": {
         "role": "neutral",
-        "displayName": "Night Ink",
-        "canonical": "#1d1a33"
+        "displayName": "Charcoal",
+        "canonical": "#1f1e1c"
       },
-      "paper": {
+      "card-surface": {
         "role": "neutral",
-        "displayName": "Paper",
-        "canonical": "#fff4df"
+        "displayName": "Card Surface",
+        "canonical": "#2a2926"
       },
-      "outline-ink": {
+      "keycap-surface": {
         "role": "neutral",
-        "displayName": "Outline Ink",
-        "canonical": "#15122a"
+        "displayName": "Keycap Surface",
+        "canonical": "#353430"
+      },
+      "warm-paper-text": {
+        "role": "neutral",
+        "displayName": "Warm Paper Text",
+        "canonical": "#f3f0e8"
+      },
+      "stone-muted": {
+        "role": "neutral",
+        "displayName": "Stone Muted",
+        "canonical": "#a9a49a"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#3f3d38"
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "The hero headline only."
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The card title; one per card."
       },
-      "speech": {
-        "displayName": "Speech",
-        "purpose": "The buddy's speech bubbles only."
+      "body": {
+        "displayName": "Body",
+        "purpose": "The task, the reason and the steps."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The chip, the key, keycap labels and captions."
+      },
+      "number": {
+        "displayName": "Number",
+        "purpose": "Ring badges and step circles."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Commands inside the card."
       }
     },
     "shadows": [
       {
-        "name": "cartoon-light",
-        "value": "6px 6px 0 #15122a",
-        "purpose": "Cards, stickers and bubbles in the light theme."
-      },
-      {
-        "name": "cartoon-dark",
-        "value": "6px 6px 0 #000",
-        "purpose": "Cards, stickers and bubbles in the dark theme."
+        "name": "card",
+        "value": "0 1px 2px rgba(0,0,0,.25), 0 12px 32px rgba(0,0,0,.32)",
+        "purpose": "The status card and the colour key."
       }
-    ]
+    ],
+    "motion": [],
+    "breakpoints": []
   },
   "components": [
     {
-      "name": "Sticker",
-      "kind": "custom",
-      "refersTo": "sticker",
-      "description": "The one call to action.",
-      "html": "<div class=\"ds-sticker\"><small>Try it: no key, no Mac</small><code>make demo</code></div>",
-      "css": ".ds-sticker{display:inline-flex;flex-direction:column;padding:16px 26px 18px;background:#ffd23f;color:#15122a;border:4px solid #15122a;border-radius:18px;box-shadow:6px 6px 0 #15122a;transform:rotate(-2.5deg);font-family:Nunito,sans-serif}.ds-sticker small{font-weight:800;font-size:18px}.ds-sticker code{font-family:'JetBrains Mono',monospace;font-size:40px}"
+      "name": "Mode Chip",
+      "kind": "chip",
+      "refersTo": "mode-chip",
+      "description": "Neutral pill with the run mode.",
+      "html": "<span class=\"ds-chip\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>Live</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:#353430;color:#a9a49a;font:500 20px/1.3 'Hanken Grotesk',system-ui,sans-serif}"
     },
     {
-      "name": "Card",
+      "name": "Keycap",
+      "kind": "custom",
+      "refersTo": "keycap",
+      "description": "A key the user can press.",
+      "html": "<kbd class=\"ds-kbd\">Esc</kbd>",
+      "css": ".ds-kbd{display:inline-block;min-width:30px;padding:0 9px;border:1px solid #3f3d38;border-bottom-width:2px;border-radius:7px;background:#353430;color:#f3f0e8;font:600 20px/32px 'Hanken Grotesk',system-ui,sans-serif;text-align:center}"
+    },
+    {
+      "name": "Status Card",
       "kind": "card",
-      "refersTo": "card",
-      "description": "A step or mode panel.",
-      "html": "<div class=\"ds-card\"><h2>Ask</h2><p>Send, delete and buy wait for your yes.</p></div>",
-      "css": ".ds-card{padding:28px 30px;background:#fff;color:#15122a;border:4px solid #15122a;border-radius:18px;box-shadow:6px 6px 0 #15122a;font-family:Nunito,sans-serif}.ds-card h2{margin:0 0 10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;color:#b35f00}.ds-card p{margin:0;font-size:20px;color:#57507a}"
+      "refersTo": "status-card",
+      "description": "The calm voice of the run.",
+      "html": "<div class=\"ds-card\"><h1 class=\"ds-title\">Step 3 waits for your yes</h1><p class=\"ds-muted\">Task: open Notes and send today's checklist</p></div>",
+      "css": ".ds-card{width:408px;padding:24px;border-radius:14px;background:#2a2926;color:#f3f0e8;border:1px solid #3f3d38;box-shadow:0 1px 2px rgba(0,0,0,.25),0 12px 32px rgba(0,0,0,.32)}.ds-title{margin:0 0 12px;font:600 30px/1.2 'Source Serif 4',Georgia,serif}.ds-muted{margin:0;color:#a9a49a;font:400 21px/1.4 'Hanken Grotesk',system-ui,sans-serif}"
     },
     {
-      "name": "Speech bubble",
+      "name": "Step Number",
       "kind": "custom",
-      "refersTo": "bubble",
-      "description": "The buddy's voice.",
-      "html": "<div class=\"ds-bubble\">Type the note here?</div>",
-      "css": ".ds-bubble{display:inline-block;padding:14px 20px;background:#fff;color:#15122a;border:4px solid #15122a;border-radius:22px;box-shadow:6px 6px 0 #15122a;font-family:Gaegu,cursive;font-weight:700;font-size:30px}"
+      "refersTo": "step-number",
+      "description": "The current step, filled with its status colour.",
+      "html": "<i class=\"ds-num\">3</i>",
+      "css": ".ds-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e8a948;color:#1f1e1c;font:700 20px/1 'Hanken Grotesk',system-ui,sans-serif;font-style:normal}"
     },
     {
-      "name": "Status pill",
-      "kind": "chip",
-      "refersTo": "status-pill",
-      "description": "A label next to a ring.",
-      "html": "<span class=\"ds-pill\">Click Send \u00b7 asks you</span>",
-      "css": ".ds-pill{display:inline-block;padding:6px 14px;border-radius:999px;background:#ff9f1c;color:#15122a;border:3px solid #15122a;font-family:Nunito,sans-serif;font-weight:800;font-size:18px}"
-    },
-    {
-      "name": "Legend chip",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "One colour of the ring code.",
-      "html": "<span class=\"ds-chip\"><i></i>Orange: asks first</span>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;border:3px solid #15122a;background:#fff;color:#15122a;font-family:Nunito,sans-serif;font-weight:800;font-size:17px}.ds-chip i{width:16px;height:16px;border-radius:50%;background:#f08c00;border:3px solid #15122a}"
+      "name": "Colour Key",
+      "kind": "card",
+      "refersTo": "color-key",
+      "description": "What each ring colour means.",
+      "html": "<div class=\"ds-key\"><span><i style=\"border-color:#5bb98b\"></i>Safe: low risk</span></div>",
+      "css": ".ds-key{padding:16px 20px;border-radius:14px;background:#2a2926;color:#f3f0e8;font:500 20px/1.3 'Hanken Grotesk',system-ui,sans-serif}.ds-key i{display:inline-block;width:18px;height:18px;border:3px solid;border-radius:5px;margin-right:10px;vertical-align:middle}"
     }
   ],
   "narrative": {
-    "northStar": "The Cursor Buddy",
-    "overview": "Updraft's launch surfaces are a friendly cartoon. A blue mouse pointer with a face (`tools/assets/buddy.svg`) points at each click the agent plans and asks before anything risky. The buddy is the product's promise in one picture: it points first, and you say yes.",
+    "northStar": "The Quiet Desk",
     "keyCharacteristics": [
-      "A blue cursor character that points and asks, never promises.",
-      "Thick ink outlines and hard offset shadows.",
-      "Three status colours with one meaning each.",
-      "One yellow sticker for the one action: `make demo`."
+      "Warm charcoal cards with soft, two-layer shadows; no hard offsets.",
+      "A serif title states the state in plain words (\"Step 3 waits for your yes\").",
+      "Green, orange and red appear only on rings, step numbers and risk tags.",
+      "Real keycaps for every key the user can press.",
+      "One clay accent, on the product mark only."
     ],
     "rules": [
       {
-        "name": "The One Meaning Rule",
-        "body": "Green, orange and red mean runs, asks and never. Use Buddy Blue or ink for everything else, including step numbers and table marks.",
+        "name": "The Status Only Rule",
+        "body": "Green, orange and red mean only a step's status. The mode chip (Dry run, Live, Stopped), the buttons and the launch cards stay neutral.",
         "section": "colors"
       },
       {
-        "name": "The Text Shade Rule",
-        "body": "In the light theme, status-coloured text uses the text shades (4.2:1 or more), never the bright fill shades.",
+        "name": "The One Clay Rule",
+        "body": "Clay marks the product, never a ring, a chip or a step.",
         "section": "colors"
       }
     ],
+    "overview": "Updraft draws on top of someone else's screen, so its UI is a guest on a busy desk. It speaks in a calm, warm voice: charcoal and paper neutrals, a serif title that reads like a sentence from a careful colleague, and a clean sans for the work. The only loud things on the screen are the numbered rings, because they carry the one message that matters: what Updraft will touch next, and how risky it is.\n\nThe look follows the calm, professional style of modern AI desk apps: warm neutrals, a serif display face and one clay accent. It does not copy any product's logo, name or assets. The earlier \"Cursor Buddy\" world (a cartoon mascot, speech bubbles, hard offset shadows and a hand font) is replaced and is an anti-reference now.",
     "dos": [
-      "Do put the buddy's tip exactly on the thing it points at.",
-      "Do keep green, orange and red for ring status only.",
-      "Do label every sample screen \"Sample desktop, fake data\".",
-      "Do let the buddy ask questions (\"Type the note here?\")."
+      "Do keep every overlay text at 20 px or more.",
+      "Do say the state in the serif title in plain words (\"Nothing was clicked\", \"Step 3 waits for your yes\").",
+      "Do show a real keycap for each key the user can press, and say what it does.",
+      "Do label the sample desktop \"Sample desktop \u00b7 fake data\" in every demo frame."
     ],
     "donts": [
-      "Don't let the buddy promise safety or use \"always\" or \"promise\". State safety as product rules in plain text.",
-      "Don't use blurred glow shadows or gradients.",
-      "Don't use the speech font outside speech bubbles.",
+      "Don't use green, orange or red outside rings, step circles and risk tags.",
+      "Don't use clay anywhere except the product mark.",
+      "Don't bring back the cartoon buddy, speech bubbles, hard offset shadows or a hand font.",
       "Don't draw a screen that the app does not have."
     ]
   }
