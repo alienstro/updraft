@@ -31,7 +31,10 @@
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
   --radius: 18px;
   --stroke: 4px;
-  --shadow: 6px 6px 0 var(--ink);  /* cartoon: hard offset, no blur */
+  --on-ink: #fff8ec;              /* text on ink fills */
+  --shadow: 6px 6px 0 #000;       /* cartoon: hard offset, no blur */
+  /* the sample desktop that the demo acts on (not Updraft's own UI) */
+  --sample-editor: #0d0f1a; --sample-text: #e8e9f0;
 }
 :root[data-theme="light"] {
   --bg: #fff4df; --surface: #ffffff; --surface-2: #ffe9c2;
@@ -39,6 +42,8 @@
   --safe: #12a85a; --review: #f08c00; --blocked: #f0365a; --accent: #2f6bf0;
   --safe-text: #0b7f43; --review-text: #b35f00; --blocked-text: #c2183f;   /* 4.2:1 or more on paper and card */
   --halo: rgba(21, 18, 42, .16);
+  --shadow: 6px 6px 0 var(--ink);
+  --sample-editor: #f6f7fb; --sample-text: #1d1f2b;
 }
 html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); }
 .icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }

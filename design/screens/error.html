@@ -8,7 +8,10 @@
 <div class="sample">Sample desktop, fake data</div>
 <div class="status" style="--c: var(--blocked)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Stopped: nothing was clicked</div>
 <div class="term"><div class="bar">Terminal · updraft</div><pre>$ updraft run --live "open Notes and send today's checklist to the team"
-<span class="bad">Error: ANTHROPIC_API_KEY is not set.</span>
-<span class="dim">Run `updraft doctor` to check keys and permissions,
-or `make demo` to try it with no key.</span></pre></div>
+<b>Error: ANTHROPIC_API_KEY is not set.</b>
+Set it:
+<span class="dim">export ANTHROPIC_API_KEY=sk-...</span>
+Or use a local model, no key:
+<span class="dim">--model ollama:llama3.2-vision</span>
+Check setup: <span class="dim">updraft doctor</span></pre></div>
 </body></html>
