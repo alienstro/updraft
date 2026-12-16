@@ -17,12 +17,13 @@ DOCK_GAP = 18
 DOCK_APPS = ["Notes", "Mail", "Files", "Browser", "Settings"]
 DOCK_Y = STAGE_H - DOCK_H + 14  # top of the icons
 
-WIN_X, WIN_Y, WIN_W, WIN_H = 260, 110, 920, 600
+WIN_X, WIN_Y, WIN_W, WIN_H = 40, 110, 920, 520
 TITLE_H = 40
 LIST_W = 260
-NEW_BTN = (WIN_X + 16, WIN_Y + TITLE_H + 12, 120, 34)  # x, y, w, h
-SEND_BTN = (WIN_X + WIN_W - 116, WIN_Y + TITLE_H + 12, 100, 34)
-BODY = (WIN_X + LIST_W + 20, WIN_Y + TITLE_H + 66, WIN_W - LIST_W - 40, WIN_H - TITLE_H - 86)
+# (x, y, w, h), measured on the backdrop PNGs (tools/backdrop/desktop.html).
+NEW_BTN = (191, 163, 46, 37)
+SEND_BTN = (845, 163, 103, 37)
+BODY = (321, 217, 621, 395)
 
 FAKE_NOTES = [
     ("Team checklist", "Today"),
@@ -46,12 +47,13 @@ def _dock_icon_box(i: int) -> tuple[int, int, int, int]:
     return (_dock_x0() + i * (DOCK_ICON + DOCK_GAP), DOCK_Y, DOCK_ICON, DOCK_ICON)
 
 
-DEMO_TARGETS: dict[str, Point] = {
-    "dock_notes": _center(_dock_icon_box(0)),
-    "new_note": _center(NEW_BTN),
-    "note_body": _center(BODY),
-    "send": _center(SEND_BTN),
+DEMO_BOXES: dict[str, tuple[int, int, int, int]] = {
+    "dock_notes": _dock_icon_box(0),
+    "new_note": NEW_BTN,
+    "note_body": BODY,
+    "send": SEND_BTN,
 }
+DEMO_TARGETS: dict[str, Point] = {name: _center(box) for name, box in DEMO_BOXES.items()}
 
 THEMES = {
     "dark": {
@@ -155,7 +157,7 @@ def _draw_desktop(width: int, height: int, theme: str) -> Image.Image:
 
     x, y, w, h = NEW_BTN
     d.rounded_rectangle([x, y, x + w, y + h], 8, fill=t["accent"])
-    _text_center(d, NEW_BTN, "New Note", font(14), (255, 255, 255))
+    _text_center(d, NEW_BTN, "New", font(14), (255, 255, 255))
     x, y, w, h = SEND_BTN
     d.rounded_rectangle([x, y, x + w, y + h], 8, fill=t["btn"])
     _text_center(d, SEND_BTN, "Send", font(14), t["text"])

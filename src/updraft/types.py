@@ -40,6 +40,7 @@ class Action:
     amount: int = 0
     label: str = ""          # what the model thinks is at `target`, such as "Send button"
     reason: str = ""         # one line: why this step
+    box: tuple[int, int, int, int] | None = None   # (x, y, w, h) of the thing at `target`
 
 
 class Risk(str, Enum):
@@ -122,3 +123,8 @@ class PermissionStatus:
     name: str                # "Screen Recording", "Accessibility" or "Microphone"
     granted: bool | None     # None: unknown (not macOS, or the check failed)
     fix: str                 # one plain sentence that tells the user how to grant it
+
+
+def is_missing_key(message: str) -> bool:
+    """True when an error message says that a model API key is not set."""
+    return "Missing " in message and "_API_KEY" in message

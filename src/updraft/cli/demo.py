@@ -6,26 +6,24 @@ import pathlib
 from collections import Counter
 
 from updraft.cli.confirm import TerminalConfirmer
-from updraft.types import Action, ActionKind, Mode, Point, Risk
+from updraft.types import Action, ActionKind, Mode, Risk
 
 DEMO_TASK = "open Notes and send today's checklist to the team"
 CHECKLIST = "Team checklist: 1) standup at 10  2) review the draft  3) send the recap"
 
 
 def demo_actions() -> list[Action]:
-    from updraft.shots.stage import DEMO_TARGETS
+    from updraft.shots.stage import DEMO_BOXES, DEMO_TARGETS
 
-    def pt(name: str) -> Point:
-        return DEMO_TARGETS[name]
+    def at(name: str) -> dict:
+        return {"target": DEMO_TARGETS[name], "box": DEMO_BOXES[name]}
 
     return [
-        Action(ActionKind.CLICK, target=pt("dock_notes"), label="Notes icon",
-               reason="Notes is in the dock, so I open it first"),
-        Action(ActionKind.CLICK, target=pt("new_note"), label="New Note button",
+        Action(ActionKind.CLICK, **at("new_note"), label="New Note button",
                reason="a new note gives the checklist a clean page"),
-        Action(ActionKind.TYPE, target=pt("note_body"), text=CHECKLIST, label="note body",
+        Action(ActionKind.TYPE, **at("note_body"), text=CHECKLIST, label="the checklist",
                reason="write today's checklist into the note"),
-        Action(ActionKind.CLICK, target=pt("send"), label="Send button",
+        Action(ActionKind.CLICK, **at("send"), label="Send button",
                reason="send the checklist to the team"),
         Action(ActionKind.DONE, text="Checklist sent to the team",
                reason="the checklist is written and sent"),
@@ -40,6 +38,23 @@ def _describe(a: Action) -> str:
     if a.kind == ActionKind.DONE:
         return "done"
     return a.kind.value
+
+
+def save_states(frame, plan, out_dir: pathlib.Path) -> None:
+    """One frame per card state with the sample data, drawn like the live overlay."""
+    from updraft.overlay import render_marks
+
+    dry, task = Mode.DRY_RUN, DEMO_TASK
+    states = {
+        "main": (plan, {"mode": dry, "task": task}),
+        "empty": ([], {"mode": dry}),
+        "busy": (plan[:1], {"mode": dry, "task": task}),
+        "error": ([], {"mode": dry, "error": "Missing ANTHROPIC_API_KEY."}),
+        "confirm": (plan, {"mode": Mode.LIVE, "task": task, "done": 2}),
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for state, (decisions, options) in states.items():
+        render_marks(frame, decisions, state=state, **options).save(out_dir / f"{state}.png")
 
 
 def run_demo(out_dir: pathlib.Path) -> int:
@@ -63,30 +78,33 @@ def run_demo(out_dir: pathlib.Path) -> int:
         actuator=FakeActuator(),
         monitor=FakeInputMonitor(),
         confirmer=TerminalConfirmer(),
-        overlay=ImageOverlay(out_dir / "steps"),
+        overlay=ImageOverlay(out_dir / "steps", task=DEMO_TASK),
         mode=Mode.DRY_RUN,
     )
     result = agent.run(DEMO_TASK)
 
     for step in result.steps:
         print("%d. %s — %s — %s" % (
-            step.index, _describe(step.action), step.decision.risk.value.upper(),
+            step.index, _describe(step.action), step.decision.risk.value,
             step.action.reason or step.decision.reason))
 
     counts = Counter(s.decision.risk for s in result.steps)
     print("")
     print("Safety decisions")
     for risk in (Risk.SAFE, Risk.REVIEW, Risk.BLOCKED):
-        print("  %s: %d" % (risk.value.upper(), counts.get(risk, 0)))
+        print("  %s: %d" % (risk.value, counts.get(risk, 0)))
     for s in result.steps:
         if s.decision.risk == Risk.REVIEW:
-            print("  Would pause for you at step %d: %s (%s)" % (
-                s.index, _describe(s.action), s.decision.reason))
+            print("  Review at step %d: waits for your yes" % s.index)
     print("")
 
-    clicks = [s.decision for s in result.steps if s.action.target is not None]
-    marks = render_marks(frame, clicks)
+    plan = [s.decision for s in result.steps if s.action.kind != ActionKind.DONE]
+    marks = render_marks(frame, plan, mode=Mode.DRY_RUN, task=DEMO_TASK, state="main")
     marks.save(out_dir / "demo.png")
-    print("Saved %s" % (out_dir / "demo.png"))
+    saved = out_dir / "demo.png"
+    print("Saved %s" % saved)
+    print("Open it: open %s (macOS) or xdg-open %s (Linux)" % (saved, saved))
+    save_states(frame, plan, out_dir / "states")
+    print("Saved %s" % (out_dir / "states"))
     print("Nothing was clicked: dry run.")
     return 0

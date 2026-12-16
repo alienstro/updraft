@@ -20,6 +20,7 @@ class FakeAgent:
         self.model, self.screen, self.overlay, self.mode = model, screen, overlay, mode
         self.on_step = on_step
         self.events = events
+        self.on_event = on_event
         FakeAgent.last = self
 
     def run(self, task):
@@ -47,11 +48,24 @@ class FakeScreen:
 
 
 class FakeOverlay:
-    def __init__(self, out_dir=None):
+    def __init__(self, out_dir=None, theme="dark", task=""):
         self.out_dir = out_dir
+        self.calls = []
 
     def show(self, frame, decisions):
         pass
+
+    def waiting(self):
+        self.calls.append("waiting")
+
+    def busy(self):
+        self.calls.append("busy")
+
+    def fail(self, message):
+        self.calls.append("fail")
+
+    def hold(self):
+        self.calls.append("hold")
 
     def clear(self):
         pass
@@ -62,7 +76,7 @@ class Scripted:
         self.actions, self.name = list(actions), name
 
 
-def _render_marks(frame, decisions, theme="dark"):
+def _render_marks(frame, decisions, theme="dark", **options):
     img = image_from_frame(frame)
     d = ImageDraw.Draw(img)
     for dec in decisions:
@@ -98,7 +112,7 @@ def fake_parts(monkeypatch):
 
     overlay = types.ModuleType("updraft.overlay")
     overlay.ImageOverlay = FakeOverlay
-    overlay.make_live_overlay = lambda: FakeOverlay()
+    overlay.make_live_overlay = lambda **kwargs: FakeOverlay()
     overlay.render_marks = _render_marks
 
     voice = types.ModuleType("updraft.voice")
